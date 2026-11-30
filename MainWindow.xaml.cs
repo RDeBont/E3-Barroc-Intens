@@ -85,8 +85,8 @@ namespace E3_Barroc_Intens
 
         private void ShowCurrentUser()
         {
-            Medewerker? user = Session.CurrentUser;
-            UserInfoText.Text = user == null ? string.Empty : $"{user.Naam} · {user.Rol}";
+            User? user = Session.CurrentUser;
+            UserInfoText.Text = user == null ? string.Empty : $"{user.Name} · {user.Role}";
         }
 
         private void LogoutButton_Click(object sender, RoutedEventArgs e)

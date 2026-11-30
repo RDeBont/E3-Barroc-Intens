@@ -46,7 +46,7 @@ namespace E3_Barroc_Intens.Views
                 return;
             }
 
-            Session.Login(new Medewerker { Naam = "Beheerder", Rol = Rol.Admin });
+            Session.Login(new Models.User { Name = "Beheerder", Role = Role.Admin });
 
             var mainWindow = new MainWindow();
             mainWindow.Activate();

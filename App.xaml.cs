@@ -47,7 +47,7 @@ namespace E3_Barroc_Intens
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
             //weghalen zodra het inloggen werkt
-            Session.Login(new Medewerker { Naam = "Beheerder", Rol = Rol.Admin });
+            Session.Login(new User { Name = "Beheerder", Role = Role.Admin });
 
             _window = new MainWindow();
             _window.Activate();

@@ -9,9 +9,9 @@ namespace E3_Barroc_Intens.Helpers
 {
     public static class Session
     {
-        public static Medewerker? CurrentUser { get; private set; }
+        public static User? CurrentUser { get; private set; }
 
-        public static void Login(Medewerker medewerker) => CurrentUser = medewerker;
+        public static void Login(User medewerker) => CurrentUser = medewerker;
 
         public static void Logout() => CurrentUser = null;
     }

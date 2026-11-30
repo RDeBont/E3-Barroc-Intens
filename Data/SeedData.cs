@@ -5,152 +5,153 @@ using Microsoft.EntityFrameworkCore;
 
 namespace E3_Barroc_Intens.Data
 {
-    // Testdata. Wachtwoord van alle accounts: Welkom123! (BCrypt)
+
+    // Test data. Password for all accounts: Welkom123! (BCrypt)
     public static class SeedData
     {
-        public static void Vul(ModelBuilder modelBuilder)
+        public static void Seed(ModelBuilder modelBuilder)
         {
-            VulMedewerkers(modelBuilder);
-            VulProducten(modelBuilder);
-            VulKlanten(modelBuilder);
+            SeedUsers(modelBuilder);
+            SeedProducts(modelBuilder);
+            SeedCustomers(modelBuilder);
         }
 
-        private static void VulMedewerkers(ModelBuilder modelBuilder)
+        private static void SeedUsers(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Medewerker>().HasData(
-                new Medewerker { Id = 1, Naam = "Beheerder", Gebruikersnaam = "admin", Rol = Rol.Admin, WachtwoordHash = "$2a$12$PCsIaxitrwW7wmJwxPIUeu.STY5wYwXU5CHcl/EkUhEsftVW1hNQG" },
-                new Medewerker { Id = 2, Naam = "Joris Pulles", Gebruikersnaam = "joris", Rol = Rol.Hoofd, WachtwoordHash = "$2a$12$./HcjavCJZp89j/wyn5yxe53bZdo6R1jVGceeQo8/JKE8JTsm39Gu" },
-                new Medewerker { Id = 3, Naam = "Maarten Pulles", Gebruikersnaam = "maarten", Rol = Rol.Hoofd, WachtwoordHash = "$2a$12$6sooEPU72MSTh8G2PuoLzOdGV8p7K0SsPantuBHezH4NKN.v2aLPy" },
-                new Medewerker { Id = 4, Naam = "John Vrees", Gebruikersnaam = "john", Rol = Rol.Hoofd, WachtwoordHash = "$2a$12$jp9SXsQIb9yjOmak0Ymjm.LDZdAK4MUmbdVdGxhts/fOibS78fTCm" },
-                new Medewerker { Id = 5, Naam = "Simon Nagelkerke", Gebruikersnaam = "simon", Rol = Rol.Hoofd, WachtwoordHash = "$2a$12$x7YS2G1fXav2CYLNXyj45ekcNV.NIbh/q8Qs2ZZV49czKzS/MeMnm" },
-                new Medewerker { Id = 6, Naam = "Guillaume de Randamie", Gebruikersnaam = "guillaume", Rol = Rol.Sales, WachtwoordHash = "$2a$12$vtZdlP44enKdFx.3hfG/hOlcwpEO3VVCgJg.N2GSXNB8BfXwiqjTa" },
-                new Medewerker { Id = 7, Naam = "Annemie Meijaard", Gebruikersnaam = "annemie", Rol = Rol.Sales, WachtwoordHash = "$2a$12$aK4fNAm1lCLDGpmrI5RnyeAbTYeQ.8q8zw3RaaIWrGr3YmJrbFKv2" },
-                new Medewerker { Id = 8, Naam = "Ingeborg van Lier", Gebruikersnaam = "ingeborg", Rol = Rol.Finance, WachtwoordHash = "$2a$12$GHW6DUP.ap2rRcFExj127.chpslW0ay1lvMZ9judanOlgHWNmKd.K" },
-                new Medewerker { Id = 9, Naam = "Ashley van de Sluis", Gebruikersnaam = "ashley", Rol = Rol.Finance, WachtwoordHash = "$2a$12$p2Mj.ZVoZ3WldMYzFao.u.YbBWNaDiw93ZnRJv93OzF3tXv6nlB7C" },
-                new Medewerker { Id = 10, Naam = "Evelien Rosse", Gebruikersnaam = "evelien", Rol = Rol.Inkoop, WachtwoordHash = "$2a$12$aE.FNrAB/HKpOh3ai9UnM.g4/V/PQR38Zmbau64LT/bSWJszpSclS" },
-                new Medewerker { Id = 11, Naam = "Max Roerdomp", Gebruikersnaam = "max", Rol = Rol.Inkoop, WachtwoordHash = "$2a$12$tofsh.Tv8V86DhjUtENZgOHVRPOy/oYFIo7EBuDJGxShJCYPX9amW" },
-                new Medewerker { Id = 12, Naam = "Jimmy Choi", Gebruikersnaam = "jimmy", Rol = Rol.Planner, WachtwoordHash = "$2a$12$hSVi7v5HEDdyYy/zMLPLW.IGbEhvmJsj29I4r6JEAdgmmWxc3CZs6" },
-                new Medewerker { Id = 13, Naam = "Muhammad Demir", Gebruikersnaam = "muhammad", Rol = Rol.Monteur, WachtwoordHash = "$2a$12$w25rHvhWXFr4eE2YoAX9K.y9WUPXiqRrSZbAtbN1AW6UVp.6TyXYC" },
-                new Medewerker { Id = 14, Naam = "Paul Machielsen", Gebruikersnaam = "paul", Rol = Rol.Monteur, WachtwoordHash = "$2a$12$zTOovedRYy4IhuMAIWPODug6ThB/bnZtpTzQE.MtxKylfz4vxl3gC" },
-                new Medewerker { Id = 15, Naam = "Cindy Passier", Gebruikersnaam = "cindy", Rol = Rol.Monteur, WachtwoordHash = "$2a$12$cxQxLmqmL7xkGMqGUyQUcelHiH0U0ywAkdF4YjMr9czpJ187frV/a" },
-                new Medewerker { Id = 16, Naam = "Piotr Loszarowski", Gebruikersnaam = "piotr", Rol = Rol.Monteur, WachtwoordHash = "$2a$12$az6/LTVXNDsr7E4GAeYkrOzoZFFkVAA6dHZwY5d/VyYMBuCzcx8B6" },
-                // Inactief account om het inloggen mee te testen
-                new Medewerker { Id = 17, Naam = "Henk Oud", Gebruikersnaam = "henk", Rol = Rol.Sales, WachtwoordHash = "$2a$12$03INqduH46nMFlZ7moFfYOQ2prxUTUwRL15O2kO99UxfSqFLuZJXu", Actief = false }
+            modelBuilder.Entity<User>().HasData(
+                new User { Id = 1, Name = "Beheerder", Username = "admin", Role = Role.Admin, PasswordHash = "$2a$12$PCsIaxitrwW7wmJwxPIUeu.STY5wYwXU5CHcl/EkUhEsftVW1hNQG" },
+                new User { Id = 2, Name = "Joris Pulles", Username = "joris", Role = Role.Head, PasswordHash = "$2a$12$./HcjavCJZp89j/wyn5yxe53bZdo6R1jVGceeQo8/JKE8JTsm39Gu" },
+                new User { Id = 3, Name = "Maarten Pulles", Username = "maarten", Role = Role.Head, PasswordHash = "$2a$12$6sooEPU72MSTh8G2PuoLzOdGV8p7K0SsPantuBHezH4NKN.v2aLPy" },
+                new User { Id = 4, Name = "John Vrees", Username = "john", Role = Role.Head, PasswordHash = "$2a$12$jp9SXsQIb9yjOmak0Ymjm.LDZdAK4MUmbdVdGxhts/fOibS78fTCm" },
+                new User { Id = 5, Name = "Simon Nagelkerke", Username = "simon", Role = Role.Head, PasswordHash = "$2a$12$x7YS2G1fXav2CYLNXyj45ekcNV.NIbh/q8Qs2ZZV49czKzS/MeMnm" },
+                new User { Id = 6, Name = "Guillaume de Randamie", Username = "guillaume", Role = Role.Sales, PasswordHash = "$2a$12$vtZdlP44enKdFx.3hfG/hOlcwpEO3VVCgJg.N2GSXNB8BfXwiqjTa" },
+                new User { Id = 7, Name = "Annemie Meijaard", Username = "annemie", Role = Role.Sales, PasswordHash = "$2a$12$aK4fNAm1lCLDGpmrI5RnyeAbTYeQ.8q8zw3RaaIWrGr3YmJrbFKv2" },
+                new User { Id = 8, Name = "Ingeborg van Lier", Username = "ingeborg", Role = Role.Finance, PasswordHash = "$2a$12$GHW6DUP.ap2rRcFExj127.chpslW0ay1lvMZ9judanOlgHWNmKd.K" },
+                new User { Id = 9, Name = "Ashley van de Sluis", Username = "ashley", Role = Role.Finance, PasswordHash = "$2a$12$p2Mj.ZVoZ3WldMYzFao.u.YbBWNaDiw93ZnRJv93OzF3tXv6nlB7C" },
+                new User { Id = 10, Name = "Evelien Rosse", Username = "evelien", Role = Role.Purchasing, PasswordHash = "$2a$12$aE.FNrAB/HKpOh3ai9UnM.g4/V/PQR38Zmbau64LT/bSWJszpSclS" },
+                new User { Id = 11, Name = "Max Roerdomp", Username = "max", Role = Role.Purchasing, PasswordHash = "$2a$12$tofsh.Tv8V86DhjUtENZgOHVRPOy/oYFIo7EBuDJGxShJCYPX9amW" },
+                new User { Id = 12, Name = "Jimmy Choi", Username = "jimmy", Role = Role.Planner, PasswordHash = "$2a$12$hSVi7v5HEDdyYy/zMLPLW.IGbEhvmJsj29I4r6JEAdgmmWxc3CZs6" },
+                new User { Id = 13, Name = "Muhammad Demir", Username = "muhammad", Role = Role.Technician, PasswordHash = "$2a$12$w25rHvhWXFr4eE2YoAX9K.y9WUPXiqRrSZbAtbN1AW6UVp.6TyXYC" },
+                new User { Id = 14, Name = "Paul Machielsen", Username = "paul", Role = Role.Technician, PasswordHash = "$2a$12$zTOovedRYy4IhuMAIWPODug6ThB/bnZtpTzQE.MtxKylfz4vxl3gC" },
+                new User { Id = 15, Name = "Cindy Passier", Username = "cindy", Role = Role.Technician, PasswordHash = "$2a$12$cxQxLmqmL7xkGMqGUyQUcelHiH0U0ywAkdF4YjMr9czpJ187frV/a" },
+                new User { Id = 16, Name = "Piotr Loszarowski", Username = "piotr", Role = Role.Technician, PasswordHash = "$2a$12$az6/LTVXNDsr7E4GAeYkrOzoZFFkVAA6dHZwY5d/VyYMBuCzcx8B6" },
+                // Inactive account to test login
+                new User { Id = 17, Name = "Henk Oud", Username = "henk", Role = Role.Sales, PasswordHash = "$2a$12$03INqduH46nMFlZ7moFfYOQ2prxUTUwRL15O2kO99UxfSqFLuZJXu", IsActive = false }
             );
         }
 
-        private static void VulProducten(ModelBuilder modelBuilder)
+        private static void SeedProducts(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Product>().HasData(
-                // Koffiemachines (prijs = lease per maand)
-                new Product { Id = 1, Code = "S234FREKT", Naam = "Barroc Intens Italian Light", Merk = "Barroc Intens", Productgroep = Productgroep.Koffiemachines, Eenheid = "per maand", PrijsExclBtw = 499m, BtwPercentage = 21m, Installatiekosten = 289m, Voorraad = 8, Omschrijving = "Instapmodel, zonder bonenmaler." },
-                new Product { Id = 2, Code = "S234KNDPF", Naam = "Barroc Intens Italian", Merk = "Barroc Intens", Productgroep = Productgroep.Koffiemachines, Eenheid = "per maand", PrijsExclBtw = 599m, BtwPercentage = 21m, Installatiekosten = 289m, Voorraad = 6, Omschrijving = "Standaardmodel, zonder bonenmaler." },
-                new Product { Id = 3, Code = "S234NNBMV", Naam = "Barroc Intens Italian Deluxe", Merk = "Barroc Intens", Productgroep = Productgroep.Koffiemachines, Eenheid = "per maand", PrijsExclBtw = 799m, BtwPercentage = 21m, Installatiekosten = 375m, Voorraad = 4, Omschrijving = "Met ingebouwde koffiebonenmaler." },
-                new Product { Id = 4, Code = "S234MMPLA", Naam = "Barroc Intens Italian Deluxe Special", Merk = "Barroc Intens", Productgroep = Productgroep.Koffiemachines, Eenheid = "per maand", PrijsExclBtw = 999m, BtwPercentage = 21m, Installatiekosten = 375m, Voorraad = 3, Omschrijving = "Topmodel met ingebouwde koffiebonenmaler." },
+                // Coffee machines (price = lease per month)
+                new Product { Id = 1, ProductCode = "S234FREKT", Name = "Barroc Intens Italian Light", Brand = "Barroc Intens", Category = ProductCategory.CoffeeMachines, Unit = "per month", PriceExclVat = 499m, VatPercentage = 21m, InstallationCost = 289m, Stock = 8, Description = "Entry-level model, without bean grinder." },
+                new Product { Id = 2, ProductCode = "S234KNDPF", Name = "Barroc Intens Italian", Brand = "Barroc Intens", Category = ProductCategory.CoffeeMachines, Unit = "per month", PriceExclVat = 599m, VatPercentage = 21m, InstallationCost = 289m, Stock = 6, Description = "Standard model, without bean grinder." },
+                new Product { Id = 3, ProductCode = "S234NNBMV", Name = "Barroc Intens Italian Deluxe", Brand = "Barroc Intens", Category = ProductCategory.CoffeeMachines, Unit = "per month", PriceExclVat = 799m, VatPercentage = 21m, InstallationCost = 375m, Stock = 4, Description = "With built-in coffee bean grinder." },
+                new Product { Id = 4, ProductCode = "S234MMPLA", Name = "Barroc Intens Italian Deluxe Special", Brand = "Barroc Intens", Category = ProductCategory.CoffeeMachines, Unit = "per month", PriceExclVat = 999m, VatPercentage = 21m, InstallationCost = 375m, Stock = 3, Description = "Top model with built-in coffee bean grinder." },
 
-                // Koffiebonen (prijs per kg)
-                new Product { Id = 5, Code = "S239KLIUP", Naam = "Espresso Beneficio", Merk = "Barroc Intens", Productgroep = Productgroep.Koffiebonen, Eenheid = "per kg", PrijsExclBtw = 21.60m, BtwPercentage = 9m, Voorraad = 40, Omschrijving = "Toegankelijke en zachte koffie uit de Matagalpa-regio in Nicaragua." },
-                new Product { Id = 6, Code = "S239MNKLL", Naam = "Yellow Bourbon Brasil", Merk = "Barroc Intens", Productgroep = Productgroep.Koffiebonen, Eenheid = "per kg", PrijsExclBtw = 23.20m, BtwPercentage = 9m, Voorraad = 25, Omschrijving = "Zeldzame koffie van de oorspronkelijke Bourbon-struik met gele bessen." },
-                new Product { Id = 7, Code = "S239IPPSD", Naam = "Espresso Roma", Merk = "Barroc Intens", Productgroep = Productgroep.Koffiebonen, Eenheid = "per kg", PrijsExclBtw = 20.80m, BtwPercentage = 9m, Voorraad = 40, Omschrijving = "Italiaanse espresso met een krachtig karakter en een aromatische afdronk." },
-                new Product { Id = 8, Code = "S239EVVFS", Naam = "Red Honey Honduras", Merk = "Barroc Intens", Productgroep = Productgroep.Koffiebonen, Eenheid = "per kg", PrijsExclBtw = 27.80m, BtwPercentage = 9m, Voorraad = 15, Omschrijving = "Extra zoete koffie, gedroogd volgens de honey-methode." },
+                // Coffee beans (price per kg)
+                new Product { Id = 5, ProductCode = "S239KLIUP", Name = "Espresso Beneficio", Brand = "Barroc Intens", Category = ProductCategory.CoffeeBeans, Unit = "per kg", PriceExclVat = 21.60m, VatPercentage = 9m, Stock = 40, Description = "Accessible, smooth coffee from the Matagalpa region in Nicaragua." },
+                new Product { Id = 6, ProductCode = "S239MNKLL", Name = "Yellow Bourbon Brasil", Brand = "Barroc Intens", Category = ProductCategory.CoffeeBeans, Unit = "per kg", PriceExclVat = 23.20m, VatPercentage = 9m, Stock = 25, Description = "Rare coffee from the original Bourbon plant with yellow berries." },
+                new Product { Id = 7, ProductCode = "S239IPPSD", Name = "Espresso Roma", Brand = "Barroc Intens", Category = ProductCategory.CoffeeBeans, Unit = "per kg", PriceExclVat = 20.80m, VatPercentage = 9m, Stock = 40, Description = "Italian espresso with a strong character and an aromatic finish." },
+                new Product { Id = 8, ProductCode = "S239EVVFS", Name = "Red Honey Honduras", Brand = "Barroc Intens", Category = ProductCategory.CoffeeBeans, Unit = "per kg", PriceExclVat = 27.80m, VatPercentage = 9m, Stock = 15, Description = "Extra sweet coffee, dried using the honey method." },
 
-                // Onderhoudsonderdelen (prijs per stuk)
-                new Product { Id = 9, Code = "OND-001", Naam = "Rubber (10 mm)", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 0.39m, BtwPercentage = 21m, Voorraad = 50 },
-                new Product { Id = 10, Code = "OND-002", Naam = "Rubber (14 mm)", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 0.45m, BtwPercentage = 21m, Voorraad = 50 },
-                new Product { Id = 11, Code = "OND-003", Naam = "Slang", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 4.45m, BtwPercentage = 21m, Voorraad = 20 },
-                new Product { Id = 12, Code = "OND-004", Naam = "Voeding (elektra)", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 68.69m, BtwPercentage = 21m, Voorraad = 5 },
-                new Product { Id = 13, Code = "OND-005", Naam = "Ontkalker", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 4.00m, BtwPercentage = 21m, Voorraad = 30 },
-                new Product { Id = 14, Code = "OND-006", Naam = "Waterfilter", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 299.45m, BtwPercentage = 21m, Voorraad = 1 }, // bijna op
-                new Product { Id = 15, Code = "OND-007", Naam = "Reservoir sensor", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 89.99m, BtwPercentage = 21m, Voorraad = 6 },
-                new Product { Id = 16, Code = "OND-008", Naam = "Druppelstop", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 122.43m, BtwPercentage = 21m, Voorraad = 0 }, // uit voorraad
-                new Product { Id = 17, Code = "OND-009", Naam = "Electrische pomp", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 478.59m, BtwPercentage = 21m, Voorraad = 2 }, // bijna op
-                new Product { Id = 18, Code = "OND-010", Naam = "Tandwiel 110mm", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 5.45m, BtwPercentage = 21m, Voorraad = 15 },
-                new Product { Id = 19, Code = "OND-011", Naam = "Tandwiel 70mm", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 5.25m, BtwPercentage = 21m, Voorraad = 15 },
-                new Product { Id = 20, Code = "OND-012", Naam = "Maalmotor", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 119.20m, BtwPercentage = 21m, Voorraad = 4 },
-                new Product { Id = 21, Code = "OND-013", Naam = "Zeef", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 28.80m, BtwPercentage = 21m, Voorraad = 10 },
-                new Product { Id = 22, Code = "OND-014", Naam = "Reinigingstabletten", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 3.45m, BtwPercentage = 21m, Voorraad = 60 },
-                new Product { Id = 23, Code = "OND-015", Naam = "Reinigingsborsteltjes", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 8.45m, BtwPercentage = 21m, Voorraad = 25 },
-                new Product { Id = 24, Code = "OND-016", Naam = "Ontkalkingspijp", Productgroep = Productgroep.Onderhoudsonderdelen, Eenheid = "per stuk", PrijsExclBtw = 21.70m, BtwPercentage = 21m, Voorraad = 8 }
+                // Maintenance parts (price per piece)
+                new Product { Id = 9, ProductCode = "OND-001", Name = "Rubber (10 mm)", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 0.39m, VatPercentage = 21m, Stock = 50 },
+                new Product { Id = 10, ProductCode = "OND-002", Name = "Rubber (14 mm)", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 0.45m, VatPercentage = 21m, Stock = 50 },
+                new Product { Id = 11, ProductCode = "OND-003", Name = "Hose", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 4.45m, VatPercentage = 21m, Stock = 20 },
+                new Product { Id = 12, ProductCode = "OND-004", Name = "Power supply", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 68.69m, VatPercentage = 21m, Stock = 5 },
+                new Product { Id = 13, ProductCode = "OND-005", Name = "Descaler", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 4.00m, VatPercentage = 21m, Stock = 30 },
+                new Product { Id = 14, ProductCode = "OND-006", Name = "Water filter", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 299.45m, VatPercentage = 21m, Stock = 1 }, // almost out of stock
+                new Product { Id = 15, ProductCode = "OND-007", Name = "Reservoir sensor", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 89.99m, VatPercentage = 21m, Stock = 6 },
+                new Product { Id = 16, ProductCode = "OND-008", Name = "Drip stop", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 122.43m, VatPercentage = 21m, Stock = 0 }, // out of stock
+                new Product { Id = 17, ProductCode = "OND-009", Name = "Electric pump", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 478.59m, VatPercentage = 21m, Stock = 2 }, // almost out of stock
+                new Product { Id = 18, ProductCode = "OND-010", Name = "Gear 110mm", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 5.45m, VatPercentage = 21m, Stock = 15 },
+                new Product { Id = 19, ProductCode = "OND-011", Name = "Gear 70mm", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 5.25m, VatPercentage = 21m, Stock = 15 },
+                new Product { Id = 20, ProductCode = "OND-012", Name = "Grinder motor", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 119.20m, VatPercentage = 21m, Stock = 4 },
+                new Product { Id = 21, ProductCode = "OND-013", Name = "Sieve", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 28.80m, VatPercentage = 21m, Stock = 10 },
+                new Product { Id = 22, ProductCode = "OND-014", Name = "Cleaning tablets", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 3.45m, VatPercentage = 21m, Stock = 60 },
+                new Product { Id = 23, ProductCode = "OND-015", Name = "Cleaning brushes", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 8.45m, VatPercentage = 21m, Stock = 25 },
+                new Product { Id = 24, ProductCode = "OND-016", Name = "Descaling pipe", Category = ProductCategory.MaintenanceParts, Unit = "per piece", PriceExclVat = 21.70m, VatPercentage = 21m, Stock = 8 }
             );
         }
 
-        private static void VulKlanten(ModelBuilder modelBuilder)
+        private static void SeedCustomers(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Klant>().HasData(
-                // Klanten (met klantnummer)
-                new Klant
+            modelBuilder.Entity<Customer>().HasData(
+                // Customers (with customer number)
+                new Customer
                 {
                     Id = 1,
-                    Klantnummer = "15",
-                    Naam = "Café De Kroon",
-                    Telefoon = "076 123 4567",
+                    CustomerNumber = "15",
+                    Name = "Café De Kroon",
+                    Phone = "076 123 4567",
                     Email = "info@dekroon.nl",
-                    IsKlant = true,
-                    BezoekStraat = "Grote Markt",
-                    BezoekHuisnummer = "3",
-                    BezoekPostcode = "4811 XA",
-                    BezoekPlaats = "Breda",
-                    FactuurStraat = "Grote Markt",
-                    FactuurHuisnummer = "3",
-                    FactuurPostcode = "4811 XA",
-                    FactuurPlaats = "Breda",
-                    BkrUitgevoerd = true,
-                    BkrDatum = new DateTime(2026, 11, 12),
-                    BkrMedewerkerId = 8
+                    IsCustomer = true,
+                    VisitStreet = "Grote Markt",
+                    VisitHouseNumber = "3",
+                    VisitPostalCode = "4811 XA",
+                    VisitCity = "Breda",
+                    InvoiceStreet = "Grote Markt",
+                    InvoiceHouseNumber = "3",
+                    InvoicePostalCode = "4811 XA",
+                    InvoiceCity = "Breda",
+                    BkrChecked = true,
+                    BkrCheckedAt = new DateTime(2026, 11, 12),
+                    BkrCheckedById = 8
                 },
-                new Klant
+                new Customer
                 {
                     Id = 2,
-                    Klantnummer = "16",
-                    Naam = "Bistro Jan",
-                    Telefoon = "0164 234 567",
+                    CustomerNumber = "16",
+                    Name = "Bistro Jan",
+                    Phone = "0164 234 567",
                     Email = "jan@bistrojan.nl",
-                    IsKlant = true,
-                    BezoekStraat = "Markt",
-                    BezoekHuisnummer = "12",
-                    BezoekPostcode = "4611 GW",
-                    BezoekPlaats = "Bergen op Zoom",
-                    FactuurStraat = "Postbus",
-                    FactuurHuisnummer = "88",
-                    FactuurPostcode = "4600 AB",
-                    FactuurPlaats = "Bergen op Zoom",
-                    BkrUitgevoerd = true,
-                    BkrDatum = new DateTime(2026, 6, 10),
-                    BkrMedewerkerId = 9
+                    IsCustomer = true,
+                    VisitStreet = "Markt",
+                    VisitHouseNumber = "12",
+                    VisitPostalCode = "4611 GW",
+                    VisitCity = "Bergen op Zoom",
+                    InvoiceStreet = "Postbus",
+                    InvoiceHouseNumber = "88",
+                    InvoicePostalCode = "4600 AB",
+                    InvoiceCity = "Bergen op Zoom",
+                    BkrChecked = true,
+                    BkrCheckedAt = new DateTime(2026, 6, 10),
+                    BkrCheckedById = 9
                 },
 
-                // Prospects (geen klantnummer, nog geen BKR)
-                new Klant
+                // Prospects (no customer number, no BKR check yet)
+                new Customer
                 {
                     Id = 3,
-                    Naam = "Hotel Zuid",
-                    Telefoon = "013 345 6789",
+                    Name = "Hotel Zuid",
+                    Phone = "013 345 6789",
                     Email = "receptie@hotelzuid.nl",
-                    IsKlant = false,
-                    BezoekStraat = "Stationsplein",
-                    BezoekHuisnummer = "1",
-                    BezoekPostcode = "5038 CA",
-                    BezoekPlaats = "Tilburg",
-                    FactuurStraat = "Stationsplein",
-                    FactuurHuisnummer = "1",
-                    FactuurPostcode = "5038 CA",
-                    FactuurPlaats = "Tilburg"
+                    IsCustomer = false,
+                    VisitStreet = "Stationsplein",
+                    VisitHouseNumber = "1",
+                    VisitPostalCode = "5038 CA",
+                    VisitCity = "Tilburg",
+                    InvoiceStreet = "Stationsplein",
+                    InvoiceHouseNumber = "1",
+                    InvoicePostalCode = "5038 CA",
+                    InvoiceCity = "Tilburg"
                 },
-                new Klant
+                new Customer
                 {
                     Id = 4,
-                    Naam = "Lunchroom Bas",
-                    Telefoon = "0165 456 789",
+                    Name = "Lunchroom Bas",
+                    Phone = "0165 456 789",
                     Email = "bas@lunchroombas.nl",
-                    IsKlant = false,
-                    BezoekStraat = "Kade",
-                    BezoekHuisnummer = "4",
-                    BezoekPostcode = "4703 GA",
-                    BezoekPlaats = "Roosendaal",
-                    FactuurStraat = "Kade",
-                    FactuurHuisnummer = "4",
-                    FactuurPostcode = "4703 GA",
-                    FactuurPlaats = "Roosendaal"
+                    IsCustomer = false,
+                    VisitStreet = "Kade",
+                    VisitHouseNumber = "4",
+                    VisitPostalCode = "4703 GA",
+                    VisitCity = "Roosendaal",
+                    InvoiceStreet = "Kade",
+                    InvoiceHouseNumber = "4",
+                    InvoicePostalCode = "4703 GA",
+                    InvoiceCity = "Roosendaal"
                 }
             );
         }

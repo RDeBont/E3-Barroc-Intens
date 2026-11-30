@@ -6,11 +6,10 @@ using System.Threading.Tasks;
 
 namespace E3_Barroc_Intens.Models.Enums
 {
-    public enum OfferteStatus
+    public enum ProductCategory
     {
-        Concept,
-        Verstuurd,
-        Geaccepteerd,
-        Afgewezen
+        CoffeeMachines,
+        CoffeeBeans,
+        MaintenanceParts
     }
 }

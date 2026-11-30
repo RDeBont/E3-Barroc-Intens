@@ -50,18 +50,17 @@ namespace E3_Barroc_Intens.Views
             using var db = new AppDbContext();
 
             string username = UsernameInput.Text.Trim();
-            var employee = db.Medewerkers.FirstOrDefault(m => m.Gebruikersnaam == username);
+            var user = db.Users.FirstOrDefault(u => u.Username == username);
 
-           
-            if (employee == null
-                || !employee.Actief
-                || !PasswordHelper.Verify(PasswordInput.Password, employee.WachtwoordHash))
+            if (user == null
+                || !user.IsActive
+                || !PasswordHelper.Verify(PasswordInput.Password, user.PasswordHash))
             {
                 ErrorInfoBar.IsOpen = true;
                 return;
             }
 
-            Session.Login(employee);
+            Session.Login(user);
 
             var mainWindow = new MainWindow();
             mainWindow.Activate();

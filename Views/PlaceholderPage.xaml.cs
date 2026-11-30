@@ -1,26 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
+﻿using E3_Barroc_Intens.Helpers;
+using E3_Barroc_Intens.Models.Enums;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace E3_Barroc_Intens.Views
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class PlaceholderPage : Page
     {
         public PlaceholderPage()
@@ -28,11 +13,20 @@ namespace E3_Barroc_Intens.Views
             InitializeComponent();
         }
 
-        // De menutekst komt als parameter mee en wordt de titel
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
+
+          
             TitleText.Text = e.Parameter as string ?? string.Empty;
+
+            //voorbeeld van hoe je permissies kan checken. In dit geval wordt de EditPanel alleen getoond als de gebruiker een van de opgegeven rollen heeft.
+            bool canEdit = Permissions.HasRole(Role.Admin, Role.Planner, Role.Sales, Role.Finance, Role.Purchasing, Role.Technician);
+
+            if (!canEdit)
+            {
+                EditPanel.Visibility = Visibility.Collapsed;
+            }
         }
-    }
+    } 
 }

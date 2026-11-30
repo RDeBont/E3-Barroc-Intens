@@ -1,29 +1,13 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
 using E3_Barroc_Intens.Helpers;
 using E3_Barroc_Intens.Models;
+using E3_Barroc_Intens.Models.Enums;
 using E3_Barroc_Intens.Views;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
 
 namespace E3_Barroc_Intens
 {
-    /// <summary>
-    /// An empty window that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class MainWindow : Window
     {
         private readonly List<Button> _menuButtons = new();
@@ -33,12 +17,81 @@ namespace E3_Barroc_Intens
             InitializeComponent();
             ShowCurrentUser();
 
-            SetMenu(new List<NavItem>
+            User? user = Session.CurrentUser;
+            if (user != null)
             {
-                new("Accounts", typeof(PlaceholderPage)),
-                new("Klanten & prospects", typeof(PlaceholderPage)),
-                new("Producten & voorraad", typeof(PlaceholderPage))
-            });
+                SetMenu(GetMenuForRole(user.Role));
+            }
+        }
+
+       
+        private static List<NavItem> GetMenuForRole(Role role)
+        {
+            switch (role)
+            {
+                case Role.Admin:
+                    return new List<NavItem>
+                    {
+                        new("Accounts", typeof(PlaceholderPage))
+                    };
+
+                case Role.Head:
+                  
+                    return new List<NavItem>
+                    {
+                        new("Overzicht", typeof(PlaceholderPage)),
+                        new("Sales", typeof(PlaceholderPage)),
+                        new("Finance", typeof(PlaceholderPage)),
+                        new("Inkoop", typeof(PlaceholderPage)),
+                        new("Maintenance", typeof(PlaceholderPage))
+                    };
+
+                case Role.Sales:
+                    return new List<NavItem>
+                    {
+                        new("Klanten & prospects", typeof(PlaceholderPage)),
+                        new("Offertes", typeof(PlaceholderPage)),
+                        new("Contracten", typeof(PlaceholderPage))
+                    };
+
+                case Role.Finance:
+                    return new List<NavItem>
+                    {
+                        new("Facturen", typeof(PlaceholderPage)),
+                        new("Contracten", typeof(PlaceholderPage)),
+                        new("Klanten (BKR)", typeof(PlaceholderPage)),
+                        new("Inkomsten & uitgaven", typeof(PlaceholderPage))
+                    };
+
+                case Role.Purchasing:
+                    return new List<NavItem>
+                    {
+                        new("Producten & voorraad", typeof(PlaceholderPage)),
+                        new("Bijbestellingen", typeof(PlaceholderPage)),
+                        new("Onderdelenmeldingen", typeof(PlaceholderPage)),
+                        new("Leveranciers", typeof(PlaceholderPage)),
+                        new("Opdrachtbonnen", typeof(PlaceholderPage))
+                    };
+
+                case Role.Planner:
+                    return new List<NavItem>
+                    {
+                        new("Planning", typeof(PlaceholderPage)),
+                        new("Storingen", typeof(PlaceholderPage)),
+                        new("Machines", typeof(PlaceholderPage))
+                    };
+
+                case Role.Technician:
+                    return new List<NavItem>
+                    {
+                        new("Mijn afspraken", typeof(PlaceholderPage)),
+                        new("Storingen", typeof(PlaceholderPage)),
+                        new("Machines", typeof(PlaceholderPage))
+                    };
+
+                default:
+                    return new List<NavItem>();
+            }
         }
 
         public void SetMenu(IEnumerable<NavItem> items)

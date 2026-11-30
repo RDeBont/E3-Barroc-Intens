@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace E3_Barroc_Intens.Data
 {
-    // Testdata. Wachtwoord van alle accounts: Welkom123!
+    // Testdata. Wachtwoord van alle accounts: Welkom123! (BCrypt)
     public static class SeedData
     {
         public static void Vul(ModelBuilder modelBuilder)
@@ -18,24 +18,24 @@ namespace E3_Barroc_Intens.Data
         private static void VulMedewerkers(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Medewerker>().HasData(
-                new Medewerker { Id = 1, Naam = "Beheerder", Gebruikersnaam = "admin", Rol = Rol.Admin, WachtwoordHash = "100000.r/PE/pviIkiGgDcWFq34UQ==.clYngbyeCR7q98fT+ojeHlfVN5NUIFQWgVFMl3SHuNc=" },
-                new Medewerker { Id = 2, Naam = "Joris Pulles", Gebruikersnaam = "joris", Rol = Rol.Hoofd, WachtwoordHash = "100000.LP/YuMmQE5Kl5nzJFNB8QQ==.KJjW95Og2uJLAAFjcRvnVWtcC+TkQHtRgAs76arr2fo=" },
-                new Medewerker { Id = 3, Naam = "Maarten Pulles", Gebruikersnaam = "maarten", Rol = Rol.Hoofd, WachtwoordHash = "100000.UDIBUjypaiuVeixbisx4wA==.+zOIY0F/o4zKQXpCFBW/Nk46e3EXupEwZqBbM9ApzlQ=" },
-                new Medewerker { Id = 4, Naam = "John Vrees", Gebruikersnaam = "john", Rol = Rol.Hoofd, WachtwoordHash = "100000.Rpdo13XhII3pzm8BR36RsA==.hVH7zHCvuq+cp3dHIYihzTKRWeoIpmiFgPMu6aMvtA0=" },
-                new Medewerker { Id = 5, Naam = "Simon Nagelkerke", Gebruikersnaam = "simon", Rol = Rol.Hoofd, WachtwoordHash = "100000.AI4/d9x8njT6a0z0YkG6fg==.TrRUNTV5DJfk9UgN3Xb3qNhyokpT4mubcubk+tGgo4s=" },
-                new Medewerker { Id = 6, Naam = "Guillaume de Randamie", Gebruikersnaam = "guillaume", Rol = Rol.Sales, WachtwoordHash = "100000.3CPADBSqblFjTbe7r1WTig==.MpEVMgfElywuAi0AiPClgu8K/sgT2OYrb04R/alepu8=" },
-                new Medewerker { Id = 7, Naam = "Annemie Meijaard", Gebruikersnaam = "annemie", Rol = Rol.Sales, WachtwoordHash = "100000.B0WnjD1u5wNW3o1hmN1JIg==.88xyhxOCWPDLgvUZEspZETWryeiRxprQy0YWvAhWHRQ=" },
-                new Medewerker { Id = 8, Naam = "Ingeborg van Lier", Gebruikersnaam = "ingeborg", Rol = Rol.Finance, WachtwoordHash = "100000.2mDmSVOxusPhV+353bP5fw==.hEzGwWyZzfFbiPoPdWmbR+xIZ0MgQG2tXRAa8zIzYKo=" },
-                new Medewerker { Id = 9, Naam = "Ashley van de Sluis", Gebruikersnaam = "ashley", Rol = Rol.Finance, WachtwoordHash = "100000.eBfn/qCBeAFV6tw8aGZOVQ==.UhH/k/Pn07F564WG8FfIgdyFyOCI79nUy8q2ymuofp0=" },
-                new Medewerker { Id = 10, Naam = "Evelien Rosse", Gebruikersnaam = "evelien", Rol = Rol.Inkoop, WachtwoordHash = "100000.NxBWLqEd7iOB/+RvZ87A6g==.Pb8TPjcza5CjyiM2petVPyUb8NCDrBpz+0kxaqaYlH8=" },
-                new Medewerker { Id = 11, Naam = "Max Roerdomp", Gebruikersnaam = "max", Rol = Rol.Inkoop, WachtwoordHash = "100000.EdwpdJ5+0Y/JaOPiBhRtnA==.Ru9kNxe4mcdca/X75LDzUE27yXcVgvL9/KG3kSXCiA8=" },
-                new Medewerker { Id = 12, Naam = "Jimmy Choi", Gebruikersnaam = "jimmy", Rol = Rol.Planner, WachtwoordHash = "100000.ErRmY+pEXviHeFPiyVStvw==.UQKx4KORDmNo1XK73S8LMZEj+trd9wdVucNgw0C2Vb4=" },
-                new Medewerker { Id = 13, Naam = "Muhammad Demir", Gebruikersnaam = "muhammad", Rol = Rol.Monteur, WachtwoordHash = "100000.LqkgLYQJ53eFgu/HcDVqsQ==.Bd+wImzL80Vvc7cOW58Gnb2W3PN0MAXlIWEaH3pqksY=" },
-                new Medewerker { Id = 14, Naam = "Paul Machielsen", Gebruikersnaam = "paul", Rol = Rol.Monteur, WachtwoordHash = "100000.eD+nLxy+B2SDFMx+VYNB2w==.CNIVcwR/1EhaH87aHSzmpj2DKWp/Rnh4+Rs0BmRnIqg=" },
-                new Medewerker { Id = 15, Naam = "Cindy Passier", Gebruikersnaam = "cindy", Rol = Rol.Monteur, WachtwoordHash = "100000.NG/jWd5tI8o6wv823NIqRQ==.YfMbRk+iR54reZJoiaK5i5AB6ggUe2UBoDPb4mh4mdY=" },
-                new Medewerker { Id = 16, Naam = "Piotr Loszarowski", Gebruikersnaam = "piotr", Rol = Rol.Monteur, WachtwoordHash = "100000.ELNDsYLXbNdF3YwLM+sq4A==.YxW6/Xo8wMJ4zJU/ZG2VbgPTUuAnayA3FzfSISmOR84=" },
+                new Medewerker { Id = 1, Naam = "Beheerder", Gebruikersnaam = "admin", Rol = Rol.Admin, WachtwoordHash = "$2a$12$PCsIaxitrwW7wmJwxPIUeu.STY5wYwXU5CHcl/EkUhEsftVW1hNQG" },
+                new Medewerker { Id = 2, Naam = "Joris Pulles", Gebruikersnaam = "joris", Rol = Rol.Hoofd, WachtwoordHash = "$2a$12$./HcjavCJZp89j/wyn5yxe53bZdo6R1jVGceeQo8/JKE8JTsm39Gu" },
+                new Medewerker { Id = 3, Naam = "Maarten Pulles", Gebruikersnaam = "maarten", Rol = Rol.Hoofd, WachtwoordHash = "$2a$12$6sooEPU72MSTh8G2PuoLzOdGV8p7K0SsPantuBHezH4NKN.v2aLPy" },
+                new Medewerker { Id = 4, Naam = "John Vrees", Gebruikersnaam = "john", Rol = Rol.Hoofd, WachtwoordHash = "$2a$12$jp9SXsQIb9yjOmak0Ymjm.LDZdAK4MUmbdVdGxhts/fOibS78fTCm" },
+                new Medewerker { Id = 5, Naam = "Simon Nagelkerke", Gebruikersnaam = "simon", Rol = Rol.Hoofd, WachtwoordHash = "$2a$12$x7YS2G1fXav2CYLNXyj45ekcNV.NIbh/q8Qs2ZZV49czKzS/MeMnm" },
+                new Medewerker { Id = 6, Naam = "Guillaume de Randamie", Gebruikersnaam = "guillaume", Rol = Rol.Sales, WachtwoordHash = "$2a$12$vtZdlP44enKdFx.3hfG/hOlcwpEO3VVCgJg.N2GSXNB8BfXwiqjTa" },
+                new Medewerker { Id = 7, Naam = "Annemie Meijaard", Gebruikersnaam = "annemie", Rol = Rol.Sales, WachtwoordHash = "$2a$12$aK4fNAm1lCLDGpmrI5RnyeAbTYeQ.8q8zw3RaaIWrGr3YmJrbFKv2" },
+                new Medewerker { Id = 8, Naam = "Ingeborg van Lier", Gebruikersnaam = "ingeborg", Rol = Rol.Finance, WachtwoordHash = "$2a$12$GHW6DUP.ap2rRcFExj127.chpslW0ay1lvMZ9judanOlgHWNmKd.K" },
+                new Medewerker { Id = 9, Naam = "Ashley van de Sluis", Gebruikersnaam = "ashley", Rol = Rol.Finance, WachtwoordHash = "$2a$12$p2Mj.ZVoZ3WldMYzFao.u.YbBWNaDiw93ZnRJv93OzF3tXv6nlB7C" },
+                new Medewerker { Id = 10, Naam = "Evelien Rosse", Gebruikersnaam = "evelien", Rol = Rol.Inkoop, WachtwoordHash = "$2a$12$aE.FNrAB/HKpOh3ai9UnM.g4/V/PQR38Zmbau64LT/bSWJszpSclS" },
+                new Medewerker { Id = 11, Naam = "Max Roerdomp", Gebruikersnaam = "max", Rol = Rol.Inkoop, WachtwoordHash = "$2a$12$tofsh.Tv8V86DhjUtENZgOHVRPOy/oYFIo7EBuDJGxShJCYPX9amW" },
+                new Medewerker { Id = 12, Naam = "Jimmy Choi", Gebruikersnaam = "jimmy", Rol = Rol.Planner, WachtwoordHash = "$2a$12$hSVi7v5HEDdyYy/zMLPLW.IGbEhvmJsj29I4r6JEAdgmmWxc3CZs6" },
+                new Medewerker { Id = 13, Naam = "Muhammad Demir", Gebruikersnaam = "muhammad", Rol = Rol.Monteur, WachtwoordHash = "$2a$12$w25rHvhWXFr4eE2YoAX9K.y9WUPXiqRrSZbAtbN1AW6UVp.6TyXYC" },
+                new Medewerker { Id = 14, Naam = "Paul Machielsen", Gebruikersnaam = "paul", Rol = Rol.Monteur, WachtwoordHash = "$2a$12$zTOovedRYy4IhuMAIWPODug6ThB/bnZtpTzQE.MtxKylfz4vxl3gC" },
+                new Medewerker { Id = 15, Naam = "Cindy Passier", Gebruikersnaam = "cindy", Rol = Rol.Monteur, WachtwoordHash = "$2a$12$cxQxLmqmL7xkGMqGUyQUcelHiH0U0ywAkdF4YjMr9czpJ187frV/a" },
+                new Medewerker { Id = 16, Naam = "Piotr Loszarowski", Gebruikersnaam = "piotr", Rol = Rol.Monteur, WachtwoordHash = "$2a$12$az6/LTVXNDsr7E4GAeYkrOzoZFFkVAA6dHZwY5d/VyYMBuCzcx8B6" },
                 // Inactief account om het inloggen mee te testen
-                new Medewerker { Id = 17, Naam = "Henk Oud", Gebruikersnaam = "henk", Rol = Rol.Sales, WachtwoordHash = "100000.vbn1T0uGwvZXKbyAnoUCcw==.F/Hf1+BCJgNIpBr5gvkXU6TyTn3NCLQakdbUKzfiWPg=", Actief = false }
+                new Medewerker { Id = 17, Naam = "Henk Oud", Gebruikersnaam = "henk", Rol = Rol.Sales, WachtwoordHash = "$2a$12$03INqduH46nMFlZ7moFfYOQ2prxUTUwRL15O2kO99UxfSqFLuZJXu", Actief = false }
             );
         }
 

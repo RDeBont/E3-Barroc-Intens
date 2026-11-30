@@ -11,7 +11,7 @@ namespace E3_Barroc_Intens.Helpers
     {
         public static User? CurrentUser { get; private set; }
 
-        public static void Login(User medewerker) => CurrentUser = medewerker;
+        public static void Login(User user) => CurrentUser = user;
 
         public static void Logout() => CurrentUser = null;
     }

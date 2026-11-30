@@ -282,23 +282,23 @@ namespace E3_Barroc_Intens.Migrations
                 columns: new[] { "Id", "IsActive", "Name", "PasswordHash", "Role", "Username" },
                 values: new object[,]
                 {
-                    { 1, true, "Beheerder", "100000.r/PE/pviIkiGgDcWFq34UQ==.clYngbyeCR7q98fT+ojeHlfVN5NUIFQWgVFMl3SHuNc=", "Admin", "admin" },
-                    { 2, true, "Joris Pulles", "100000.LP/YuMmQE5Kl5nzJFNB8QQ==.KJjW95Og2uJLAAFjcRvnVWtcC+TkQHtRgAs76arr2fo=", "Head", "joris" },
-                    { 3, true, "Maarten Pulles", "100000.UDIBUjypaiuVeixbisx4wA==.+zOIY0F/o4zKQXpCFBW/Nk46e3EXupEwZqBbM9ApzlQ=", "Head", "maarten" },
-                    { 4, true, "John Vrees", "100000.Rpdo13XhII3pzm8BR36RsA==.hVH7zHCvuq+cp3dHIYihzTKRWeoIpmiFgPMu6aMvtA0=", "Head", "john" },
-                    { 5, true, "Simon Nagelkerke", "100000.AI4/d9x8njT6a0z0YkG6fg==.TrRUNTV5DJfk9UgN3Xb3qNhyokpT4mubcubk+tGgo4s=", "Head", "simon" },
-                    { 6, true, "Guillaume de Randamie", "100000.3CPADBSqblFjTbe7r1WTig==.MpEVMgfElywuAi0AiPClgu8K/sgT2OYrb04R/alepu8=", "Sales", "guillaume" },
-                    { 7, true, "Annemie Meijaard", "100000.B0WnjD1u5wNW3o1hmN1JIg==.88xyhxOCWPDLgvUZEspZETWryeiRxprQy0YWvAhWHRQ=", "Sales", "annemie" },
-                    { 8, true, "Ingeborg van Lier", "100000.2mDmSVOxusPhV+353bP5fw==.hEzGwWyZzfFbiPoPdWmbR+xIZ0MgQG2tXRAa8zIzYKo=", "Finance", "ingeborg" },
-                    { 9, true, "Ashley van de Sluis", "100000.eBfn/qCBeAFV6tw8aGZOVQ==.UhH/k/Pn07F564WG8FfIgdyFyOCI79nUy8q2ymuofp0=", "Finance", "ashley" },
-                    { 10, true, "Evelien Rosse", "100000.NxBWLqEd7iOB/+RvZ87A6g==.Pb8TPjcza5CjyiM2petVPyUb8NCDrBpz+0kxaqaYlH8=", "Purchasing", "evelien" },
-                    { 11, true, "Max Roerdomp", "100000.EdwpdJ5+0Y/JaOPiBhRtnA==.Ru9kNxe4mcdca/X75LDzUE27yXcVgvL9/KG3kSXCiA8=", "Purchasing", "max" },
-                    { 12, true, "Jimmy Choi", "100000.ErRmY+pEXviHeFPiyVStvw==.UQKx4KORDmNo1XK73S8LMZEj+trd9wdVucNgw0C2Vb4=", "Planner", "jimmy" },
-                    { 13, true, "Muhammad Demir", "100000.LqkgLYQJ53eFgu/HcDVqsQ==.Bd+wImzL80Vvc7cOW58Gnb2W3PN0MAXlIWEaH3pqksY=", "Technician", "muhammad" },
-                    { 14, true, "Paul Machielsen", "100000.eD+nLxy+B2SDFMx+VYNB2w==.CNIVcwR/1EhaH87aHSzmpj2DKWp/Rnh4+Rs0BmRnIqg=", "Technician", "paul" },
-                    { 15, true, "Cindy Passier", "100000.NG/jWd5tI8o6wv823NIqRQ==.YfMbRk+iR54reZJoiaK5i5AB6ggUe2UBoDPb4mh4mdY=", "Technician", "cindy" },
-                    { 16, true, "Piotr Loszarowski", "100000.ELNDsYLXbNdF3YwLM+sq4A==.YxW6/Xo8wMJ4zJU/ZG2VbgPTUuAnayA3FzfSISmOR84=", "Technician", "piotr" },
-                    { 17, false, "Henk Oud", "100000.vbn1T0uGwvZXKbyAnoUCcw==.F/Hf1+BCJgNIpBr5gvkXU6TyTn3NCLQakdbUKzfiWPg=", "Sales", "henk" }
+                    { 1, true, "Beheerder", "$2a$12$PCsIaxitrwW7wmJwxPIUeu.STY5wYwXU5CHcl/EkUhEsftVW1hNQG", "Admin", "admin" },
+                    { 2, true, "Joris Pulles", "$2a$12$./HcjavCJZp89j/wyn5yxe53bZdo6R1jVGceeQo8/JKE8JTsm39Gu", "Head", "joris" },
+                    { 3, true, "Maarten Pulles", "$2a$12$6sooEPU72MSTh8G2PuoLzOdGV8p7K0SsPantuBHezH4NKN.v2aLPy", "Head", "maarten" },
+                    { 4, true, "John Vrees", "$2a$12$jp9SXsQIb9yjOmak0Ymjm.LDZdAK4MUmbdVdGxhts/fOibS78fTCm", "Head", "john" },
+                    { 5, true, "Simon Nagelkerke", "$2a$12$x7YS2G1fXav2CYLNXyj45ekcNV.NIbh/q8Qs2ZZV49czKzS/MeMnm", "Head", "simon" },
+                    { 6, true, "Guillaume de Randamie", "$2a$12$vtZdlP44enKdFx.3hfG/hOlcwpEO3VVCgJg.N2GSXNB8BfXwiqjTa", "Sales", "guillaume" },
+                    { 7, true, "Annemie Meijaard", "$2a$12$aK4fNAm1lCLDGpmrI5RnyeAbTYeQ.8q8zw3RaaIWrGr3YmJrbFKv2", "Sales", "annemie" },
+                    { 8, true, "Ingeborg van Lier", "$2a$12$GHW6DUP.ap2rRcFExj127.chpslW0ay1lvMZ9judanOlgHWNmKd.K", "Finance", "ingeborg" },
+                    { 9, true, "Ashley van de Sluis", "$2a$12$p2Mj.ZVoZ3WldMYzFao.u.YbBWNaDiw93ZnRJv93OzF3tXv6nlB7C", "Finance", "ashley" },
+                    { 10, true, "Evelien Rosse", "$2a$12$aE.FNrAB/HKpOh3ai9UnM.g4/V/PQR38Zmbau64LT/bSWJszpSclS", "Purchasing", "evelien" },
+                    { 11, true, "Max Roerdomp", "$2a$12$tofsh.Tv8V86DhjUtENZgOHVRPOy/oYFIo7EBuDJGxShJCYPX9amW", "Purchasing", "max" },
+                    { 12, true, "Jimmy Choi", "$2a$12$hSVi7v5HEDdyYy/zMLPLW.IGbEhvmJsj29I4r6JEAdgmmWxc3CZs6", "Planner", "jimmy" },
+                    { 13, true, "Muhammad Demir", "$2a$12$w25rHvhWXFr4eE2YoAX9K.y9WUPXiqRrSZbAtbN1AW6UVp.6TyXYC", "Technician", "muhammad" },
+                    { 14, true, "Paul Machielsen", "$2a$12$zTOovedRYy4IhuMAIWPODug6ThB/bnZtpTzQE.MtxKylfz4vxl3gC", "Technician", "paul" },
+                    { 15, true, "Cindy Passier", "$2a$12$cxQxLmqmL7xkGMqGUyQUcelHiH0U0ywAkdF4YjMr9czpJ187frV/a", "Technician", "cindy" },
+                    { 16, true, "Piotr Loszarowski", "$2a$12$az6/LTVXNDsr7E4GAeYkrOzoZFFkVAA6dHZwY5d/VyYMBuCzcx8B6", "Technician", "piotr" },
+                    { 17, false, "Henk Oud", "$2a$12$03INqduH46nMFlZ7moFfYOQ2prxUTUwRL15O2kO99UxfSqFLuZJXu", "Sales", "henk" }
                 });
 
             migrationBuilder.InsertData(

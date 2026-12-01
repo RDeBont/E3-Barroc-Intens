@@ -21,5 +21,7 @@ namespace E3_Barroc_Intens.Models
 
         [Required]
         public string Text { get; set; } = string.Empty;
+
+
     }
 }

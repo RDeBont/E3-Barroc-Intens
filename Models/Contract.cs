@@ -22,5 +22,7 @@ namespace E3_Barroc_Intens.Models
         public QuoteStatus Status { get; set; } = QuoteStatus.Draft;
 
         public List<ContractLine> Lines { get; set; } = new();
+
+
     }
 }

@@ -11,8 +11,9 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1*" />
-            <ColumnDefinition Width="3*" />
+            <!-- SG - Vaste breedte -->
+            <ColumnDefinition Width="180" />
+            <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
         <Grid Grid.Column="0" Background="{StaticResource BarrocDarkBrush}">
@@ -22,18 +23,18 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <Border Grid.Row="0" Padding="20,20" BorderBrush="{StaticResource BarrocMenuLijnBrush}" BorderThickness="0,0,0,1">
-                <Image Source="{StaticResource LogoMenubalk}" Height="44" HorizontalAlignment="Left" />
+            <Border Grid.Row="0" Padding="8,10,8,12" BorderBrush="{StaticResource BarrocMenuLijnBrush}" BorderThickness="0,0,0,1">
+                <Image Source="{StaticResource LogoMenubalk}" Height="36" HorizontalAlignment="Left" />
             </Border>
 
             <ScrollViewer Grid.Row="1" Padding="0,8,0,0">
                 <StackPanel x:Name="MenuPanel" />
             </ScrollViewer>
 
-            <Border Grid.Row="2" Padding="20,16" BorderBrush="{StaticResource BarrocMenuLijnBrush}" BorderThickness="0,1,0,0">
+            <Border Grid.Row="2" Padding="10,12" BorderBrush="{StaticResource BarrocMenuLijnBrush}" BorderThickness="0,1,0,0">
                 <StackPanel Spacing="2">
-                    <TextBlock x:Name="UserInfoText" Foreground="{StaticResource BarrocMenuTekstGrijsBrush}" FontSize="13" />
-                    <Button Content="Uitloggen" Style="{StaticResource UitlogKnopStyle}" Click="LogoutButton_Click" Margin="0,6,0,0" />
+                    <TextBlock x:Name="UserInfoText" Foreground="{StaticResource BarrocMenuTekstGrijsBrush}" FontSize="12" />
+                    <Button Content="Uitloggen" Style="{StaticResource UitlogKnopStyle}" Click="LogoutButton_Click" Margin="0,2,0,0" />
                 </StackPanel>
             </Border>
         </Grid>

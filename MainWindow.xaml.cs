@@ -20,17 +20,14 @@ namespace E3_Barroc_Intens
             User? user = Session.CurrentUser;
             if (user != null)
             {
-                
                 SetMenu(user.IsHead ? GetHeadMenu() : GetMenuForRole(user.Role));
             }
         }
 
-       
         private static List<NavItem> GetHeadMenu()
         {
             return new List<NavItem>
             {   // Worden later vervangen door de juiste pagina's, maar voorlopig is dit een placeholder
-                // Hier worden later alle correcte paginas getoond 
                 new("Overzicht", typeof(PlaceholderPage)),
                 new("Sales", typeof(PlaceholderPage)),
                 new("Finance", typeof(PlaceholderPage)),
@@ -39,7 +36,6 @@ namespace E3_Barroc_Intens
             };
         }
 
-      
         private static List<NavItem> GetMenuForRole(Role role)
         {
             switch (role)
@@ -53,7 +49,7 @@ namespace E3_Barroc_Intens
                 case Role.Sales:
                     return new List<NavItem>
                     {
-                        new("Klanten & prospects", typeof(PlaceholderPage)),
+                        new("Klanten & prospects", typeof(CustomersPage)),
                         new("Offertes", typeof(PlaceholderPage)),
                         new("Contracten", typeof(PlaceholderPage))
                     };
@@ -133,6 +129,9 @@ namespace E3_Barroc_Intens
             var item = (NavItem)selected.Tag;
             detailFrame.Navigate(item.PageType, item.Title);
 
+            // SG - Een menuknop is altijd het beginpunt: daarachter hoort geen "terug"-geschiedenis
+            detailFrame.BackStack.Clear();
+
             foreach (Button button in _menuButtons)
             {
                 string styleKey = button == selected ? "MenuKnopActiefStyle" : "MenuKnopStyle";
@@ -149,7 +148,6 @@ namespace E3_Barroc_Intens
                 return;
             }
 
-            
             string role = user.IsHead ? $"Hoofd {user.Role}" : user.Role.ToString();
             UserInfoText.Text = $"{user.Name} · {role}";
         }

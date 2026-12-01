@@ -16,6 +16,17 @@
             <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="Transparent" />
             <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="Transparent" />
             <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#212121" />
+
+            <!-- !! Aangevinkte checkbox in huisstijlgeel in plaats van de Windows-accentkleur -->
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#FFD700" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#E6C200" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#CCAC00" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#FFD700" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" Color="#E6C200" />
+            <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" Color="#CCAC00" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#212121" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#212121" />
+            <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#212121" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 
@@ -26,6 +37,16 @@
     <SolidColorBrush x:Key="BarrocGrijsLichtBrush" Color="#F2F2F2" />
     <SolidColorBrush x:Key="BarrocGrijsRandBrush" Color="#E0E0E0" />
     <SolidColorBrush x:Key="BarrocTekstGrijsBrush" Color="#666666" />
+    <SolidColorBrush x:Key="BarrocInvoerRandBrush" Color="#C8C8C8" />
+    <SolidColorBrush x:Key="BarrocAlleenLezenBrush" Color="#EEEEEE" />
+
+    <!-- !! Statuskleuren (labels en meldingen) -->
+    <SolidColorBrush x:Key="BarrocSuccesLichtBrush" Color="#E6F4E6" />
+    <SolidColorBrush x:Key="BarrocSuccesRandBrush" Color="#B5DDB5" />
+    <SolidColorBrush x:Key="BarrocSuccesTekstBrush" Color="#2E6B2E" />
+    <SolidColorBrush x:Key="BarrocWaarschuwingLichtBrush" Color="#FFF6D6" />
+    <SolidColorBrush x:Key="BarrocWaarschuwingRandBrush" Color="#EED27A" />
+    <SolidColorBrush x:Key="BarrocFoutTekstBrush" Color="#B3261E" />
 
     <!-- Fonts -->
     <FontFamily x:Key="HeadingFont">ms-appx:///Assets/Fonts/BigShouldersDisplay-Bold.ttf#Big Shoulders Display</FontFamily>
@@ -87,6 +108,50 @@
         <Setter Property="CornerRadius" Value="4" />
     </Style>
 
+    <!-- !! Compacte knoppen (schermen met veel gegevens, zoals het klantscherm) -->
+    <Style x:Key="KleineKnopStyle" TargetType="Button" BasedOn="{StaticResource SecundaireKnopStyle}">
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CornerRadius" Value="3" />
+    </Style>
+
+    <Style x:Key="KleineHoofdknopStyle" TargetType="Button" BasedOn="{StaticResource HoofdknopStyle}">
+        <Setter Property="Padding" Value="12,4" />
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CornerRadius" Value="3" />
+    </Style>
+
+    <!-- !! Compacte koppen -->
+    <Style x:Key="CompacteTitelStyle" TargetType="TextBlock" BasedOn="{StaticResource PaginaTitelStyle}">
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+
+    <Style x:Key="BlokKopStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource BodyFontBold}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="CharacterSpacing" Value="40" />
+        <Setter Property="Foreground" Value="{StaticResource BarrocDarkBrush}" />
+        <Setter Property="Margin" Value="0,14,0,8" />
+    </Style>
+
+    <!-- !! Kleine labels in tabellen (Klant, Prospect, Actief, Inactief) -->
+    <Style x:Key="BadgeStyle" TargetType="Border">
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="6,1,6,2" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="BadgeTekstStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource BodyFontBold}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="11" />
+    </Style>
+
     <!-- Invoervelden (geen x:Key = geldt automatisch voor alle velden in de app) -->
     <Style TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
         <Setter Property="MinHeight" Value="36" />
@@ -139,8 +204,8 @@
         <Setter Property="BorderThickness" Value="4,0,0,0" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="Padding" Value="20,12" />
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="FontSize" Value="14" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -182,7 +247,7 @@
     <Style x:Key="UitlogKnopStyle" TargetType="Button" BasedOn="{StaticResource MenuKnopStyle}">
         <Setter Property="Foreground" Value="{StaticResource BarrocYellowBrush}" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="Padding" Value="0,2" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="0,1" />
+        <Setter Property="FontSize" Value="12" />
     </Style>
 </ResourceDictionary>

@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace E3_Barroc_Intens.Models
 {
@@ -47,6 +48,11 @@ namespace E3_Barroc_Intens.Models
 
         public List<Note> Notes { get; set; } = new();
         public List<Contract> Contracts { get; set; } = new();
+
+        [NotMapped] public bool IsProspect => !IsCustomer;
+        [NotMapped] public bool IsActiveCustomer => IsCustomer && IsActive;
+        [NotMapped] public bool IsInactive => !IsActive;
+        [NotMapped] public bool IsActiveProspect => !IsCustomer && IsActive;
     }
 }
     

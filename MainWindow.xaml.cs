@@ -29,6 +29,7 @@ namespace E3_Barroc_Intens
             return new List<NavItem>
             {   // Worden later vervangen door de juiste pagina's, maar voorlopig is dit een placeholder
                 new("Overzicht", typeof(PlaceholderPage)),
+                new("Klanten en Prospects", typeof(CustomersPage)),
                 new("Sales", typeof(PlaceholderPage)),
                 new("Finance", typeof(PlaceholderPage)),
                 new("Inkoop", typeof(PlaceholderPage)),
@@ -59,7 +60,7 @@ namespace E3_Barroc_Intens
                     {
                         new("Facturen", typeof(PlaceholderPage)),
                         new("Contracten", typeof(PlaceholderPage)),
-                        new("Klanten (BKR)", typeof(PlaceholderPage)),
+                        new("Klanten (BKR)", typeof(CustomersPage)),
                         new("Inkomsten & uitgaven", typeof(PlaceholderPage))
                     };
 

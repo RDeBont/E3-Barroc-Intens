@@ -1,6 +1,8 @@
 using System.Linq;
 using E3_Barroc_Intens.Data;
+using E3_Barroc_Intens.Helpers;
 using E3_Barroc_Intens.Models;
+using E3_Barroc_Intens.Models.Enums;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
@@ -12,6 +14,8 @@ namespace E3_Barroc_Intens.Views
         // Gekozen filter: "All", "Prospects" of "Customers" (staat in de Tag van de knop)
         private string _filter = "All";
 
+        private bool _canEdit;
+
         public CustomersPage()
         {
             InitializeComponent();
@@ -21,6 +25,18 @@ namespace E3_Barroc_Intens.Views
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             base.OnNavigatedTo(e);
+            // Check of de gebruiker de rol Sales heeft, zodat hij/zij nieuwe prospects kan toevoegen
+            _canEdit = Permissions.HasRole(Role.Sales);
+
+            if (_canEdit)
+            {
+                newIntakeButton.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                newIntakeButton.Visibility = Visibility.Collapsed;
+            }
+
             LoadCustomers();
         }
 
@@ -69,6 +85,11 @@ namespace E3_Barroc_Intens.Views
 
         private void newIntakeButton_Click(object sender, RoutedEventArgs e)
         {
+            if (!_canEdit)
+            {
+                return;
+            }
+
             // Zonder Id opent het klantscherm leeg, voor een nieuwe prospect
             Frame.Navigate(typeof(CustomerDetailPage));
         }

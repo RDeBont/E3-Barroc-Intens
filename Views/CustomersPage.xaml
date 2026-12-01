@@ -123,7 +123,8 @@
                 </StackPanel>
             </Border>
 
-            <Button Grid.Column="3"
+            <Button x:Name="newIntakeButton"
+                    Grid.Column="3"
                     Content="Nieuwe intake"
                     Style="{StaticResource KleineHoofdknopStyle}"
                     Click="newIntakeButton_Click" />

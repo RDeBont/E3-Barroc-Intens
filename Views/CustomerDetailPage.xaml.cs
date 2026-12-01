@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using E3_Barroc_Intens.Data;
 using E3_Barroc_Intens.Helpers;
 using E3_Barroc_Intens.Models;
+using E3_Barroc_Intens.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -17,6 +18,8 @@ namespace E3_Barroc_Intens.Views
     {
         private int _customerId;
         private bool _dialogOpen;
+        private bool _canEdit;
+        private bool _canCheckBkr;
 
         public CustomerDetailPage()
         {
@@ -28,6 +31,9 @@ namespace E3_Barroc_Intens.Views
         {
             base.OnNavigatedTo(e);
 
+            _canEdit = Permissions.HasRole(Role.Sales);
+            _canCheckBkr = Permissions.HasRole(Role.Finance);
+
             if (e.Parameter == null)
             {
                 StartNewIntake();
@@ -36,6 +42,46 @@ namespace E3_Barroc_Intens.Views
             {
                 _customerId = (int)e.Parameter;
                 LoadCustomer();
+            }
+
+            ApplyPermissions();
+        }
+
+        private void ApplyPermissions()
+        {
+            nameTextBox.IsReadOnly = !_canEdit;
+            phoneTextBox.IsReadOnly = !_canEdit;
+            emailTextBox.IsReadOnly = !_canEdit;
+            visitStreetTextBox.IsReadOnly = !_canEdit;
+            visitPostalCodeTextBox.IsReadOnly = !_canEdit;
+            visitCityTextBox.IsReadOnly = !_canEdit;
+            invoiceStreetTextBox.IsReadOnly = !_canEdit;
+            invoicePostalCodeTextBox.IsReadOnly = !_canEdit;
+            invoiceCityTextBox.IsReadOnly = !_canEdit;
+            sameAsVisitAddressCheckBox.IsEnabled = _canEdit;
+
+            if (_canEdit)
+            {
+                saveButton.Visibility = Visibility.Visible;
+                noteTextBox.Visibility = Visibility.Visible;
+                addNoteButton.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                saveButton.Visibility = Visibility.Collapsed;
+                noteTextBox.Visibility = Visibility.Collapsed;
+                addNoteButton.Visibility = Visibility.Collapsed;
+                activeButton.Visibility = Visibility.Collapsed;
+                convertButton.Visibility = Visibility.Collapsed;
+            }
+
+            if (_canCheckBkr)
+            {
+                bkrRegisterButton.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                bkrRegisterButton.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -126,6 +172,13 @@ namespace E3_Barroc_Intens.Views
         // De knoppen onderaan hangen af van de klant: alleen een prospect kan klant worden
         private void ShowButtons(Customer customer)
         {
+            if (!_canEdit)
+            {
+                activeButton.Visibility = Visibility.Collapsed;
+                convertButton.Visibility = Visibility.Collapsed;
+                return;
+            }
+
             activeButton.Content = customer.IsActive ? "Inactief maken" : "Actief maken";
             activeButton.Visibility = Visibility.Visible;
             convertButton.Visibility = customer.IsCustomer ? Visibility.Collapsed : Visibility.Visible;
@@ -140,6 +193,11 @@ namespace E3_Barroc_Intens.Views
 
         private void saveButton_Click(object sender, RoutedEventArgs e)
         {
+            if (!_canEdit)
+            {
+                return;
+            }
+
             // Bij het vinkje is het factuuradres hetzelfde als het bezoekadres
             if (sameAsVisitAddressCheckBox.IsChecked == true)
             {
@@ -222,6 +280,11 @@ namespace E3_Barroc_Intens.Views
 
         private void addNoteButton_Click(object sender, RoutedEventArgs e)
         {
+            if (!_canEdit)
+            {
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(noteTextBox.Text))
             {
                 ShowError("Typ eerst een notitie.");
@@ -252,6 +315,11 @@ namespace E3_Barroc_Intens.Views
 
         private async void bkrRegisterButton_Click(object sender, RoutedEventArgs e)
         {
+            if (!_canCheckBkr)
+            {
+                return;
+            }
+
             bool confirmed = await AskConfirmation("BKR-controle vastleggen",
                 $"Wil je vastleggen dat de BKR-controle voor {titleTextBlock.Text} vandaag door jou is uitgevoerd?",
                 "Vastleggen");
@@ -285,6 +353,11 @@ namespace E3_Barroc_Intens.Views
 
         private async void convertButton_Click(object sender, RoutedEventArgs e)
         {
+            if (!_canEdit)
+            {
+                return;
+            }
+
             bool confirmed = await AskConfirmation("Omzetten naar klant",
                 $"Wil je {titleTextBlock.Text} omzetten naar klant? Er wordt dan een klantnummer toegekend.",
                 "Omzetten");
@@ -334,6 +407,11 @@ namespace E3_Barroc_Intens.Views
 
         private async void activeButton_Click(object sender, RoutedEventArgs e)
         {
+            if (!_canEdit)
+            {
+                return;
+            }
+
             string buttonText = (string)activeButton.Content;
             bool confirmed = await AskConfirmation(buttonText, $"Wil je {titleTextBlock.Text} {buttonText.ToLower()}?", buttonText);
             if (!confirmed)

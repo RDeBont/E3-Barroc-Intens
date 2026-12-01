@@ -1,6 +1,6 @@
+using System.Linq;
+using E3_Barroc_Intens.Data;
 using E3_Barroc_Intens.Helpers;
-using E3_Barroc_Intens.Models;
-using E3_Barroc_Intens.Models.Enums;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
@@ -20,6 +20,7 @@ namespace E3_Barroc_Intens.Views
             TryLogin();
         }
 
+       
         private void PasswordInput_KeyDown(object sender, KeyRoutedEventArgs e)
         {
             if (e.Key == VirtualKey.Enter)
@@ -27,7 +28,7 @@ namespace E3_Barroc_Intens.Views
                 TryLogin();
             }
         }
-
+  
         private void UsernameInput_TextChanged(object sender, TextChangedEventArgs e)
         {
             ErrorInfoBar.IsOpen = false;
@@ -46,8 +47,20 @@ namespace E3_Barroc_Intens.Views
                 return;
             }
 
-            // SG - Id 1 = Beheerder uit de testdata, nodig voor notities en BKR
-            Session.Login(new Medewerker { Id = 1, Naam = "Beheerder", Rol = Rol.Admin });
+            using var db = new AppDbContext();
+
+            string username = UsernameInput.Text.Trim();
+            var user = db.Users.FirstOrDefault(u => u.Username == username);
+
+            if (user == null
+                || !user.IsActive
+                || !PasswordHelper.Verify(PasswordInput.Password, user.PasswordHash))
+            {
+                ErrorInfoBar.IsOpen = true;
+                return;
+            }
+
+            Session.Login(user);
 
             var mainWindow = new MainWindow();
             mainWindow.Activate();

@@ -6,14 +6,13 @@ using System.Threading.Tasks;
 
 namespace E3_Barroc_Intens.Models.Enums
 {
-    public enum Rol
+    public enum Role
     {
         Admin,
-        Hoofd,
         Sales,
         Finance,
-        Inkoop,
+        Purchasing,
         Planner,
-        Monteur
+        Technician
     }
 }

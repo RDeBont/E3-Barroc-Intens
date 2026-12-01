@@ -10,13 +10,13 @@ namespace E3_Barroc_Intens.Data
 {
     public class AppDbContext : DbContext
     {
-        public DbSet<Medewerker> Medewerkers => Set<Medewerker>();
-        public DbSet<Klant> Klanten => Set<Klant>();
-        public DbSet<Notitie> Notities => Set<Notitie>();
-        public DbSet<Product> Producten => Set<Product>();
-        public DbSet<Voorraadmutatie> Voorraadmutaties => Set<Voorraadmutatie>();
-        public DbSet<Offerte> Offertes => Set<Offerte>();
-        public DbSet<Offerteregel> Offerteregels => Set<Offerteregel>();
+        public DbSet<User> Users => Set<User>();
+        public DbSet<Customer> Customers => Set<Customer>();
+        public DbSet<Note> Notes => Set<Note>();
+        public DbSet<Product> Products => Set<Product>();
+        public DbSet<StockMutation> StockMutations => Set<StockMutation>();
+        public DbSet<Contract> Contracts => Set<Contract>();
+        public DbSet<ContractLine> ContractLines => Set<ContractLine>();
 
         private const string ConnectionString =
             "server=localhost;port=3306;database=e3_barroc_intens;user=root;password=";
@@ -30,62 +30,61 @@ namespace E3_Barroc_Intens.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Unieke indexen
-            modelBuilder.Entity<Medewerker>()
-                .HasIndex(m => m.Gebruikersnaam).IsUnique();
+            // Unique indexes
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Username).IsUnique();
 
             modelBuilder.Entity<Product>()
-                .HasIndex(p => p.Code).IsUnique();
+                .HasIndex(p => p.ProductCode).IsUnique();
 
-            // MySQL staat meerdere NULL-waarden toe in een unieke index → prospects zonder klantnummer kunnen gewoon
-            modelBuilder.Entity<Klant>()
-                .HasIndex(k => k.Klantnummer).IsUnique();
+            // MySQL allows multiple NULLs in a unique index → prospects without customer number are fine
+            modelBuilder.Entity<Customer>()
+                .HasIndex(c => c.CustomerNumber).IsUnique();
 
-            // Enums als tekst opslaan (leesbaar in de database)
-            modelBuilder.Entity<Medewerker>().Property(m => m.Rol).HasConversion<string>().HasMaxLength(20);
-            modelBuilder.Entity<Product>().Property(p => p.Productgroep).HasConversion<string>().HasMaxLength(30);
-            modelBuilder.Entity<Offerte>().Property(o => o.Status).HasConversion<string>().HasMaxLength(20);
+            // Store enums as text
+            modelBuilder.Entity<User>().Property(u => u.Role).HasConversion<string>().HasMaxLength(20);
+            modelBuilder.Entity<Product>().Property(p => p.Category).HasConversion<string>().HasMaxLength(30);
+            modelBuilder.Entity<Contract>().Property(c => c.Status).HasConversion<string>().HasMaxLength(20);
 
-            // Relaties met Medewerker: niet cascade-deleten
-            modelBuilder.Entity<Klant>()
-                .HasOne(k => k.BkrMedewerker).WithMany()
-                .HasForeignKey(k => k.BkrMedewerkerId)
+            // Relations with User: no cascade delete
+            modelBuilder.Entity<Customer>()
+                .HasOne(c => c.BkrCheckedBy).WithMany()
+                .HasForeignKey(c => c.BkrCheckedById)
                 .OnDelete(DeleteBehavior.SetNull);
 
-            modelBuilder.Entity<Notitie>()
-                .HasOne(n => n.Medewerker).WithMany()
-                .HasForeignKey(n => n.MedewerkerId)
+            modelBuilder.Entity<Note>()
+                .HasOne(n => n.User).WithMany()
+                .HasForeignKey(n => n.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<Voorraadmutatie>()
-                .HasOne(v => v.Medewerker).WithMany()
-                .HasForeignKey(v => v.MedewerkerId)
+            modelBuilder.Entity<StockMutation>()
+                .HasOne(s => s.User).WithMany()
+                .HasForeignKey(s => s.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<Offerte>()
-                .HasOne(o => o.Medewerker).WithMany()
-                .HasForeignKey(o => o.MedewerkerId)
+            modelBuilder.Entity<Contract>()
+                .HasOne(c => c.User).WithMany()
+                .HasForeignKey(c => c.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Product niet verwijderen als het in een offerte of mutatie zit
-            modelBuilder.Entity<Offerteregel>()
-                .HasOne(r => r.Product).WithMany()
-                .HasForeignKey(r => r.ProductId)
+            // Don't delete a product that is used in a contract line or mutation
+            modelBuilder.Entity<ContractLine>()
+                .HasOne(l => l.Product).WithMany()
+                .HasForeignKey(l => l.ProductId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<Voorraadmutatie>()
-                .HasOne(v => v.Product).WithMany()
-                .HasForeignKey(v => v.ProductId)
+            modelBuilder.Entity<StockMutation>()
+                .HasOne(s => s.Product).WithMany()
+                .HasForeignKey(s => s.ProductId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Offerteregels gaan mee weg met de offerte
-            modelBuilder.Entity<Offerteregel>()
-                .HasOne(r => r.Offerte).WithMany(o => o.Regels)
-                .HasForeignKey(r => r.OfferteId)
+            // Contract lines are deleted with the contract
+            modelBuilder.Entity<ContractLine>()
+                .HasOne(l => l.Contract).WithMany(c => c.Lines)
+                .HasForeignKey(l => l.ContractId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            SeedData.Vul(modelBuilder);
-
+            SeedData.Seed(modelBuilder);
         }
     }
 }

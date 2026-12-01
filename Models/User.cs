@@ -8,21 +8,22 @@ using E3_Barroc_Intens.Models.Enums;
 
 namespace E3_Barroc_Intens.Models
 {
-    public class Medewerker
+    public class User
     {
         public int Id { get; set; }
 
         [Required, MaxLength(100)]
-        public string Naam { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
 
         [Required, MaxLength(50)]
-        public string Gebruikersnaam { get; set; } = string.Empty;
+        public string Username { get; set; } = string.Empty;
 
         [Required, MaxLength(255)]
-        public string WachtwoordHash { get; set; } = string.Empty;
+        public string PasswordHash { get; set; } = string.Empty;
 
-        public Rol Rol { get; set; }
+        public Role Role { get; set; }
+        public bool IsHead { get; set; }
 
-        public bool Actief { get; set; } = true;
+        public bool IsActive { get; set; } = true;
     }
 }

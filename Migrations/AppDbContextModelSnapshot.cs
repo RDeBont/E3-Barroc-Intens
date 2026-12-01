@@ -22,7 +22,7 @@ namespace E3_Barroc_Intens.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Klant", b =>
+            modelBuilder.Entity("E3_Barroc_Intens.Models.Contract", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -30,399 +30,10 @@ namespace E3_Barroc_Intens.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<bool>("Actief")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<string>("BezoekHuisnummer")
-                        .HasMaxLength(10)
-                        .HasColumnType("varchar(10)");
-
-                    b.Property<string>("BezoekPlaats")
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<string>("BezoekPostcode")
-                        .HasMaxLength(10)
-                        .HasColumnType("varchar(10)");
-
-                    b.Property<string>("BezoekStraat")
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<DateTime?>("BkrDatum")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<int?>("BkrMedewerkerId")
+                    b.Property<int>("CustomerId")
                         .HasColumnType("int");
 
-                    b.Property<bool>("BkrUitgevoerd")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(150)
-                        .HasColumnType("varchar(150)");
-
-                    b.Property<string>("FactuurHuisnummer")
-                        .HasMaxLength(10)
-                        .HasColumnType("varchar(10)");
-
-                    b.Property<string>("FactuurPlaats")
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<string>("FactuurPostcode")
-                        .HasMaxLength(10)
-                        .HasColumnType("varchar(10)");
-
-                    b.Property<string>("FactuurStraat")
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<bool>("IsKlant")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<string>("Klantnummer")
-                        .HasMaxLength(20)
-                        .HasColumnType("varchar(20)");
-
-                    b.Property<string>("Naam")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("varchar(150)");
-
-                    b.Property<string>("Telefoon")
-                        .HasMaxLength(20)
-                        .HasColumnType("varchar(20)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("BkrMedewerkerId");
-
-                    b.HasIndex("Klantnummer")
-                        .IsUnique();
-
-                    b.ToTable("Klanten");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Actief = true,
-                            BezoekHuisnummer = "3",
-                            BezoekPlaats = "Breda",
-                            BezoekPostcode = "4811 XA",
-                            BezoekStraat = "Grote Markt",
-                            BkrDatum = new DateTime(2026, 11, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            BkrMedewerkerId = 8,
-                            BkrUitgevoerd = true,
-                            Email = "info@dekroon.nl",
-                            FactuurHuisnummer = "3",
-                            FactuurPlaats = "Breda",
-                            FactuurPostcode = "4811 XA",
-                            FactuurStraat = "Grote Markt",
-                            IsKlant = true,
-                            Klantnummer = "15",
-                            Naam = "Café De Kroon",
-                            Telefoon = "076 123 4567"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Actief = true,
-                            BezoekHuisnummer = "12",
-                            BezoekPlaats = "Bergen op Zoom",
-                            BezoekPostcode = "4611 GW",
-                            BezoekStraat = "Markt",
-                            BkrDatum = new DateTime(2026, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            BkrMedewerkerId = 9,
-                            BkrUitgevoerd = true,
-                            Email = "jan@bistrojan.nl",
-                            FactuurHuisnummer = "88",
-                            FactuurPlaats = "Bergen op Zoom",
-                            FactuurPostcode = "4600 AB",
-                            FactuurStraat = "Postbus",
-                            IsKlant = true,
-                            Klantnummer = "16",
-                            Naam = "Bistro Jan",
-                            Telefoon = "0164 234 567"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Actief = true,
-                            BezoekHuisnummer = "1",
-                            BezoekPlaats = "Tilburg",
-                            BezoekPostcode = "5038 CA",
-                            BezoekStraat = "Stationsplein",
-                            BkrUitgevoerd = false,
-                            Email = "receptie@hotelzuid.nl",
-                            FactuurHuisnummer = "1",
-                            FactuurPlaats = "Tilburg",
-                            FactuurPostcode = "5038 CA",
-                            FactuurStraat = "Stationsplein",
-                            IsKlant = false,
-                            Naam = "Hotel Zuid",
-                            Telefoon = "013 345 6789"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Actief = true,
-                            BezoekHuisnummer = "4",
-                            BezoekPlaats = "Roosendaal",
-                            BezoekPostcode = "4703 GA",
-                            BezoekStraat = "Kade",
-                            BkrUitgevoerd = false,
-                            Email = "bas@lunchroombas.nl",
-                            FactuurHuisnummer = "4",
-                            FactuurPlaats = "Roosendaal",
-                            FactuurPostcode = "4703 GA",
-                            FactuurStraat = "Kade",
-                            IsKlant = false,
-                            Naam = "Lunchroom Bas",
-                            Telefoon = "0165 456 789"
-                        });
-                });
-
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Medewerker", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<bool>("Actief")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<string>("Gebruikersnaam")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("varchar(50)");
-
-                    b.Property<string>("Naam")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<string>("Rol")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("varchar(20)");
-
-                    b.Property<string>("WachtwoordHash")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("varchar(255)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Gebruikersnaam")
-                        .IsUnique();
-
-                    b.ToTable("Medewerkers");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Actief = true,
-                            Gebruikersnaam = "admin",
-                            Naam = "Beheerder",
-                            Rol = "Admin",
-                            WachtwoordHash = "100000.r/PE/pviIkiGgDcWFq34UQ==.clYngbyeCR7q98fT+ojeHlfVN5NUIFQWgVFMl3SHuNc="
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Actief = true,
-                            Gebruikersnaam = "joris",
-                            Naam = "Joris Pulles",
-                            Rol = "Hoofd",
-                            WachtwoordHash = "100000.LP/YuMmQE5Kl5nzJFNB8QQ==.KJjW95Og2uJLAAFjcRvnVWtcC+TkQHtRgAs76arr2fo="
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Actief = true,
-                            Gebruikersnaam = "maarten",
-                            Naam = "Maarten Pulles",
-                            Rol = "Hoofd",
-                            WachtwoordHash = "100000.UDIBUjypaiuVeixbisx4wA==.+zOIY0F/o4zKQXpCFBW/Nk46e3EXupEwZqBbM9ApzlQ="
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Actief = true,
-                            Gebruikersnaam = "john",
-                            Naam = "John Vrees",
-                            Rol = "Hoofd",
-                            WachtwoordHash = "100000.Rpdo13XhII3pzm8BR36RsA==.hVH7zHCvuq+cp3dHIYihzTKRWeoIpmiFgPMu6aMvtA0="
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Actief = true,
-                            Gebruikersnaam = "simon",
-                            Naam = "Simon Nagelkerke",
-                            Rol = "Hoofd",
-                            WachtwoordHash = "100000.AI4/d9x8njT6a0z0YkG6fg==.TrRUNTV5DJfk9UgN3Xb3qNhyokpT4mubcubk+tGgo4s="
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Actief = true,
-                            Gebruikersnaam = "guillaume",
-                            Naam = "Guillaume de Randamie",
-                            Rol = "Sales",
-                            WachtwoordHash = "100000.3CPADBSqblFjTbe7r1WTig==.MpEVMgfElywuAi0AiPClgu8K/sgT2OYrb04R/alepu8="
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Actief = true,
-                            Gebruikersnaam = "annemie",
-                            Naam = "Annemie Meijaard",
-                            Rol = "Sales",
-                            WachtwoordHash = "100000.B0WnjD1u5wNW3o1hmN1JIg==.88xyhxOCWPDLgvUZEspZETWryeiRxprQy0YWvAhWHRQ="
-                        },
-                        new
-                        {
-                            Id = 8,
-                            Actief = true,
-                            Gebruikersnaam = "ingeborg",
-                            Naam = "Ingeborg van Lier",
-                            Rol = "Finance",
-                            WachtwoordHash = "100000.2mDmSVOxusPhV+353bP5fw==.hEzGwWyZzfFbiPoPdWmbR+xIZ0MgQG2tXRAa8zIzYKo="
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Actief = true,
-                            Gebruikersnaam = "ashley",
-                            Naam = "Ashley van de Sluis",
-                            Rol = "Finance",
-                            WachtwoordHash = "100000.eBfn/qCBeAFV6tw8aGZOVQ==.UhH/k/Pn07F564WG8FfIgdyFyOCI79nUy8q2ymuofp0="
-                        },
-                        new
-                        {
-                            Id = 10,
-                            Actief = true,
-                            Gebruikersnaam = "evelien",
-                            Naam = "Evelien Rosse",
-                            Rol = "Inkoop",
-                            WachtwoordHash = "100000.NxBWLqEd7iOB/+RvZ87A6g==.Pb8TPjcza5CjyiM2petVPyUb8NCDrBpz+0kxaqaYlH8="
-                        },
-                        new
-                        {
-                            Id = 11,
-                            Actief = true,
-                            Gebruikersnaam = "max",
-                            Naam = "Max Roerdomp",
-                            Rol = "Inkoop",
-                            WachtwoordHash = "100000.EdwpdJ5+0Y/JaOPiBhRtnA==.Ru9kNxe4mcdca/X75LDzUE27yXcVgvL9/KG3kSXCiA8="
-                        },
-                        new
-                        {
-                            Id = 12,
-                            Actief = true,
-                            Gebruikersnaam = "jimmy",
-                            Naam = "Jimmy Choi",
-                            Rol = "Planner",
-                            WachtwoordHash = "100000.ErRmY+pEXviHeFPiyVStvw==.UQKx4KORDmNo1XK73S8LMZEj+trd9wdVucNgw0C2Vb4="
-                        },
-                        new
-                        {
-                            Id = 13,
-                            Actief = true,
-                            Gebruikersnaam = "muhammad",
-                            Naam = "Muhammad Demir",
-                            Rol = "Monteur",
-                            WachtwoordHash = "100000.LqkgLYQJ53eFgu/HcDVqsQ==.Bd+wImzL80Vvc7cOW58Gnb2W3PN0MAXlIWEaH3pqksY="
-                        },
-                        new
-                        {
-                            Id = 14,
-                            Actief = true,
-                            Gebruikersnaam = "paul",
-                            Naam = "Paul Machielsen",
-                            Rol = "Monteur",
-                            WachtwoordHash = "100000.eD+nLxy+B2SDFMx+VYNB2w==.CNIVcwR/1EhaH87aHSzmpj2DKWp/Rnh4+Rs0BmRnIqg="
-                        },
-                        new
-                        {
-                            Id = 15,
-                            Actief = true,
-                            Gebruikersnaam = "cindy",
-                            Naam = "Cindy Passier",
-                            Rol = "Monteur",
-                            WachtwoordHash = "100000.NG/jWd5tI8o6wv823NIqRQ==.YfMbRk+iR54reZJoiaK5i5AB6ggUe2UBoDPb4mh4mdY="
-                        },
-                        new
-                        {
-                            Id = 16,
-                            Actief = true,
-                            Gebruikersnaam = "piotr",
-                            Naam = "Piotr Loszarowski",
-                            Rol = "Monteur",
-                            WachtwoordHash = "100000.ELNDsYLXbNdF3YwLM+sq4A==.YxW6/Xo8wMJ4zJU/ZG2VbgPTUuAnayA3FzfSISmOR84="
-                        },
-                        new
-                        {
-                            Id = 17,
-                            Actief = false,
-                            Gebruikersnaam = "henk",
-                            Naam = "Henk Oud",
-                            Rol = "Sales",
-                            WachtwoordHash = "100000.vbn1T0uGwvZXKbyAnoUCcw==.F/Hf1+BCJgNIpBr5gvkXU6TyTn3NCLQakdbUKzfiWPg="
-                        });
-                });
-
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Notitie", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("Datum")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<int>("KlantId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("MedewerkerId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Tekst")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("KlantId");
-
-                    b.HasIndex("MedewerkerId");
-
-                    b.ToTable("Notities");
-                });
-
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Offerte", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("KlantId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("MedewerkerId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("Offertedatum")
+                    b.Property<DateTime>("QuoteDate")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Status")
@@ -430,16 +41,19 @@ namespace E3_Barroc_Intens.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("varchar(20)");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("KlantId");
+                    b.HasIndex("CustomerId");
 
-                    b.HasIndex("MedewerkerId");
+                    b.HasIndex("UserId");
 
-                    b.ToTable("Offertes");
+                    b.ToTable("Contracts");
                 });
 
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Offerteregel", b =>
+            modelBuilder.Entity("E3_Barroc_Intens.Models.ContractLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -447,31 +61,218 @@ namespace E3_Barroc_Intens.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Aantal")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Eenheid")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("varchar(30)");
-
-                    b.Property<int>("OfferteId")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("PrijsExclBtw")
+                    b.Property<decimal>("AgreedPrice")
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("ContractId")
+                        .HasColumnType("int");
 
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("OfferteId");
+                    b.HasIndex("ContractId");
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("Offerteregels");
+                    b.ToTable("ContractLines");
+                });
+
+            modelBuilder.Entity("E3_Barroc_Intens.Models.Customer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("BkrChecked")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("BkrCheckedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int?>("BkrCheckedById")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CustomerNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<string>("InvoiceCity")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("InvoiceHouseNumber")
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("InvoicePostalCode")
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("InvoiceStreet")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsCustomer")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<string>("Phone")
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("VisitCity")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("VisitHouseNumber")
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("VisitPostalCode")
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("VisitStreet")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BkrCheckedById");
+
+                    b.HasIndex("CustomerNumber")
+                        .IsUnique();
+
+                    b.ToTable("Customers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BkrChecked = true,
+                            BkrCheckedAt = new DateTime(2026, 11, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            BkrCheckedById = 8,
+                            CustomerNumber = "15",
+                            Email = "info@dekroon.nl",
+                            InvoiceCity = "Breda",
+                            InvoiceHouseNumber = "3",
+                            InvoicePostalCode = "4811 XA",
+                            InvoiceStreet = "Grote Markt",
+                            IsActive = true,
+                            IsCustomer = true,
+                            Name = "Café De Kroon",
+                            Phone = "076 123 4567",
+                            VisitCity = "Breda",
+                            VisitHouseNumber = "3",
+                            VisitPostalCode = "4811 XA",
+                            VisitStreet = "Grote Markt"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BkrChecked = true,
+                            BkrCheckedAt = new DateTime(2026, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            BkrCheckedById = 9,
+                            CustomerNumber = "16",
+                            Email = "jan@bistrojan.nl",
+                            InvoiceCity = "Bergen op Zoom",
+                            InvoiceHouseNumber = "88",
+                            InvoicePostalCode = "4600 AB",
+                            InvoiceStreet = "Postbus",
+                            IsActive = true,
+                            IsCustomer = true,
+                            Name = "Bistro Jan",
+                            Phone = "0164 234 567",
+                            VisitCity = "Bergen op Zoom",
+                            VisitHouseNumber = "12",
+                            VisitPostalCode = "4611 GW",
+                            VisitStreet = "Markt"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BkrChecked = false,
+                            Email = "receptie@hotelzuid.nl",
+                            InvoiceCity = "Tilburg",
+                            InvoiceHouseNumber = "1",
+                            InvoicePostalCode = "5038 CA",
+                            InvoiceStreet = "Stationsplein",
+                            IsActive = true,
+                            IsCustomer = false,
+                            Name = "Hotel Zuid",
+                            Phone = "013 345 6789",
+                            VisitCity = "Tilburg",
+                            VisitHouseNumber = "1",
+                            VisitPostalCode = "5038 CA",
+                            VisitStreet = "Stationsplein"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            BkrChecked = false,
+                            Email = "bas@lunchroombas.nl",
+                            InvoiceCity = "Roosendaal",
+                            InvoiceHouseNumber = "4",
+                            InvoicePostalCode = "4703 GA",
+                            InvoiceStreet = "Kade",
+                            IsActive = true,
+                            IsCustomer = false,
+                            Name = "Lunchroom Bas",
+                            Phone = "0165 456 789",
+                            VisitCity = "Roosendaal",
+                            VisitHouseNumber = "4",
+                            VisitPostalCode = "4703 GA",
+                            VisitStreet = "Kade"
+                        });
+                });
+
+            modelBuilder.Entity("E3_Barroc_Intens.Models.Note", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Notes");
                 });
 
             modelBuilder.Entity("E3_Barroc_Intens.Models.Product", b =>
@@ -482,370 +283,370 @@ namespace E3_Barroc_Intens.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<bool>("Actief")
-                        .HasColumnType("tinyint(1)");
+                    b.Property<string>("Brand")
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
-                    b.Property<decimal>("BtwPercentage")
-                        .HasPrecision(5, 2)
-                        .HasColumnType("decimal(5,2)");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("varchar(20)");
-
-                    b.Property<string>("Eenheid")
+                    b.Property<string>("Category")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("varchar(30)");
 
-                    b.Property<decimal?>("Installatiekosten")
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal?>("InstallationCost")
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
 
-                    b.Property<string>("Merk")
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
 
-                    b.Property<string>("Naam")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("varchar(150)");
 
-                    b.Property<string>("Omschrijving")
-                        .HasColumnType("longtext");
-
-                    b.Property<decimal>("PrijsExclBtw")
+                    b.Property<decimal>("PriceExclVat")
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
 
-                    b.Property<string>("Productgroep")
+                    b.Property<string>("ProductCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<int>("Stock")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Unit")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("varchar(30)");
 
-                    b.Property<int>("Voorraad")
-                        .HasColumnType("int");
+                    b.Property<decimal>("VatPercentage")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
+                    b.HasIndex("ProductCode")
                         .IsUnique();
 
-                    b.ToTable("Producten");
+                    b.ToTable("Products");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "S234FREKT",
-                            Eenheid = "per maand",
-                            Installatiekosten = 289m,
-                            Merk = "Barroc Intens",
-                            Naam = "Barroc Intens Italian Light",
-                            Omschrijving = "Instapmodel, zonder bonenmaler.",
-                            PrijsExclBtw = 499m,
-                            Productgroep = "Koffiemachines",
-                            Voorraad = 8
+                            Brand = "Barroc Intens",
+                            Category = "CoffeeMachines",
+                            Description = "Entry-level model, without bean grinder.",
+                            InstallationCost = 289m,
+                            IsActive = true,
+                            Name = "Barroc Intens Italian Light",
+                            PriceExclVat = 499m,
+                            ProductCode = "S234FREKT",
+                            Stock = 8,
+                            Unit = "per month",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 2,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "S234KNDPF",
-                            Eenheid = "per maand",
-                            Installatiekosten = 289m,
-                            Merk = "Barroc Intens",
-                            Naam = "Barroc Intens Italian",
-                            Omschrijving = "Standaardmodel, zonder bonenmaler.",
-                            PrijsExclBtw = 599m,
-                            Productgroep = "Koffiemachines",
-                            Voorraad = 6
+                            Brand = "Barroc Intens",
+                            Category = "CoffeeMachines",
+                            Description = "Standard model, without bean grinder.",
+                            InstallationCost = 289m,
+                            IsActive = true,
+                            Name = "Barroc Intens Italian",
+                            PriceExclVat = 599m,
+                            ProductCode = "S234KNDPF",
+                            Stock = 6,
+                            Unit = "per month",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 3,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "S234NNBMV",
-                            Eenheid = "per maand",
-                            Installatiekosten = 375m,
-                            Merk = "Barroc Intens",
-                            Naam = "Barroc Intens Italian Deluxe",
-                            Omschrijving = "Met ingebouwde koffiebonenmaler.",
-                            PrijsExclBtw = 799m,
-                            Productgroep = "Koffiemachines",
-                            Voorraad = 4
+                            Brand = "Barroc Intens",
+                            Category = "CoffeeMachines",
+                            Description = "With built-in coffee bean grinder.",
+                            InstallationCost = 375m,
+                            IsActive = true,
+                            Name = "Barroc Intens Italian Deluxe",
+                            PriceExclVat = 799m,
+                            ProductCode = "S234NNBMV",
+                            Stock = 4,
+                            Unit = "per month",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 4,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "S234MMPLA",
-                            Eenheid = "per maand",
-                            Installatiekosten = 375m,
-                            Merk = "Barroc Intens",
-                            Naam = "Barroc Intens Italian Deluxe Special",
-                            Omschrijving = "Topmodel met ingebouwde koffiebonenmaler.",
-                            PrijsExclBtw = 999m,
-                            Productgroep = "Koffiemachines",
-                            Voorraad = 3
+                            Brand = "Barroc Intens",
+                            Category = "CoffeeMachines",
+                            Description = "Top model with built-in coffee bean grinder.",
+                            InstallationCost = 375m,
+                            IsActive = true,
+                            Name = "Barroc Intens Italian Deluxe Special",
+                            PriceExclVat = 999m,
+                            ProductCode = "S234MMPLA",
+                            Stock = 3,
+                            Unit = "per month",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 5,
-                            Actief = true,
-                            BtwPercentage = 9m,
-                            Code = "S239KLIUP",
-                            Eenheid = "per kg",
-                            Merk = "Barroc Intens",
-                            Naam = "Espresso Beneficio",
-                            Omschrijving = "Toegankelijke en zachte koffie uit de Matagalpa-regio in Nicaragua.",
-                            PrijsExclBtw = 21.60m,
-                            Productgroep = "Koffiebonen",
-                            Voorraad = 40
+                            Brand = "Barroc Intens",
+                            Category = "CoffeeBeans",
+                            Description = "Accessible, smooth coffee from the Matagalpa region in Nicaragua.",
+                            IsActive = true,
+                            Name = "Espresso Beneficio",
+                            PriceExclVat = 21.60m,
+                            ProductCode = "S239KLIUP",
+                            Stock = 40,
+                            Unit = "per kg",
+                            VatPercentage = 9m
                         },
                         new
                         {
                             Id = 6,
-                            Actief = true,
-                            BtwPercentage = 9m,
-                            Code = "S239MNKLL",
-                            Eenheid = "per kg",
-                            Merk = "Barroc Intens",
-                            Naam = "Yellow Bourbon Brasil",
-                            Omschrijving = "Zeldzame koffie van de oorspronkelijke Bourbon-struik met gele bessen.",
-                            PrijsExclBtw = 23.20m,
-                            Productgroep = "Koffiebonen",
-                            Voorraad = 25
+                            Brand = "Barroc Intens",
+                            Category = "CoffeeBeans",
+                            Description = "Rare coffee from the original Bourbon plant with yellow berries.",
+                            IsActive = true,
+                            Name = "Yellow Bourbon Brasil",
+                            PriceExclVat = 23.20m,
+                            ProductCode = "S239MNKLL",
+                            Stock = 25,
+                            Unit = "per kg",
+                            VatPercentage = 9m
                         },
                         new
                         {
                             Id = 7,
-                            Actief = true,
-                            BtwPercentage = 9m,
-                            Code = "S239IPPSD",
-                            Eenheid = "per kg",
-                            Merk = "Barroc Intens",
-                            Naam = "Espresso Roma",
-                            Omschrijving = "Italiaanse espresso met een krachtig karakter en een aromatische afdronk.",
-                            PrijsExclBtw = 20.80m,
-                            Productgroep = "Koffiebonen",
-                            Voorraad = 40
+                            Brand = "Barroc Intens",
+                            Category = "CoffeeBeans",
+                            Description = "Italian espresso with a strong character and an aromatic finish.",
+                            IsActive = true,
+                            Name = "Espresso Roma",
+                            PriceExclVat = 20.80m,
+                            ProductCode = "S239IPPSD",
+                            Stock = 40,
+                            Unit = "per kg",
+                            VatPercentage = 9m
                         },
                         new
                         {
                             Id = 8,
-                            Actief = true,
-                            BtwPercentage = 9m,
-                            Code = "S239EVVFS",
-                            Eenheid = "per kg",
-                            Merk = "Barroc Intens",
-                            Naam = "Red Honey Honduras",
-                            Omschrijving = "Extra zoete koffie, gedroogd volgens de honey-methode.",
-                            PrijsExclBtw = 27.80m,
-                            Productgroep = "Koffiebonen",
-                            Voorraad = 15
+                            Brand = "Barroc Intens",
+                            Category = "CoffeeBeans",
+                            Description = "Extra sweet coffee, dried using the honey method.",
+                            IsActive = true,
+                            Name = "Red Honey Honduras",
+                            PriceExclVat = 27.80m,
+                            ProductCode = "S239EVVFS",
+                            Stock = 15,
+                            Unit = "per kg",
+                            VatPercentage = 9m
                         },
                         new
                         {
                             Id = 9,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-001",
-                            Eenheid = "per stuk",
-                            Naam = "Rubber (10 mm)",
-                            PrijsExclBtw = 0.39m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 50
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Rubber (10 mm)",
+                            PriceExclVat = 0.39m,
+                            ProductCode = "OND-001",
+                            Stock = 50,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 10,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-002",
-                            Eenheid = "per stuk",
-                            Naam = "Rubber (14 mm)",
-                            PrijsExclBtw = 0.45m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 50
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Rubber (14 mm)",
+                            PriceExclVat = 0.45m,
+                            ProductCode = "OND-002",
+                            Stock = 50,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 11,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-003",
-                            Eenheid = "per stuk",
-                            Naam = "Slang",
-                            PrijsExclBtw = 4.45m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 20
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Hose",
+                            PriceExclVat = 4.45m,
+                            ProductCode = "OND-003",
+                            Stock = 20,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 12,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-004",
-                            Eenheid = "per stuk",
-                            Naam = "Voeding (elektra)",
-                            PrijsExclBtw = 68.69m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 5
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Power supply",
+                            PriceExclVat = 68.69m,
+                            ProductCode = "OND-004",
+                            Stock = 5,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 13,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-005",
-                            Eenheid = "per stuk",
-                            Naam = "Ontkalker",
-                            PrijsExclBtw = 4.00m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 30
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Descaler",
+                            PriceExclVat = 4.00m,
+                            ProductCode = "OND-005",
+                            Stock = 30,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 14,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-006",
-                            Eenheid = "per stuk",
-                            Naam = "Waterfilter",
-                            PrijsExclBtw = 299.45m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 1
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Water filter",
+                            PriceExclVat = 299.45m,
+                            ProductCode = "OND-006",
+                            Stock = 1,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 15,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-007",
-                            Eenheid = "per stuk",
-                            Naam = "Reservoir sensor",
-                            PrijsExclBtw = 89.99m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 6
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Reservoir sensor",
+                            PriceExclVat = 89.99m,
+                            ProductCode = "OND-007",
+                            Stock = 6,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 16,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-008",
-                            Eenheid = "per stuk",
-                            Naam = "Druppelstop",
-                            PrijsExclBtw = 122.43m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 0
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Drip stop",
+                            PriceExclVat = 122.43m,
+                            ProductCode = "OND-008",
+                            Stock = 0,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 17,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-009",
-                            Eenheid = "per stuk",
-                            Naam = "Electrische pomp",
-                            PrijsExclBtw = 478.59m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 2
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Electric pump",
+                            PriceExclVat = 478.59m,
+                            ProductCode = "OND-009",
+                            Stock = 2,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 18,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-010",
-                            Eenheid = "per stuk",
-                            Naam = "Tandwiel 110mm",
-                            PrijsExclBtw = 5.45m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 15
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Gear 110mm",
+                            PriceExclVat = 5.45m,
+                            ProductCode = "OND-010",
+                            Stock = 15,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 19,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-011",
-                            Eenheid = "per stuk",
-                            Naam = "Tandwiel 70mm",
-                            PrijsExclBtw = 5.25m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 15
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Gear 70mm",
+                            PriceExclVat = 5.25m,
+                            ProductCode = "OND-011",
+                            Stock = 15,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 20,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-012",
-                            Eenheid = "per stuk",
-                            Naam = "Maalmotor",
-                            PrijsExclBtw = 119.20m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 4
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Grinder motor",
+                            PriceExclVat = 119.20m,
+                            ProductCode = "OND-012",
+                            Stock = 4,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 21,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-013",
-                            Eenheid = "per stuk",
-                            Naam = "Zeef",
-                            PrijsExclBtw = 28.80m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 10
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Sieve",
+                            PriceExclVat = 28.80m,
+                            ProductCode = "OND-013",
+                            Stock = 10,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 22,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-014",
-                            Eenheid = "per stuk",
-                            Naam = "Reinigingstabletten",
-                            PrijsExclBtw = 3.45m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 60
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Cleaning tablets",
+                            PriceExclVat = 3.45m,
+                            ProductCode = "OND-014",
+                            Stock = 60,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 23,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-015",
-                            Eenheid = "per stuk",
-                            Naam = "Reinigingsborsteltjes",
-                            PrijsExclBtw = 8.45m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 25
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Cleaning brushes",
+                            PriceExclVat = 8.45m,
+                            ProductCode = "OND-015",
+                            Stock = 25,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         },
                         new
                         {
                             Id = 24,
-                            Actief = true,
-                            BtwPercentage = 21m,
-                            Code = "OND-016",
-                            Eenheid = "per stuk",
-                            Naam = "Ontkalkingspijp",
-                            PrijsExclBtw = 21.70m,
-                            Productgroep = "Onderhoudsonderdelen",
-                            Voorraad = 8
+                            Category = "MaintenanceParts",
+                            IsActive = true,
+                            Name = "Descaling pipe",
+                            PriceExclVat = 21.70m,
+                            ProductCode = "OND-016",
+                            Stock = 8,
+                            Unit = "per piece",
+                            VatPercentage = 21m
                         });
                 });
 
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Voorraadmutatie", b =>
+            modelBuilder.Entity("E3_Barroc_Intens.Models.StockMutation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -853,128 +654,342 @@ namespace E3_Barroc_Intens.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Aantal")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("Datum")
+                    b.Property<DateTime>("MutationDate")
                         .HasColumnType("datetime(6)");
-
-                    b.Property<int>("MedewerkerId")
-                        .HasColumnType("int");
 
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Reden")
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Reason")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)");
 
-                    b.HasKey("Id");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
-                    b.HasIndex("MedewerkerId");
+                    b.HasKey("Id");
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("Voorraadmutaties");
+                    b.HasIndex("UserId");
+
+                    b.ToTable("StockMutations");
                 });
 
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Klant", b =>
+            modelBuilder.Entity("E3_Barroc_Intens.Models.User", b =>
                 {
-                    b.HasOne("E3_Barroc_Intens.Models.Medewerker", "BkrMedewerker")
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHead")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Username")
+                        .IsUnique();
+
+                    b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Beheerder",
+                            PasswordHash = "$2a$12$PCsIaxitrwW7wmJwxPIUeu.STY5wYwXU5CHcl/EkUhEsftVW1hNQG",
+                            Role = "Admin",
+                            Username = "admin"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            IsActive = true,
+                            IsHead = true,
+                            Name = "Joris Pulles",
+                            PasswordHash = "$2a$12$./HcjavCJZp89j/wyn5yxe53bZdo6R1jVGceeQo8/JKE8JTsm39Gu",
+                            Role = "Sales",
+                            Username = "joris"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            IsActive = true,
+                            IsHead = true,
+                            Name = "Maarten Pulles",
+                            PasswordHash = "$2a$12$6sooEPU72MSTh8G2PuoLzOdGV8p7K0SsPantuBHezH4NKN.v2aLPy",
+                            Role = "Finance",
+                            Username = "maarten"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            IsActive = true,
+                            IsHead = true,
+                            Name = "John Vrees",
+                            PasswordHash = "$2a$12$jp9SXsQIb9yjOmak0Ymjm.LDZdAK4MUmbdVdGxhts/fOibS78fTCm",
+                            Role = "Purchasing",
+                            Username = "john"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            IsActive = true,
+                            IsHead = true,
+                            Name = "Simon Nagelkerke",
+                            PasswordHash = "$2a$12$x7YS2G1fXav2CYLNXyj45ekcNV.NIbh/q8Qs2ZZV49czKzS/MeMnm",
+                            Role = "Planner",
+                            Username = "simon"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Guillaume de Randamie",
+                            PasswordHash = "$2a$12$vtZdlP44enKdFx.3hfG/hOlcwpEO3VVCgJg.N2GSXNB8BfXwiqjTa",
+                            Role = "Sales",
+                            Username = "guillaume"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Annemie Meijaard",
+                            PasswordHash = "$2a$12$aK4fNAm1lCLDGpmrI5RnyeAbTYeQ.8q8zw3RaaIWrGr3YmJrbFKv2",
+                            Role = "Sales",
+                            Username = "annemie"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Ingeborg van Lier",
+                            PasswordHash = "$2a$12$GHW6DUP.ap2rRcFExj127.chpslW0ay1lvMZ9judanOlgHWNmKd.K",
+                            Role = "Finance",
+                            Username = "ingeborg"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Ashley van de Sluis",
+                            PasswordHash = "$2a$12$p2Mj.ZVoZ3WldMYzFao.u.YbBWNaDiw93ZnRJv93OzF3tXv6nlB7C",
+                            Role = "Finance",
+                            Username = "ashley"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Evelien Rosse",
+                            PasswordHash = "$2a$12$aE.FNrAB/HKpOh3ai9UnM.g4/V/PQR38Zmbau64LT/bSWJszpSclS",
+                            Role = "Purchasing",
+                            Username = "evelien"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Max Roerdomp",
+                            PasswordHash = "$2a$12$tofsh.Tv8V86DhjUtENZgOHVRPOy/oYFIo7EBuDJGxShJCYPX9amW",
+                            Role = "Purchasing",
+                            Username = "max"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Jimmy Choi",
+                            PasswordHash = "$2a$12$hSVi7v5HEDdyYy/zMLPLW.IGbEhvmJsj29I4r6JEAdgmmWxc3CZs6",
+                            Role = "Planner",
+                            Username = "jimmy"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Muhammad Demir",
+                            PasswordHash = "$2a$12$w25rHvhWXFr4eE2YoAX9K.y9WUPXiqRrSZbAtbN1AW6UVp.6TyXYC",
+                            Role = "Technician",
+                            Username = "muhammad"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Paul Machielsen",
+                            PasswordHash = "$2a$12$zTOovedRYy4IhuMAIWPODug6ThB/bnZtpTzQE.MtxKylfz4vxl3gC",
+                            Role = "Technician",
+                            Username = "paul"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Cindy Passier",
+                            PasswordHash = "$2a$12$cxQxLmqmL7xkGMqGUyQUcelHiH0U0ywAkdF4YjMr9czpJ187frV/a",
+                            Role = "Technician",
+                            Username = "cindy"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            IsActive = true,
+                            IsHead = false,
+                            Name = "Piotr Loszarowski",
+                            PasswordHash = "$2a$12$az6/LTVXNDsr7E4GAeYkrOzoZFFkVAA6dHZwY5d/VyYMBuCzcx8B6",
+                            Role = "Technician",
+                            Username = "piotr"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            IsActive = false,
+                            IsHead = false,
+                            Name = "Henk Oud",
+                            PasswordHash = "$2a$12$03INqduH46nMFlZ7moFfYOQ2prxUTUwRL15O2kO99UxfSqFLuZJXu",
+                            Role = "Sales",
+                            Username = "henk"
+                        });
+                });
+
+            modelBuilder.Entity("E3_Barroc_Intens.Models.Contract", b =>
+                {
+                    b.HasOne("E3_Barroc_Intens.Models.Customer", "Customer")
+                        .WithMany("Contracts")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("E3_Barroc_Intens.Models.User", "User")
                         .WithMany()
-                        .HasForeignKey("BkrMedewerkerId")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("E3_Barroc_Intens.Models.ContractLine", b =>
+                {
+                    b.HasOne("E3_Barroc_Intens.Models.Contract", "Contract")
+                        .WithMany("Lines")
+                        .HasForeignKey("ContractId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("E3_Barroc_Intens.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Contract");
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("E3_Barroc_Intens.Models.Customer", b =>
+                {
+                    b.HasOne("E3_Barroc_Intens.Models.User", "BkrCheckedBy")
+                        .WithMany()
+                        .HasForeignKey("BkrCheckedById")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.Navigation("BkrMedewerker");
+                    b.Navigation("BkrCheckedBy");
                 });
 
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Notitie", b =>
+            modelBuilder.Entity("E3_Barroc_Intens.Models.Note", b =>
                 {
-                    b.HasOne("E3_Barroc_Intens.Models.Klant", "Klant")
-                        .WithMany("Notities")
-                        .HasForeignKey("KlantId")
+                    b.HasOne("E3_Barroc_Intens.Models.Customer", "Customer")
+                        .WithMany("Notes")
+                        .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("E3_Barroc_Intens.Models.Medewerker", "Medewerker")
+                    b.HasOne("E3_Barroc_Intens.Models.User", "User")
                         .WithMany()
-                        .HasForeignKey("MedewerkerId")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Klant");
+                    b.Navigation("Customer");
 
-                    b.Navigation("Medewerker");
+                    b.Navigation("User");
                 });
 
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Offerte", b =>
+            modelBuilder.Entity("E3_Barroc_Intens.Models.StockMutation", b =>
                 {
-                    b.HasOne("E3_Barroc_Intens.Models.Klant", "Klant")
-                        .WithMany("Offertes")
-                        .HasForeignKey("KlantId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("E3_Barroc_Intens.Models.Medewerker", "Medewerker")
-                        .WithMany()
-                        .HasForeignKey("MedewerkerId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Klant");
-
-                    b.Navigation("Medewerker");
-                });
-
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Offerteregel", b =>
-                {
-                    b.HasOne("E3_Barroc_Intens.Models.Offerte", "Offerte")
-                        .WithMany("Regels")
-                        .HasForeignKey("OfferteId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("E3_Barroc_Intens.Models.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Offerte");
-
-                    b.Navigation("Product");
-                });
-
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Voorraadmutatie", b =>
-                {
-                    b.HasOne("E3_Barroc_Intens.Models.Medewerker", "Medewerker")
+                    b.HasOne("E3_Barroc_Intens.Models.User", "User")
                         .WithMany()
-                        .HasForeignKey("MedewerkerId")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("E3_Barroc_Intens.Models.Product", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Medewerker");
-
                     b.Navigation("Product");
+
+                    b.Navigation("User");
                 });
 
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Klant", b =>
+            modelBuilder.Entity("E3_Barroc_Intens.Models.Contract", b =>
                 {
-                    b.Navigation("Notities");
-
-                    b.Navigation("Offertes");
+                    b.Navigation("Lines");
                 });
 
-            modelBuilder.Entity("E3_Barroc_Intens.Models.Offerte", b =>
+            modelBuilder.Entity("E3_Barroc_Intens.Models.Customer", b =>
                 {
-                    b.Navigation("Regels");
+                    b.Navigation("Contracts");
+
+                    b.Navigation("Notes");
                 });
 #pragma warning restore 612, 618
         }

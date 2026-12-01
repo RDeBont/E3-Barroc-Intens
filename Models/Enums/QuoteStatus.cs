@@ -6,10 +6,11 @@ using System.Threading.Tasks;
 
 namespace E3_Barroc_Intens.Models.Enums
 {
-    public enum Productgroep
+    public enum QuoteStatus
     {
-        Koffiemachines,
-        Koffiebonen,
-        Onderhoudsonderdelen
+        Draft,
+        Sent,
+        Accepted,
+        Rejected
     }
 }

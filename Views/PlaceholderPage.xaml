@@ -8,10 +8,16 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <StackPanel Padding="32,24">
+    <StackPanel Padding="32,24" Spacing="16">
         <Button x:Name="TerugKnop" Content="Terug" Style="{StaticResource SecundaireKnopStyle}" MinHeight="44"
-                Visibility="Collapsed" Click="TerugKnop_Click" Margin="0,0,0,16" />
+                Visibility="Collapsed" Click="TerugKnop_Click" />
+
         <TextBlock x:Name="TitleText" Style="{StaticResource PaginaTitelStyle}" />
-        <TextBlock Text="Dit scherm wordt in een volgend ticket gebouwd." Style="{StaticResource BodyTekstStyle}" />
+
+        <TextBlock Text="Dit deel wordt altijd getoond" Style="{StaticResource BodyTekstStyle}" />
+
+        <StackPanel x:Name="EditPanel">
+            <TextBlock Text="Dit deel wordt alleen getoond als je mag bewerken" Style="{StaticResource BodyTekstStyle}" />
+        </StackPanel>
     </StackPanel>
 </Page>

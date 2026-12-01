@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="E3_Barroc_Intens.Views.KlantenPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:E3_Barroc_Intens.Models"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    NavigationCacheMode="Enabled">
+
+    <Page.Resources>
+        <!-- SG - Compact zoekveld -->
+        <Style TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="8,5,8,5" />
+            <Setter Property="CornerRadius" Value="3" />
+        </Style>
+
+        <!-- SG - Eén knop in de filterbalk (Alle / Prospects / Klanten) -->
+        <Style x:Key="SegmentKnopStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BarrocWhiteBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource BarrocDarkBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BarrocInvoerRandBrush}" />
+            <Setter Property="BorderThickness" Value="1,0,0,0" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="{TemplateBinding Background}"
+                              BorderBrush="{TemplateBinding BorderBrush}"
+                              BorderThickness="{TemplateBinding BorderThickness}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="HoverLaag.Opacity" Value="0.06" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="HoverLaag.Opacity" Value="0.12" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="HoverLaag" Background="Black" Opacity="0" />
+                            <ContentPresenter Padding="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Foreground="{TemplateBinding Foreground}"
+                                              Content="{TemplateBinding Content}" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SegmentKnopActiefStyle" TargetType="Button" BasedOn="{StaticResource SegmentKnopStyle}">
+            <Setter Property="Background" Value="{StaticResource BarrocDarkBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource BarrocWhiteBrush}" />
+        </Style>
+
+        <!-- SG - Compacte tabel -->
+        <Style x:Key="KopCelStyle" TargetType="TextBlock" BasedOn="{StaticResource TabelKopTekstStyle}">
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <Style x:Key="CelStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTekstStyle}">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+
+        <Style x:Key="CompacteRijStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="BorderBrush" Value="{StaticResource BarrocGrijsRandBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+        </Style>
+    </Page.Resources>
+
+    <Grid Padding="20,12,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Klanten &amp; prospects" Style="{StaticResource CompacteTitelStyle}" />
+
+        <!-- SG - Zoeken, filteren en nieuwe intake -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="zoekTextBox"
+                     Grid.Column="0"
+                     Width="185"
+                     PlaceholderText="Zoek op naam"
+                     TextChanged="zoekTextBox_TextChanged" />
+
+            <Border Grid.Column="1"
+                    Margin="8,0,0,0"
+                    BorderBrush="{StaticResource BarrocInvoerRandBrush}"
+                    BorderThickness="1"
+                    CornerRadius="3"
+                    VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="alleButton" Content="Alle" BorderThickness="0" Style="{StaticResource SegmentKnopActiefStyle}" Click="filterButton_Click" />
+                    <Button x:Name="prospectsButton" Content="Prospects" Style="{StaticResource SegmentKnopStyle}" Click="filterButton_Click" />
+                    <Button x:Name="klantenButton" Content="Klanten" Style="{StaticResource SegmentKnopStyle}" Click="filterButton_Click" />
+                </StackPanel>
+            </Border>
+
+            <Button Grid.Column="3"
+                    Content="Nieuwe intake"
+                    Style="{StaticResource KleineHoofdknopStyle}"
+                    Click="nieuweIntakeButton_Click" />
+        </Grid>
+
+        <!-- SG - Tabel -->
+        <Border Grid.Row="2" Background="{StaticResource BarrocGrijsLichtBrush}" BorderBrush="{StaticResource BarrocDarkBrush}" BorderThickness="0,0,0,2" Padding="8,6">
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="72" />
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="90" />
+                    <ColumnDefinition Width="72" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Klantnr." Style="{StaticResource KopCelStyle}" />
+                <TextBlock Grid.Column="1" Text="Naam" Style="{StaticResource KopCelStyle}" />
+                <TextBlock Grid.Column="2" Text="Plaats" Style="{StaticResource KopCelStyle}" />
+                <TextBlock Grid.Column="3" Text="Telefoon" Style="{StaticResource KopCelStyle}" />
+                <TextBlock Grid.Column="4" Text="Type" Style="{StaticResource KopCelStyle}" />
+                <TextBlock Grid.Column="5" Text="Status" Style="{StaticResource KopCelStyle}" />
+            </Grid>
+        </Border>
+
+        <ListView x:Name="klantenListView"
+                  Grid.Row="3"
+                  SelectionMode="None"
+                  IsItemClickEnabled="True"
+                  ItemClick="klantenListView_ItemClick"
+                  ItemContainerStyle="{StaticResource CompacteRijStyle}">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:Klant">
+                    <Grid ColumnSpacing="8" MinHeight="30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="72" />
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="72" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{x:Bind Klantnummer, TargetNullValue='—'}" Style="{StaticResource CelStyle}" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind Naam}" Style="{StaticResource CelStyle}" />
+                        <TextBlock Grid.Column="2" Text="{x:Bind BezoekPlaats}" Style="{StaticResource CelStyle}" />
+                        <TextBlock Grid.Column="3" Text="{x:Bind Telefoon}" Style="{StaticResource CelStyle}" />
+
+                        <!-- SG - Type -->
+                        <Border Grid.Column="4" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocDarkBrush}" Visibility="{x:Bind IsKlant}">
+                            <TextBlock Text="Klant" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocWhiteBrush}" />
+                        </Border>
+                        <Border Grid.Column="4" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocGrijsRandBrush}" Visibility="{x:Bind IsProspect}">
+                            <TextBlock Text="Prospect" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocDarkBrush}" />
+                        </Border>
+
+                        <!-- SG - Status -->
+                        <Border Grid.Column="5" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocSuccesLichtBrush}" Visibility="{x:Bind IsActieveKlant}">
+                            <TextBlock Text="Actief" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocSuccesTekstBrush}" />
+                        </Border>
+                        <Border Grid.Column="5" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocGrijsRandBrush}" Visibility="{x:Bind IsInactief}">
+                            <TextBlock Text="Inactief" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocDarkBrush}" />
+                        </Border>
+                        <TextBlock Grid.Column="5" Text="—" Style="{StaticResource CelStyle}" Visibility="{x:Bind IsActieveProspect}" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <TextBlock x:Name="geenKlantenTextBlock"
+                   Grid.Row="3"
+                   Text="Geen klanten of prospects gevonden."
+                   Style="{StaticResource CelStyle}"
+                   Foreground="{StaticResource BarrocTekstGrijsBrush}"
+                   VerticalAlignment="Top"
+                   Margin="8,12"
+                   Visibility="Collapsed" />
+    </Grid>
+</Page>

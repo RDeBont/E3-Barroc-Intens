@@ -36,7 +36,7 @@ namespace E3_Barroc_Intens
             SetMenu(new List<NavItem>
             {
                 new("Accounts", typeof(PlaceholderPage)),
-                new("Klanten & prospects", typeof(PlaceholderPage)),
+                new("Klanten & prospects", typeof(KlantenPage)),
                 new("Producten & voorraad", typeof(PlaceholderPage))
             });
         }
@@ -75,6 +75,9 @@ namespace E3_Barroc_Intens
         {
             var item = (NavItem)selected.Tag;
             detailFrame.Navigate(item.PageType, item.Title);
+            vh
+            // SG - Een menuknop is altijd het beginpunt: daarachter hoort geen "terug"-geschiedenis
+            detailFrame.BackStack.Clear();
 
             foreach (Button button in _menuButtons)
             {

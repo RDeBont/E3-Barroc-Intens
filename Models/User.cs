@@ -22,6 +22,7 @@ namespace E3_Barroc_Intens.Models
         public string PasswordHash { get; set; } = string.Empty;
 
         public Role Role { get; set; }
+        public bool IsHead { get; set; }
 
         public bool IsActive { get; set; } = true;
     }

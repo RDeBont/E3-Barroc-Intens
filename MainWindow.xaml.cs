@@ -20,11 +20,26 @@ namespace E3_Barroc_Intens
             User? user = Session.CurrentUser;
             if (user != null)
             {
-                SetMenu(GetMenuForRole(user.Role));
+                
+                SetMenu(user.IsHead ? GetHeadMenu() : GetMenuForRole(user.Role));
             }
         }
 
        
+        private static List<NavItem> GetHeadMenu()
+        {
+            return new List<NavItem>
+            {   // Worden later vervangen door de juiste pagina's, maar voorlopig is dit een placeholder
+                // Hier worden later alle correcte paginas getoond 
+                new("Overzicht", typeof(PlaceholderPage)),
+                new("Sales", typeof(PlaceholderPage)),
+                new("Finance", typeof(PlaceholderPage)),
+                new("Inkoop", typeof(PlaceholderPage)),
+                new("Maintenance", typeof(PlaceholderPage))
+            };
+        }
+
+      
         private static List<NavItem> GetMenuForRole(Role role)
         {
             switch (role)
@@ -33,17 +48,6 @@ namespace E3_Barroc_Intens
                     return new List<NavItem>
                     {
                         new("Accounts", typeof(PlaceholderPage))
-                    };
-
-                case Role.Head:
-                  
-                    return new List<NavItem>
-                    {
-                        new("Overzicht", typeof(PlaceholderPage)),
-                        new("Sales", typeof(PlaceholderPage)),
-                        new("Finance", typeof(PlaceholderPage)),
-                        new("Inkoop", typeof(PlaceholderPage)),
-                        new("Maintenance", typeof(PlaceholderPage))
                     };
 
                 case Role.Sales:
@@ -139,7 +143,15 @@ namespace E3_Barroc_Intens
         private void ShowCurrentUser()
         {
             User? user = Session.CurrentUser;
-            UserInfoText.Text = user == null ? string.Empty : $"{user.Name} · {user.Role}";
+            if (user == null)
+            {
+                UserInfoText.Text = string.Empty;
+                return;
+            }
+
+            
+            string role = user.IsHead ? $"Hoofd {user.Role}" : user.Role.ToString();
+            UserInfoText.Text = $"{user.Name} · {role}";
         }
 
         private void LogoutButton_Click(object sender, RoutedEventArgs e)

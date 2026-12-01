@@ -21,7 +21,7 @@ namespace E3_Barroc_Intens.Views
             TitleText.Text = e.Parameter as string ?? string.Empty;
 
             //voorbeeld van hoe je permissies kan checken. In dit geval wordt de EditPanel alleen getoond als de gebruiker een van de opgegeven rollen heeft.
-            bool canEdit = Permissions.HasRole(Role.Admin, Role.Planner, Role.Sales, Role.Finance, Role.Purchasing, Role.Technician);
+            bool canEdit = Permissions.HasRole(Role.Sales);
 
             if (!canEdit)
             {

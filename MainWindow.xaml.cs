@@ -29,10 +29,9 @@ namespace E3_Barroc_Intens
             return new List<NavItem>
             {   // Worden later vervangen door de juiste pagina's, maar voorlopig is dit een placeholder
                 new("Overzicht", typeof(PlaceholderPage)),
-                new("Klanten en Prospects", typeof(CustomersPage)),
-                new("Sales", typeof(PlaceholderPage)),
+                new("Sales", typeof(CustomersPage)),
                 new("Finance", typeof(PlaceholderPage)),
-                new("Inkoop", typeof(PlaceholderPage)),
+                new("Inkoop", typeof(ProductsPage)),
                 new("Maintenance", typeof(PlaceholderPage))
             };
         }
@@ -67,7 +66,7 @@ namespace E3_Barroc_Intens
                 case Role.Purchasing:
                     return new List<NavItem>
                     {
-                        new("Producten & voorraad", typeof(PlaceholderPage)),
+                        new("Producten & voorraad", typeof(ProductsPage)),
                         new("Bijbestellingen", typeof(PlaceholderPage)),
                         new("Onderdelenmeldingen", typeof(PlaceholderPage)),
                         new("Leveranciers", typeof(PlaceholderPage)),

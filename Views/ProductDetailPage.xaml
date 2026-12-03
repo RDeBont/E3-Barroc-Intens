@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="E3_Barroc_Intens.Views.ProductDetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <!-- Compacte forms -->
+        <Style TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="8,5,8,5" />
+            <Setter Property="CornerRadius" Value="3" />
+        </Style>
+
+        <Style TargetType="ComboBox" BasedOn="{StaticResource DefaultComboBoxStyle}">
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+
+        <Style TargetType="CheckBox" BasedOn="{StaticResource DefaultCheckBoxStyle}">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="MinHeight" Value="28" />
+        </Style>
+
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource LabelStyle}">
+            <Setter Property="Margin" Value="0,0,0,3" />
+        </Style>
+
+        <Style x:Key="SmallTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTekstStyle}">
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+    </Page.Resources>
+
+    <Grid Padding="20,12,20,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 'Nieuw product' of 'Product wijzigen' -->
+        <TextBlock x:Name="titleTextBlock" Grid.Row="0" Text="Nieuw product" Style="{StaticResource CompacteTitelStyle}" TextTrimming="CharacterEllipsis" />
+
+        <ScrollViewer Grid.Row="1" Padding="0,0,4,0">
+            <StackPanel Padding="0,0,0,12">
+
+                <Grid ColumnSpacing="16" RowSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Rij 1 -->
+                    <StackPanel Grid.Row="0" Grid.Column="0">
+                        <TextBlock Text="Productcode (uniek)" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox x:Name="productCodeTextBox" MaxLength="20" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="0" Grid.Column="1">
+                        <TextBlock Text="Naam" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox x:Name="nameTextBox" MaxLength="150" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="0" Grid.Column="2">
+                        <TextBlock Text="Merk" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox x:Name="brandTextBox" MaxLength="100" />
+                    </StackPanel>
+
+                    <!-- Rij 2: de Tag is de waarde die in de database staat -->
+                    <StackPanel Grid.Row="1" Grid.Column="0">
+                        <TextBlock Text="Productgroep" Style="{StaticResource FieldLabelStyle}" />
+                        <ComboBox x:Name="categoryComboBox" PlaceholderText="Kies een productgroep">
+                            <ComboBoxItem Content="Koffiemachine" Tag="CoffeeMachines" />
+                            <ComboBoxItem Content="Koffiebonen" Tag="CoffeeBeans" />
+                            <ComboBoxItem Content="Onderdeel" Tag="MaintenanceParts" />
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="1">
+                        <TextBlock Text="Eenheid" Style="{StaticResource FieldLabelStyle}" />
+                        <ComboBox x:Name="unitComboBox" PlaceholderText="Kies een eenheid">
+                            <ComboBoxItem Content="per maand" Tag="per month" />
+                            <ComboBoxItem Content="per kg" Tag="per kg" />
+                            <ComboBoxItem Content="per stuk" Tag="per piece" />
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="2">
+                        <TextBlock Text="Prijs excl. btw" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox x:Name="priceExclVatTextBox" InputScope="CurrencyAmount" />
+                    </StackPanel>
+
+                    <!-- Rij 3 -->
+                    <StackPanel Grid.Row="2" Grid.Column="0">
+                        <TextBlock Text="Btw-percentage" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox x:Name="vatPercentageTextBox" InputScope="Number" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Grid.Column="1">
+                        <TextBlock Text="Installatiekosten" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox x:Name="installationCostTextBox" InputScope="CurrencyAmount" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Grid.Column="2">
+                        <TextBlock Text="Voorraad (via Voorraad wijzigen)" Style="{StaticResource FieldLabelStyle}" />
+                        <!-- Alleen-lezen: elke voorraadwijziging gaat via de dialoog, zodat er een reden bij komt -->
+                        <TextBox x:Name="stockTextBox"
+                                 Text="0"
+                                 IsReadOnly="True"
+                                 IsTabStop="False"
+                                 Background="{StaticResource BarrocAlleenLezenBrush}"
+                                 Foreground="{StaticResource BarrocTekstGrijsBrush}" />
+                    </StackPanel>
+
+                    <!-- Rij 4 -->
+                    <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3">
+                        <TextBlock Text="Omschrijving" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox x:Name="descriptionTextBox"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 MinHeight="58"
+                                 MaxHeight="150"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                    </StackPanel>
+                </Grid>
+
+                <CheckBox x:Name="isActiveCheckBox" Content="Actief" IsChecked="True" Margin="0,12,0,0" />
+
+                <Border x:Name="inactiveInfoBorder"
+                        Margin="0,8,0,0"
+                        Padding="12,8"
+                        CornerRadius="3"
+                        BorderThickness="1"
+                        Background="{StaticResource BarrocWaarschuwingLichtBrush}"
+                        BorderBrush="{StaticResource BarrocWaarschuwingRandBrush}">
+                    <TextBlock Style="{StaticResource SmallTextStyle}">
+                        <Run Text="Inactief maken:" FontFamily="{StaticResource BodyFontBold}" FontWeight="Bold" />
+                        <Run Text="het product blijft op bestaande offertes en facturen staan, maar is niet meer te kiezen bij nieuwe offertes." />
+                    </TextBlock>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Knoppenbalk onderaan -->
+        <Border Grid.Row="2" BorderBrush="{StaticResource BarrocGrijsRandBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Foutmeldingen (rood) en succesmeldingen (groen) -->
+                <TextBlock x:Name="messageTextBlock"
+                           Grid.Column="0"
+                           Style="{StaticResource SmallTextStyle}"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"
+                           TextWrapping="NoWrap" />
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="cancelButton"
+                            Content="Annuleren"
+                            Style="{StaticResource KleineKnopStyle}"
+                            Click="cancelButton_Click" />
+                    <Button x:Name="saveButton"
+                            Content="Opslaan"
+                            Style="{StaticResource KleineHoofdknopStyle}"
+                            Click="saveButton_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

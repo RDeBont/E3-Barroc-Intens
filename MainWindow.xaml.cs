@@ -44,7 +44,7 @@ namespace E3_Barroc_Intens
                 case Role.Admin:
                     return new List<NavItem>
                     {
-                        new("Accounts", typeof(PlaceholderPage))
+                        new("Accounts", typeof(AdminPage))
                     };
 
                 case Role.Sales:

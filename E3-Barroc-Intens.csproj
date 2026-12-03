@@ -19,6 +19,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Remove="Styles\Huisstijl.xaml" />
+    <None Remove="Views\AdminPage.xaml" />
     <None Remove="Views\LoginWindow.xaml" />
     <None Remove="Views\PlaceholderPage.xaml" />
   </ItemGroup>
@@ -66,6 +67,11 @@
     <Compile Update="Models\ContractLine.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\AdminPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Views\LoginWindow.xaml">

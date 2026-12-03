@@ -89,7 +89,8 @@
                      Grid.Column="0"
                      Width="185"
                      PlaceholderText="Zoek op naam"
-                     Style="{StaticResource CompactTextBoxStyle}" />
+                     Style="{StaticResource CompactTextBoxStyle}"
+                     TextChanged="searchTextBox_TextChanged" />
 
 
             <ComboBox x:Name="roleFilterComboBox"
@@ -98,7 +99,8 @@
                       Margin="8,0,0,0"
                       VerticalAlignment="Center"
                       SelectedIndex="0"
-                      Style="{StaticResource CompactComboBoxStyle}">
+                      Style="{StaticResource CompactComboBoxStyle}"
+                      SelectionChanged="roleFilterComboBox_SelectionChanged">
                 <ComboBoxItem Content="Alle rollen" Tag="All" />
                 <ComboBoxItem Content="Admin" Tag="Admin" />
                 <ComboBoxItem Content="Sales" Tag="Sales" />
@@ -111,7 +113,8 @@
             <Button x:Name="newAccountButton"
                     Grid.Column="3"
                     Content="Nieuw account"
-                    Style="{StaticResource KleineHoofdknopStyle}" />
+                    Style="{StaticResource KleineHoofdknopStyle}"
+                    Click="newAccountButton_Click" />
         </Grid>
 
 
@@ -134,6 +137,7 @@
                   Grid.Row="3"
                   SelectionMode="None"
                   IsItemClickEnabled="True"
+                  ItemClick="accountsListView_ItemClick"
                   ItemContainerStyle="{StaticResource CompactRowStyle}">
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="models:User">
@@ -146,7 +150,7 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Text="{x:Bind Name}" Style="{StaticResource CellStyle}" />
                         <TextBlock Grid.Column="1" Text="{x:Bind Username}" Style="{StaticResource CellStyle}" />
-                        <TextBlock Grid.Column="2" Text="{x:Bind Role}" Style="{StaticResource CellStyle}" />
+                        <TextBlock Grid.Column="2" Text="{x:Bind RoleName}" Style="{StaticResource CellStyle}" />
 
 
                         <Border Grid.Column="3" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocSuccesLichtBrush}" Visibility="{x:Bind IsActive}">
@@ -173,7 +177,8 @@
         <ContentDialog x:Name="accountContentDialog"
                        PrimaryButtonText="Opslaan"
                        CloseButtonText="Annuleren"
-                       DefaultButton="Primary">
+                       DefaultButton="Primary"
+                       PrimaryButtonClick="accountContentDialog_PrimaryButtonClick">
             <ContentDialog.Title>
                 <TextBlock x:Name="accountDialogTitleTextBlock" Text="Account bewerken" Style="{StaticResource DialogTitleStyle}" />
             </ContentDialog.Title>

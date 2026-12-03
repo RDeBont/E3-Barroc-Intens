@@ -19,25 +19,25 @@ namespace E3_Barroc_Intens.Data
         private static void SeedUsers(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<User>().HasData(
-                new User { Id = 1, Name = "Beheerder", Username = "admin", Role = Role.Admin, PasswordHash = "$2a$12$PCsIaxitrwW7wmJwxPIUeu.STY5wYwXU5CHcl/EkUhEsftVW1hNQG" },
+                new User { Id = 1, Name = "Beheerder", Username = "admin", Role = Role.Admin, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
                
-                new User { Id = 2, Name = "Joris Pulles", Username = "joris", Role = Role.Sales, IsHead = true, PasswordHash = "$2a$12$./HcjavCJZp89j/wyn5yxe53bZdo6R1jVGceeQo8/JKE8JTsm39Gu" },
-                new User { Id = 3, Name = "Maarten Pulles", Username = "maarten", Role = Role.Finance, IsHead = true, PasswordHash = "$2a$12$6sooEPU72MSTh8G2PuoLzOdGV8p7K0SsPantuBHezH4NKN.v2aLPy" },
-                new User { Id = 4, Name = "John Vrees", Username = "john", Role = Role.Purchasing, IsHead = true, PasswordHash = "$2a$12$jp9SXsQIb9yjOmak0Ymjm.LDZdAK4MUmbdVdGxhts/fOibS78fTCm" },
-                new User { Id = 5, Name = "Simon Nagelkerke", Username = "simon", Role = Role.Planner, IsHead = true, PasswordHash = "$2a$12$x7YS2G1fXav2CYLNXyj45ekcNV.NIbh/q8Qs2ZZV49czKzS/MeMnm" },
-                new User { Id = 6, Name = "Guillaume de Randamie", Username = "guillaume", Role = Role.Sales, PasswordHash = "$2a$12$vtZdlP44enKdFx.3hfG/hOlcwpEO3VVCgJg.N2GSXNB8BfXwiqjTa" },
-                new User { Id = 7, Name = "Annemie Meijaard", Username = "annemie", Role = Role.Sales, PasswordHash = "$2a$12$aK4fNAm1lCLDGpmrI5RnyeAbTYeQ.8q8zw3RaaIWrGr3YmJrbFKv2" },
-                new User { Id = 8, Name = "Ingeborg van Lier", Username = "ingeborg", Role = Role.Finance, PasswordHash = "$2a$12$GHW6DUP.ap2rRcFExj127.chpslW0ay1lvMZ9judanOlgHWNmKd.K" },
-                new User { Id = 9, Name = "Ashley van de Sluis", Username = "ashley", Role = Role.Finance, PasswordHash = "$2a$12$p2Mj.ZVoZ3WldMYzFao.u.YbBWNaDiw93ZnRJv93OzF3tXv6nlB7C" },
-                new User { Id = 10, Name = "Evelien Rosse", Username = "evelien", Role = Role.Purchasing, PasswordHash = "$2a$12$aE.FNrAB/HKpOh3ai9UnM.g4/V/PQR38Zmbau64LT/bSWJszpSclS" },
-                new User { Id = 11, Name = "Max Roerdomp", Username = "max", Role = Role.Purchasing, PasswordHash = "$2a$12$tofsh.Tv8V86DhjUtENZgOHVRPOy/oYFIo7EBuDJGxShJCYPX9amW" },
-                new User { Id = 12, Name = "Jimmy Choi", Username = "jimmy", Role = Role.Planner, PasswordHash = "$2a$12$hSVi7v5HEDdyYy/zMLPLW.IGbEhvmJsj29I4r6JEAdgmmWxc3CZs6" },
-                new User { Id = 13, Name = "Muhammad Demir", Username = "muhammad", Role = Role.Technician, PasswordHash = "$2a$12$w25rHvhWXFr4eE2YoAX9K.y9WUPXiqRrSZbAtbN1AW6UVp.6TyXYC" },
-                new User { Id = 14, Name = "Paul Machielsen", Username = "paul", Role = Role.Technician, PasswordHash = "$2a$12$zTOovedRYy4IhuMAIWPODug6ThB/bnZtpTzQE.MtxKylfz4vxl3gC" },
-                new User { Id = 15, Name = "Cindy Passier", Username = "cindy", Role = Role.Technician, PasswordHash = "$2a$12$cxQxLmqmL7xkGMqGUyQUcelHiH0U0ywAkdF4YjMr9czpJ187frV/a" },
-                new User { Id = 16, Name = "Piotr Loszarowski", Username = "piotr", Role = Role.Technician, PasswordHash = "$2a$12$az6/LTVXNDsr7E4GAeYkrOzoZFFkVAA6dHZwY5d/VyYMBuCzcx8B6" },
+                new User { Id = 2, Name = "Joris Pulles", Username = "joris", Role = Role.Sales, IsHead = true, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 3, Name = "Maarten Pulles", Username = "maarten", Role = Role.Finance, IsHead = true, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 4, Name = "John Vrees", Username = "john", Role = Role.Purchasing, IsHead = true, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 5, Name = "Simon Nagelkerke", Username = "simon", Role = Role.Planner, IsHead = true, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 6, Name = "Guillaume de Randamie", Username = "guillaume", Role = Role.Sales, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 7, Name = "Annemie Meijaard", Username = "annemie", Role = Role.Sales, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 8, Name = "Ingeborg van Lier", Username = "ingeborg", Role = Role.Finance, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 9, Name = "Ashley van de Sluis", Username = "ashley", Role = Role.Finance, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 10, Name = "Evelien Rosse", Username = "evelien", Role = Role.Purchasing, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 11, Name = "Max Roerdomp", Username = "max", Role = Role.Purchasing, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 12, Name = "Jimmy Choi", Username = "jimmy", Role = Role.Planner, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 13, Name = "Muhammad Demir", Username = "muhammad", Role = Role.Technician, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 14, Name = "Paul Machielsen", Username = "paul", Role = Role.Technician, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 15, Name = "Cindy Passier", Username = "cindy", Role = Role.Technician, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 16, Name = "Piotr Loszarowski", Username = "piotr", Role = Role.Technician, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
                 // Inactief account om het inloggen mee te testen
-                new User { Id = 17, Name = "Henk Oud", Username = "henk", Role = Role.Sales, PasswordHash = "$2a$12$03INqduH46nMFlZ7moFfYOQ2prxUTUwRL15O2kO99UxfSqFLuZJXu", IsActive = false }
+                new User { Id = 17, Name = "Henk Oud", Username = "henk", Role = Role.Sales, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!"), IsActive = false }
             );
         }
         private static void SeedProducts(ModelBuilder modelBuilder)

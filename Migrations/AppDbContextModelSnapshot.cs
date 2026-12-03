@@ -728,7 +728,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Beheerder",
-                            PasswordHash = "$2a$12$PCsIaxitrwW7wmJwxPIUeu.STY5wYwXU5CHcl/EkUhEsftVW1hNQG",
+                            PasswordHash = "$2a$11$VgpirByn5VNfLrxcz.rode6CDlGknLqmw.wO10mCSMGFFCHYjeynm",
                             Role = "Admin",
                             Username = "admin"
                         },
@@ -738,7 +738,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = true,
                             Name = "Joris Pulles",
-                            PasswordHash = "$2a$12$./HcjavCJZp89j/wyn5yxe53bZdo6R1jVGceeQo8/JKE8JTsm39Gu",
+                            PasswordHash = "$2a$11$xFQlQup8G6Ya/1INBNNUuOrelIyV0uEp5Ha3l9uEJ.7CQC2ww/gLu",
                             Role = "Sales",
                             Username = "joris"
                         },
@@ -748,7 +748,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = true,
                             Name = "Maarten Pulles",
-                            PasswordHash = "$2a$12$6sooEPU72MSTh8G2PuoLzOdGV8p7K0SsPantuBHezH4NKN.v2aLPy",
+                            PasswordHash = "$2a$11$j69TThTZdZWggmUoLcsSteCx6g6Va.dBTRBsrNggEEZU2A0w5Hn6a",
                             Role = "Finance",
                             Username = "maarten"
                         },
@@ -758,7 +758,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = true,
                             Name = "John Vrees",
-                            PasswordHash = "$2a$12$jp9SXsQIb9yjOmak0Ymjm.LDZdAK4MUmbdVdGxhts/fOibS78fTCm",
+                            PasswordHash = "$2a$11$t3rSE4JrAGdweu73GpLYs.X2.unhRfCdemN.PBMRyDdV76UNtVaY.",
                             Role = "Purchasing",
                             Username = "john"
                         },
@@ -768,7 +768,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = true,
                             Name = "Simon Nagelkerke",
-                            PasswordHash = "$2a$12$x7YS2G1fXav2CYLNXyj45ekcNV.NIbh/q8Qs2ZZV49czKzS/MeMnm",
+                            PasswordHash = "$2a$11$.ZHyoLAwuerZGU.eK0ZkmuAKfJwLRDibzzKgVhqQjguS/0RYSOzp.",
                             Role = "Planner",
                             Username = "simon"
                         },
@@ -778,7 +778,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Guillaume de Randamie",
-                            PasswordHash = "$2a$12$vtZdlP44enKdFx.3hfG/hOlcwpEO3VVCgJg.N2GSXNB8BfXwiqjTa",
+                            PasswordHash = "$2a$11$ouwKLgVuyWlYXgSpMFq1YOh6Wvyyj05n1cWc134BSGCNWv.oxZgjy",
                             Role = "Sales",
                             Username = "guillaume"
                         },
@@ -788,7 +788,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Annemie Meijaard",
-                            PasswordHash = "$2a$12$aK4fNAm1lCLDGpmrI5RnyeAbTYeQ.8q8zw3RaaIWrGr3YmJrbFKv2",
+                            PasswordHash = "$2a$11$ZGR8nMXouUJ5aLNfz10xiO8D3VVcL9c/.aESg6RyPQGHCl8IU5BFK",
                             Role = "Sales",
                             Username = "annemie"
                         },
@@ -798,7 +798,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Ingeborg van Lier",
-                            PasswordHash = "$2a$12$GHW6DUP.ap2rRcFExj127.chpslW0ay1lvMZ9judanOlgHWNmKd.K",
+                            PasswordHash = "$2a$11$N3uOD50M0pN81Xf68W30Muam5rnw8aITLC27wNYBLy5utaNKgZQHq",
                             Role = "Finance",
                             Username = "ingeborg"
                         },
@@ -808,7 +808,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Ashley van de Sluis",
-                            PasswordHash = "$2a$12$p2Mj.ZVoZ3WldMYzFao.u.YbBWNaDiw93ZnRJv93OzF3tXv6nlB7C",
+                            PasswordHash = "$2a$11$z/9sJSf7sy9aD9CJfJNaZ.2KzEizJuBi6SzHmUYocvDX5fOEnVc9q",
                             Role = "Finance",
                             Username = "ashley"
                         },
@@ -818,7 +818,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Evelien Rosse",
-                            PasswordHash = "$2a$12$aE.FNrAB/HKpOh3ai9UnM.g4/V/PQR38Zmbau64LT/bSWJszpSclS",
+                            PasswordHash = "$2a$11$faX8hyn8IWKJ28bLGhRUTeOxZJfEbXLP08x04GcNaE1ISbSly8Sn2",
                             Role = "Purchasing",
                             Username = "evelien"
                         },
@@ -828,7 +828,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Max Roerdomp",
-                            PasswordHash = "$2a$12$tofsh.Tv8V86DhjUtENZgOHVRPOy/oYFIo7EBuDJGxShJCYPX9amW",
+                            PasswordHash = "$2a$11$HNkPXvwyPG92aEbZTYLyT.0VoKPpUXj6I.LwCdl72U6pb/AqJ/jTu",
                             Role = "Purchasing",
                             Username = "max"
                         },
@@ -838,7 +838,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Jimmy Choi",
-                            PasswordHash = "$2a$12$hSVi7v5HEDdyYy/zMLPLW.IGbEhvmJsj29I4r6JEAdgmmWxc3CZs6",
+                            PasswordHash = "$2a$11$.otzoCTT9SpjsfOzjZurEuVPrIBCFN3uKHJD8J9wUY7OfPsa0WIgy",
                             Role = "Planner",
                             Username = "jimmy"
                         },
@@ -848,7 +848,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Muhammad Demir",
-                            PasswordHash = "$2a$12$w25rHvhWXFr4eE2YoAX9K.y9WUPXiqRrSZbAtbN1AW6UVp.6TyXYC",
+                            PasswordHash = "$2a$11$.22zyugkW2lsJEdX9A5ytOzLncXlPkwzDT0PpRF08SrT64wf7opJy",
                             Role = "Technician",
                             Username = "muhammad"
                         },
@@ -858,7 +858,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Paul Machielsen",
-                            PasswordHash = "$2a$12$zTOovedRYy4IhuMAIWPODug6ThB/bnZtpTzQE.MtxKylfz4vxl3gC",
+                            PasswordHash = "$2a$11$JonQSGoOlhPAva0s/QmHOOJsJ3LwY//Eo3yiKatTZLPkz09T2JGUK",
                             Role = "Technician",
                             Username = "paul"
                         },
@@ -868,7 +868,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Cindy Passier",
-                            PasswordHash = "$2a$12$cxQxLmqmL7xkGMqGUyQUcelHiH0U0ywAkdF4YjMr9czpJ187frV/a",
+                            PasswordHash = "$2a$11$54iCuyJquWMcYgodiTcx9Oi1b2lEyWsblgW76pjaEFf8cuRwv/mcu",
                             Role = "Technician",
                             Username = "cindy"
                         },
@@ -878,7 +878,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = true,
                             IsHead = false,
                             Name = "Piotr Loszarowski",
-                            PasswordHash = "$2a$12$az6/LTVXNDsr7E4GAeYkrOzoZFFkVAA6dHZwY5d/VyYMBuCzcx8B6",
+                            PasswordHash = "$2a$11$uGRAXaT72/oq0PJBBWe7DO3fFRprdYschGBoFHin253Tpd4dz.wwq",
                             Role = "Technician",
                             Username = "piotr"
                         },
@@ -888,7 +888,7 @@ namespace E3_Barroc_Intens.Migrations
                             IsActive = false,
                             IsHead = false,
                             Name = "Henk Oud",
-                            PasswordHash = "$2a$12$03INqduH46nMFlZ7moFfYOQ2prxUTUwRL15O2kO99UxfSqFLuZJXu",
+                            PasswordHash = "$2a$11$3kOGUqTkiZuw6NTA0rcJT.djuhfaxplhS0RFbwuT0Ai./fLKNVrfm",
                             Role = "Sales",
                             Username = "henk"
                         });

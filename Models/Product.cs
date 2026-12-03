@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -41,5 +42,23 @@ namespace E3_Barroc_Intens.Models
         public int Stock { get; set; }
 
         public bool IsActive { get; set; } = true;
+
+        // Onder dit aantal stuks is de voorraad laag
+        public const int LowStockThreshold = 3;
+
+        // Statuslabel in de productenlijst: één per product, inactief gaat voor de voorraad
+        [NotMapped] public bool IsInactive => !IsActive;
+        [NotMapped] public bool IsAvailable => IsActive && Stock >= LowStockThreshold;
+        [NotMapped] public bool IsLowStock => IsActive && Stock > 0 && Stock < LowStockThreshold;
+        [NotMapped] public bool IsOutOfStock => IsActive && Stock <= 0;
+
+        [NotMapped]
+        public string CategoryName => Category switch
+        {
+            ProductCategory.CoffeeMachines => "Koffiemachine",
+            ProductCategory.CoffeeBeans => "Koffiebonen",
+            ProductCategory.MaintenanceParts => "Onderdeel",
+            _ => throw new ArgumentOutOfRangeException(nameof(Category), Category, "Onbekende productgroep")
+        };
     }
 }

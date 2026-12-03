@@ -13,13 +13,14 @@ namespace E3_Barroc_Intens.Models
     {
         public int Id { get; set; }
 
-        [Required, MaxLength(100)]
+        [Required(ErrorMessage = "Vul een naam in."), MaxLength(100, ErrorMessage = "De naam mag maximaal 100 tekens zijn.")]
         public string Name { get; set; } = string.Empty;
 
-        [Required, MaxLength(50)]
+        [Required(ErrorMessage = "Vul een gebruikersnaam in."), MaxLength(50, ErrorMessage = "De gebruikersnaam mag maximaal 50 tekens zijn.")]
         public string Username { get; set; } = string.Empty;
 
-        [Required, MaxLength(255)]
+        // Verplicht bij een nieuw account
+        [Required(ErrorMessage = "Vul een wachtwoord in."), MaxLength(255)]
         public string PasswordHash { get; set; } = string.Empty;
 
         public Role Role { get; set; }
@@ -29,5 +30,13 @@ namespace E3_Barroc_Intens.Models
 
         // Voor het label 'Inactief' in de accountstabel
         [NotMapped] public bool IsInactive => !IsActive;
+
+        // Nederlandse naam van de rol voor in de UI
+        [NotMapped] public string RoleName => Role switch
+        {
+            Role.Purchasing => "Inkoop",
+            Role.Technician => "Monteur",
+            _ => Role.ToString()
+        };
     }
 }

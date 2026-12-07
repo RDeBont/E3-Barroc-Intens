@@ -267,7 +267,7 @@
                     <TextBlock Text="GEKOPPELD" Style="{StaticResource BlokKopStyle}" />
                     <StackPanel Spacing="8">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button x:Name="quotesButton" Tag="Offertes" Content="Offertes" Style="{StaticResource KleineKnopStyle}" Click="linkedButton_Click" />
+                            <Button x:Name="quotesButton" Tag="Offertes" Content="Offertes" Style="{StaticResource KleineKnopStyle}" Click="quotesButton_Click" />
                             <Button x:Name="contractsButton" Tag="Contracten" Content="Contracten (0)" Style="{StaticResource KleineKnopStyle}" Click="linkedButton_Click" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="8">

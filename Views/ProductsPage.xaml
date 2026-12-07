@@ -145,7 +145,7 @@
             <TextBox x:Name="searchTextBox"
                      Grid.Column="0"
                      Width="210"
-                     PlaceholderText="Zoek op merk of omschrijving"
+                     PlaceholderText="Zoek op naam, merk of omschrijving"
                      TextChanged="searchTextBox_TextChanged" />
 
             <ComboBox x:Name="categoryFilterComboBox"

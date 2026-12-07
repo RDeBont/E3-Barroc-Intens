@@ -18,6 +18,9 @@ namespace E3_Barroc_Intens.Data
         public DbSet<Contract> Contracts => Set<Contract>();
         public DbSet<ContractLine> ContractLines => Set<ContractLine>();
 
+        // Alleen actieve producten. Gebruik dit bij het kiezen van producten voor een nieuwe offerte.
+        public IQueryable<Product> ActiveProducts => Products.Where(p => p.IsActive);
+
         private const string ConnectionString =
             "server=localhost;port=3306;database=e3_barroc_intens;user=root;password=";
 

@@ -20,4 +20,4 @@
             <TextBlock Text="Dit deel wordt alleen getoond als je mag bewerken" Style="{StaticResource BodyTekstStyle}" />
         </StackPanel>
     </StackPanel>
-</Page>
+</Page>     

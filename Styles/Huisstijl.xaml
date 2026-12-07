@@ -47,6 +47,8 @@
     <SolidColorBrush x:Key="BarrocWaarschuwingLichtBrush" Color="#FFF6D6" />
     <SolidColorBrush x:Key="BarrocWaarschuwingRandBrush" Color="#EED27A" />
     <SolidColorBrush x:Key="BarrocFoutTekstBrush" Color="#B3261E" />
+    <!-- !! Lichtrode achtergrond, bijv. voor het label "Afgewezen" -->
+    <SolidColorBrush x:Key="BarrocFoutLichtBrush" Color="#FBE4E4" />
 
     <!-- Fonts -->
     <FontFamily x:Key="HeadingFont">ms-appx:///Assets/Fonts/BigShouldersDisplay-Bold.ttf#Big Shoulders Display</FontFamily>

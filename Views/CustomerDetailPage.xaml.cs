@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using E3_Barroc_Intens.Data;
 using E3_Barroc_Intens.Helpers;
@@ -21,6 +22,8 @@ namespace E3_Barroc_Intens.Views
         private bool _canEdit;
         private bool _canCheckBkr;
 
+        private bool _canSeeQuotes;
+
         public CustomerDetailPage()
         {
             InitializeComponent();
@@ -33,6 +36,7 @@ namespace E3_Barroc_Intens.Views
 
             _canEdit = Permissions.HasRole(Role.Sales);
             _canCheckBkr = Permissions.HasRole(Role.Finance);
+            _canSeeQuotes = Permissions.HasRole(Role.Sales);
 
             if (e.Parameter == null)
             {
@@ -65,6 +69,7 @@ namespace E3_Barroc_Intens.Views
                 saveButton.Visibility = Visibility.Visible;
                 noteTextBox.Visibility = Visibility.Visible;
                 addNoteButton.Visibility = Visibility.Visible;
+               
             }
             else
             {
@@ -73,6 +78,7 @@ namespace E3_Barroc_Intens.Views
                 addNoteButton.Visibility = Visibility.Collapsed;
                 activeButton.Visibility = Visibility.Collapsed;
                 convertButton.Visibility = Visibility.Collapsed;
+               
             }
 
             if (_canCheckBkr)
@@ -82,6 +88,15 @@ namespace E3_Barroc_Intens.Views
             else
             {
                 bkrRegisterButton.Visibility = Visibility.Collapsed;
+            }
+
+            if (_canSeeQuotes)
+            {
+                quotesButton.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                quotesButton.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -435,12 +450,18 @@ namespace E3_Barroc_Intens.Views
             ShowSuccess(customer.IsActive ? "Actief gemaakt." : "Inactief gemaakt.");
         }
 
-        // Offertes, contracten, facturen en bezoeken hebben nog geen eigen scherm: die komen in een volgend ticket.
-        // Alle vier de knoppen gebruiken deze methode; de Tag zegt welke knop het is.
+        // Contracten, facturen en bezoeken hebben nog geen eigen scherm: die komen in een volgend ticket.
+        // Alle drie de knoppen gebruiken deze methode; de Tag zegt welke knop het is.
         private void linkedButton_Click(object sender, RoutedEventArgs e)
         {
             var button = (Button)sender;
             Frame.Navigate(typeof(PlaceholderPage), $"{button.Tag} van {titleTextBlock.Text}");
+        }
+
+        // SG - De knop Offertes opent de offertelijst, gefilterd op deze klant (het klant-Id gaat mee)
+        private void quotesButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(QuotesPage), _customerId);
         }
 
         // Toont een ContentDialog met 'Annuleren' en een bevestigknop. Geeft true terug als er bevestigd is.

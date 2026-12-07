@@ -51,7 +51,8 @@ namespace E3_Barroc_Intens
                     {
                         new("Klanten & prospects", typeof(CustomersPage)),
                         new("Offertes", typeof(PlaceholderPage)),
-                        new("Contracten", typeof(PlaceholderPage))
+                        new("Contracten", typeof(PlaceholderPage)),
+                        new("Producten", typeof(ProductsPage))
                     };
 
                 case Role.Finance:

@@ -26,7 +26,8 @@ namespace E3_Barroc_Intens.Views
         {
             base.OnNavigatedTo(e);
             // Check of de gebruiker de rol Sales heeft, zodat hij/zij nieuwe prospects kan toevoegen
-            _canEdit = Permissions.HasRole(Role.Sales);
+            _canEdit = Permissions.HasRole(Role.Sales, Role.
+                Admin);
 
             if (_canEdit)
             {

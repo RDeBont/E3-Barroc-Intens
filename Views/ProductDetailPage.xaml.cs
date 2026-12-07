@@ -30,8 +30,8 @@ namespace E3_Barroc_Intens.Views
         {
             base.OnNavigatedTo(e);
 
-            // Alleen Inkoop mag wijzigen, Sales mag alleen bekijken
-            _canEdit = Permissions.HasRole(Role.Purchasing);
+            // Alleen Inkoop mag wijzigen, Admin ook
+            _canEdit = Permissions.HasRole(Role.Purchasing, Role.Admin);
 
             if (e.Parameter is int productId)
             {

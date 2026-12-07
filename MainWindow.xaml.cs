@@ -156,7 +156,7 @@ namespace E3_Barroc_Intens
             {
                 Role.Admin => "Beheerder",
                 Role.Sales => "Sales",
-                Role.Finance => "Financiën",
+                Role.Finance => "Finance",
                 Role.Purchasing => "Inkoop",
                 Role.Planner => "Planner",
                 Role.Technician => "Monteur",

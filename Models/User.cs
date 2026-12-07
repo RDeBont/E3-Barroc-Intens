@@ -23,8 +23,7 @@ namespace E3_Barroc_Intens.Models
         [Required(ErrorMessage = "Vul een wachtwoord in."), MaxLength(255)]
         public string PasswordHash { get; set; } = string.Empty;
 
-        public Role Role { get; set; }
-        public bool IsHead { get; set; }
+        public Role Role { get; set; } 
 
         public bool IsActive { get; set; } = true;
 

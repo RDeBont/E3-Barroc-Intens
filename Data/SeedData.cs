@@ -21,10 +21,10 @@ namespace E3_Barroc_Intens.Data
             modelBuilder.Entity<User>().HasData(
                 new User { Id = 1, Name = "Beheerder", Username = "admin", Role = Role.Admin, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
                
-                new User { Id = 2, Name = "Joris Pulles", Username = "joris", Role = Role.Sales, IsHead = true, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
-                new User { Id = 3, Name = "Maarten Pulles", Username = "maarten", Role = Role.Finance, IsHead = true, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
-                new User { Id = 4, Name = "John Vrees", Username = "john", Role = Role.Purchasing, IsHead = true, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
-                new User { Id = 5, Name = "Simon Nagelkerke", Username = "simon", Role = Role.Planner, IsHead = true, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 2, Name = "Joris Pulles", Username = "joris", Role = Role.Sales, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 3, Name = "Maarten Pulles", Username = "maarten", Role = Role.Finance, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 4, Name = "John Vrees", Username = "john", Role = Role.Purchasing, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
+                new User { Id = 5, Name = "Simon Nagelkerke", Username = "simon", Role = Role.Planner,  PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
                 new User { Id = 6, Name = "Guillaume de Randamie", Username = "guillaume", Role = Role.Sales, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
                 new User { Id = 7, Name = "Annemie Meijaard", Username = "annemie", Role = Role.Sales, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },
                 new User { Id = 8, Name = "Ingeborg van Lier", Username = "ingeborg", Role = Role.Finance, PasswordHash = BCrypt.Net.BCrypt.HashPassword("Welkom123!") },

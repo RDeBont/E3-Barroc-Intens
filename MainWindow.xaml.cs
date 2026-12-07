@@ -20,20 +20,8 @@ namespace E3_Barroc_Intens
             User? user = Session.CurrentUser;
             if (user != null)
             {
-                SetMenu(user.IsHead ? GetHeadMenu() : GetMenuForRole(user.Role));
+                SetMenu(GetMenuForRole(user.Role));
             }
-        }
-
-        private static List<NavItem> GetHeadMenu()
-        {
-            return new List<NavItem>
-            {   // Worden later vervangen door de juiste pagina's, maar voorlopig is dit een placeholder
-                new("Overzicht", typeof(PlaceholderPage)),
-                new("Sales", typeof(CustomersPage)),
-                new("Finance", typeof(PlaceholderPage)),
-                new("Inkoop", typeof(ProductsPage)),
-                new("Maintenance", typeof(PlaceholderPage))
-            };
         }
 
         private static List<NavItem> GetMenuForRole(Role role)
@@ -43,7 +31,22 @@ namespace E3_Barroc_Intens
                 case Role.Admin:
                     return new List<NavItem>
                     {
-                        new("Accounts", typeof(AdminPage))
+                        new("Accounts", typeof(AdminPage)),
+                        new("Overzicht", typeof(PlaceholderPage)),
+                        new("Klanten & prospects", typeof(CustomersPage)),
+                        new("Offertes", typeof(PlaceholderPage)),
+                        new("Contracten", typeof(PlaceholderPage)),
+                        new("Facturen", typeof(PlaceholderPage)),
+                        new("Inkomsten & uitgaven", typeof(PlaceholderPage)),
+                        new("Producten & voorraad", typeof(ProductsPage)),
+                        new("Bijbestellingen", typeof(PlaceholderPage)),
+                        new("Onderdelenmeldingen", typeof(PlaceholderPage)),
+                        new("Leveranciers", typeof(PlaceholderPage)),
+                        new("Opdrachtbonnen", typeof(PlaceholderPage)),
+                        new("Planning", typeof(PlaceholderPage)),
+                        new("Storingen", typeof(PlaceholderPage)),
+                        new("Machines", typeof(PlaceholderPage)),
+                        new("Mijn afspraken", typeof(PlaceholderPage))
                     };
 
                 case Role.Sales:
@@ -148,7 +151,16 @@ namespace E3_Barroc_Intens
                 return;
             }
 
-            string role = user.IsHead ? $"Hoofd {user.Role}" : user.Role.ToString();
+            string role = user.Role switch
+            {
+                Role.Admin => "Beheerder",
+                Role.Sales => "Sales",
+                Role.Finance => "Financiën",
+                Role.Purchasing => "Inkoop",
+                Role.Planner => "Planner",
+                Role.Technician => "Monteur",
+                _ => string.Empty
+            };
             UserInfoText.Text = $"{user.Name} · {role}";
         }
 

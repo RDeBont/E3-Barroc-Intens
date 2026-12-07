@@ -34,9 +34,9 @@ namespace E3_Barroc_Intens.Views
         {
             base.OnNavigatedTo(e);
 
-            _canEdit = Permissions.HasRole(Role.Sales);
-            _canCheckBkr = Permissions.HasRole(Role.Finance);
-            _canSeeQuotes = Permissions.HasRole(Role.Sales);
+            _canEdit = Permissions.HasRole(Role.Sales, Role.Admin);
+            _canCheckBkr = Permissions.HasRole(Role.Finance, Role.Admin);
+            _canSeeQuotes = Permissions.HasRole(Role.Sales, Role.Admin);
 
             if (e.Parameter == null)
             {

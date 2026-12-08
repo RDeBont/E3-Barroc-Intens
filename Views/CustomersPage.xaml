@@ -100,6 +100,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
@@ -123,8 +124,22 @@
                 </StackPanel>
             </Border>
 
+            <!-- BKR-filter (Alle / Niet gecontroleerd / Gecontroleerd) -->
+            <Border Grid.Column="2"
+                    Margin="8,0,0,0"
+                    BorderBrush="{StaticResource BarrocInvoerRandBrush}"
+                    BorderThickness="1"
+                    CornerRadius="3"
+                    VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="bkrAllButton" Content="Alle" Tag="All" BorderThickness="0" Style="{StaticResource SegmentButtonActiveStyle}" Click="bkrFilterButton_Click" />
+                    <Button x:Name="bkrNotCheckedButton" Content="Niet gecontroleerd" Tag="NotChecked" Style="{StaticResource SegmentButtonStyle}" Click="bkrFilterButton_Click" />
+                    <Button x:Name="bkrCheckedButton" Content="Gecontroleerd" Tag="Checked" Style="{StaticResource SegmentButtonStyle}" Click="bkrFilterButton_Click" />
+                </StackPanel>
+            </Border>
+
             <Button x:Name="newIntakeButton"
-                    Grid.Column="3"
+                    Grid.Column="4"
                     Content="Nieuwe intake"
                     Style="{StaticResource KleineHoofdknopStyle}"
                     Click="newIntakeButton_Click" />

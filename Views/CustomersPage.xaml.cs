@@ -14,6 +14,9 @@ namespace E3_Barroc_Intens.Views
         // Gekozen filter: "All", "Prospects" of "Customers" (staat in de Tag van de knop)
         private string _filter = "All";
 
+        // Gekozen BKR-filter: "All", "NotChecked" of "Checked" (staat in de Tag van de knop)
+        private string _bkrFilter = "All";
+
         private bool _canEdit;
 
         public CustomersPage()
@@ -58,6 +61,16 @@ namespace E3_Barroc_Intens.Views
                 customers = customers.Where(c => c.IsCustomer);
             }
 
+            // Filteren op BKR-controle
+            if (_bkrFilter == "NotChecked")
+            {
+                customers = customers.Where(c => !c.BkrChecked);
+            }
+            else if (_bkrFilter == "Checked")
+            {
+                customers = customers.Where(c => c.BkrChecked);
+            }
+
             var list = customers.OrderBy(c => c.Name).ToList();
             customersListView.ItemsSource = list;
 
@@ -79,6 +92,21 @@ namespace E3_Barroc_Intens.Views
             allButton.Style = (Style)Resources["SegmentButtonStyle"];
             prospectsButton.Style = (Style)Resources["SegmentButtonStyle"];
             customersButton.Style = (Style)Resources["SegmentButtonStyle"];
+            selectedButton.Style = (Style)Resources["SegmentButtonActiveStyle"];
+
+            LoadCustomers();
+        }
+
+        // Alle drie de BKR-filterknoppen gebruiken deze methode
+        private void bkrFilterButton_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedButton = (Button)sender;
+            _bkrFilter = (string)selectedButton.Tag;
+
+            // De gekozen knop wordt donker, de andere twee wit
+            bkrAllButton.Style = (Style)Resources["SegmentButtonStyle"];
+            bkrNotCheckedButton.Style = (Style)Resources["SegmentButtonStyle"];
+            bkrCheckedButton.Style = (Style)Resources["SegmentButtonStyle"];
             selectedButton.Style = (Style)Resources["SegmentButtonActiveStyle"];
 
             LoadCustomers();

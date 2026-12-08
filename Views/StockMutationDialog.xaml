@@ -110,15 +110,15 @@
             <TextBox x:Name="newStockTextBox" Style="{StaticResource ReadOnlyTextBoxStyle}" />
         </StackPanel>
 
-        <!-- Melding als de nieuwe voorraad onder 0 komt (Opslaan is dan uitgeschakeld) -->
-        <TextBlock x:Name="negativeStockTextBlock"
+        <!-- Foutmelding, bijv. als de nieuwe voorraad onder 0 komt (Opslaan is dan uitgeschakeld) of als de reden leeg is -->
+        <TextBlock x:Name="dialogMessageTextBlock"
                    Grid.Row="4"
                    Grid.Column="0"
                    Grid.ColumnSpan="2"
-                   Text="De voorraad kan niet onder 0 komen."
                    Style="{StaticResource BodyTekstStyle}"
                    FontSize="13"
                    Foreground="{StaticResource BarrocFoutTekstBrush}"
+                   TextWrapping="Wrap"
                    Visibility="Collapsed" />
     </Grid>
 </ContentDialog>

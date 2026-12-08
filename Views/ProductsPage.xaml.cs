@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using E3_Barroc_Intens.Data;
 using E3_Barroc_Intens.Helpers;
@@ -11,7 +12,7 @@ using Microsoft.UI.Xaml.Navigation;
 
 namespace E3_Barroc_Intens.Views
 {
-    // Scherm 18. changeStockButton_Click vul je in bij S1-17.
+    // Scherm 18
     public sealed partial class ProductsPage : Page
     {
         // Gekozen filter: "All", "Available" of "OutOfStock" (staat in de Tag van de knop)
@@ -44,6 +45,7 @@ namespace E3_Barroc_Intens.Views
             }
 
             LoadProducts();
+            UpdateLowStockInfoBar();
         }
 
         private void LoadProducts()
@@ -78,6 +80,33 @@ namespace E3_Barroc_Intens.Views
             productsListView.ItemsSource = list;
 
             noProductsTextBlock.Visibility = list.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+            // Na het opnieuw laden is er geen product meer gekozen
+            changeStockButton.IsEnabled = productsListView.SelectedItem is Product;
+        }
+
+        // Melding bij lage voorraad, zoals in het ontwerp: "Lage voorraad: Waterfilter (1), Electrische pomp (2)".
+        // Alle actieve producten met 1 of 2 stuks (zie Product.IsLowStock), los van zoeken en filters.
+        // Bij 0 staat het product niet in de melding, maar heeft het in de lijst het label 'Uit voorraad'.
+        // Vanaf 3 stuks staat het product er niet meer in, en zonder producten verdwijnt de melding.
+        private void UpdateLowStockInfoBar()
+        {
+            using var db = new AppDbContext();
+
+            var lowStockProducts = db.Products
+                .Where(p => p.IsActive && p.Stock > 0 && p.Stock < Product.LowStockThreshold)
+                .OrderBy(p => p.Stock)
+                .ThenBy(p => p.Name)
+                .ToList();
+
+            if (lowStockProducts.Count == 0)
+            {
+                lowStockInfoBar.IsOpen = false;
+                return;
+            }
+
+            lowStockInfoBar.Message = string.Join(", ", lowStockProducts.Select(p => $"{p.Name} ({p.Stock})"));
+            lowStockInfoBar.IsOpen = true;
         }
 
         private void searchTextBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -110,9 +139,34 @@ namespace E3_Barroc_Intens.Views
             LoadProducts();
         }
 
-        // S1-17: dialoog openen voor het geselecteerde product
-        private void changeStockButton_Click(object sender, RoutedEventArgs e)
+        // 'Voorraad wijzigen' kan pas als er een product gekozen is
+        private void productsListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            changeStockButton.IsEnabled = productsListView.SelectedItem is Product;
+        }
+
+        // Dialoog openen voor het gekozen product
+        private async void changeStockButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!_canEdit || productsListView.SelectedItem is not Product product)
+            {
+                return;
+            }
+
+            var dialog = new StockMutationDialog(product) { XamlRoot = XamlRoot };
+            var result = await dialog.ShowAsync();
+
+            // Primary = opgeslagen. Lijst en melding opnieuw laden en het product gekozen laten.
+            if (result == ContentDialogResult.Primary)
+            {
+                LoadProducts();
+                UpdateLowStockInfoBar();
+
+                if (productsListView.ItemsSource is List<Product> products)
+                {
+                    productsListView.SelectedItem = products.FirstOrDefault(p => p.Id == product.Id);
+                }
+            }
         }
 
         private void newProductButton_Click(object sender, RoutedEventArgs e)

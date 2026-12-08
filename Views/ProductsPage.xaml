@@ -210,6 +210,7 @@
         <ListView x:Name="productsListView"
                   Grid.Row="5"
                   SelectionMode="Single"
+                  SelectionChanged="productsListView_SelectionChanged"
                   DoubleTapped="productsListView_DoubleTapped"
                   ItemContainerStyle="{StaticResource CompactRowStyle}">
             <ListView.ItemTemplate>

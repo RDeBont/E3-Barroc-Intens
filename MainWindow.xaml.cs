@@ -34,7 +34,7 @@ namespace E3_Barroc_Intens
                         new("Accounts", typeof(AdminPage)),
                         new("Overzicht", typeof(PlaceholderPage)),
                         new("Klanten & prospects", typeof(CustomersPage)),
-                        new("Offertes", typeof(PlaceholderPage)),
+                        new("Offertes", typeof(QuotesPage)),
                         new("Contracten", typeof(PlaceholderPage)),
                         new("Facturen", typeof(PlaceholderPage)),
                         new("Inkomsten & uitgaven", typeof(PlaceholderPage)),
@@ -53,7 +53,7 @@ namespace E3_Barroc_Intens
                     return new List<NavItem>
                     {
                         new("Klanten & prospects", typeof(CustomersPage)),
-                        new("Offertes", typeof(PlaceholderPage)),
+                        new("Offertes", typeof(QuotesPage)),
                         new("Contracten", typeof(PlaceholderPage)),
                         new("Producten", typeof(ProductsPage))
                     };

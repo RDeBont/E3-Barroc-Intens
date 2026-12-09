@@ -9,6 +9,60 @@
     mc:Ignorable="d">
 
     <Page.Resources>
+        <!-- Compact zoekveld -->
+        <Style TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="8,5,8,5" />
+            <Setter Property="CornerRadius" Value="3" />
+        </Style>
+
+        <!-- Eén knop in de statusfilter (Alle / Concept / Verstuurd / Geaccepteerd / Afgewezen) -->
+        <Style x:Key="SegmentButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BarrocWhiteBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource BarrocDarkBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BarrocInvoerRandBrush}" />
+            <Setter Property="BorderThickness" Value="1,0,0,0" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="{TemplateBinding Background}"
+                              BorderBrush="{TemplateBinding BorderBrush}"
+                              BorderThickness="{TemplateBinding BorderThickness}">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="HoverLayer.Opacity" Value="0.06" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="HoverLayer.Opacity" Value="0.12" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border x:Name="HoverLayer" Background="Black" Opacity="0" />
+                            <ContentPresenter Padding="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Foreground="{TemplateBinding Foreground}"
+                                              Content="{TemplateBinding Content}" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SegmentButtonActiveStyle" TargetType="Button" BasedOn="{StaticResource SegmentButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource BarrocDarkBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource BarrocWhiteBrush}" />
+        </Style>
+
         <!-- SG - Compacte tabel -->
         <Style x:Key="HeaderCellStyle" TargetType="TextBlock" BasedOn="{StaticResource TabelKopTekstStyle}">
             <Setter Property="FontSize" Value="13" />
@@ -34,10 +88,11 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- !! Titel met de naam van de klant. Rechts de knop terug naar het klantscherm. -->
+        <!-- !! Titel: "Offertes" of "Offertes van <klant>". De knop terug naar de klant staat er alleen als je via een klant komt. -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -49,30 +104,72 @@
                     Content="Terug naar klant"
                     Style="{StaticResource KleineKnopStyle}"
                     VerticalAlignment="Top"
+                    Visibility="Collapsed"
                     Click="backButton_Click" />
         </Grid>
 
+        <!-- Zoeken op klant, filteren op status en een nieuwe offerte maken -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="searchTextBox"
+                     Grid.Column="0"
+                     Width="185"
+                     PlaceholderText="Zoek op klant"
+                     TextChanged="searchTextBox_TextChanged" />
+
+            <Border Grid.Column="1"
+                    Margin="8,0,0,0"
+                    BorderBrush="{StaticResource BarrocInvoerRandBrush}"
+                    BorderThickness="1"
+                    CornerRadius="3"
+                    VerticalAlignment="Center">
+                <StackPanel x:Name="statusFilterPanel" Orientation="Horizontal">
+                    <Button Content="Alle" Tag="All" BorderThickness="0" Style="{StaticResource SegmentButtonActiveStyle}" Click="statusFilterButton_Click" />
+                    <Button Content="Concept" Tag="Draft" Style="{StaticResource SegmentButtonStyle}" Click="statusFilterButton_Click" />
+                    <Button Content="Verstuurd" Tag="Sent" Style="{StaticResource SegmentButtonStyle}" Click="statusFilterButton_Click" />
+                    <Button Content="Geaccepteerd" Tag="Accepted" Style="{StaticResource SegmentButtonStyle}" Click="statusFilterButton_Click" />
+                    <Button Content="Afgewezen" Tag="Rejected" Style="{StaticResource SegmentButtonStyle}" Click="statusFilterButton_Click" />
+                </StackPanel>
+            </Border>
+
+            <Button x:Name="newQuoteButton"
+                    Grid.Column="3"
+                    Content="Nieuwe offerte"
+                    Style="{StaticResource KleineHoofdknopStyle}"
+                    Click="newQuoteButton_Click" />
+        </Grid>
+
         <!-- SG - Tabelkop: dezelfde kolombreedtes als de regels hieronder -->
-        <Border Grid.Row="1" Background="{StaticResource BarrocGrijsLichtBrush}" BorderBrush="{StaticResource BarrocDarkBrush}" BorderThickness="0,0,0,2" Padding="8,6">
+        <Border Grid.Row="2" Background="{StaticResource BarrocGrijsLichtBrush}" BorderBrush="{StaticResource BarrocDarkBrush}" BorderThickness="0,0,0,2" Padding="8,6">
             <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="70" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="90" />
                     <ColumnDefinition Width="130" />
                     <ColumnDefinition Width="90" />
                     <ColumnDefinition Width="110" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="Nr." Style="{StaticResource HeaderCellStyle}" />
-                <TextBlock Grid.Column="1" Text="Datum" Style="{StaticResource HeaderCellStyle}" />
-                <TextBlock Grid.Column="2" Text="Totaal p/m excl." Style="{StaticResource HeaderCellStyle}" TextAlignment="Right" />
-                <TextBlock Grid.Column="3" Text="Eenmalig" Style="{StaticResource HeaderCellStyle}" TextAlignment="Right" />
-                <TextBlock Grid.Column="4" Text="Status" Style="{StaticResource HeaderCellStyle}" />
+                <TextBlock Grid.Column="1" Text="Klant" Style="{StaticResource HeaderCellStyle}" />
+                <TextBlock Grid.Column="2" Text="Datum" Style="{StaticResource HeaderCellStyle}" />
+                <TextBlock Grid.Column="3" Text="Totaal p/m excl." Style="{StaticResource HeaderCellStyle}" TextAlignment="Right" />
+                <TextBlock Grid.Column="4" Text="Eenmalig" Style="{StaticResource HeaderCellStyle}" TextAlignment="Right" />
+                <TextBlock Grid.Column="5" Text="Status" Style="{StaticResource HeaderCellStyle}" />
             </Grid>
         </Border>
 
         <ListView x:Name="quotesListView"
-                  Grid.Row="2"
+                  Grid.Row="3"
                   SelectionMode="None"
+                  IsItemClickEnabled="True"
+                  ItemClick="quotesListView_ItemClick"
                   ItemContainerStyle="{StaticResource CompactRowStyle}">
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="models:Contract">
@@ -80,26 +177,28 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="70" />
                             <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="90" />
                             <ColumnDefinition Width="130" />
                             <ColumnDefinition Width="90" />
                             <ColumnDefinition Width="110" />
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Text="{x:Bind QuoteNumber}" Style="{StaticResource CellStyle}" />
-                        <TextBlock Grid.Column="1" Text="{x:Bind QuoteDate.ToString('dd-MM-yyyy', x:Null)}" Style="{StaticResource CellStyle}" />
-                        <TextBlock Grid.Column="2" Text="{x:Bind MonthlyTotalText}" Style="{StaticResource CellStyle}" TextAlignment="Right" />
-                        <TextBlock Grid.Column="3" Text="{x:Bind OneTimeTotalText}" Style="{StaticResource CellStyle}" TextAlignment="Right" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind CustomerName}" Style="{StaticResource CellStyle}" />
+                        <TextBlock Grid.Column="2" Text="{x:Bind QuoteDate.ToString('dd-MM-yyyy', x:Null)}" Style="{StaticResource CellStyle}" />
+                        <TextBlock Grid.Column="3" Text="{x:Bind MonthlyTotalText}" Style="{StaticResource CellStyle}" TextAlignment="Right" />
+                        <TextBlock Grid.Column="4" Text="{x:Bind OneTimeTotalText}" Style="{StaticResource CellStyle}" TextAlignment="Right" />
 
                         <!-- !! Status: er is altijd precies één van deze vier labels zichtbaar -->
-                        <Border Grid.Column="4" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocGrijsRandBrush}" Visibility="{x:Bind IsDraft}">
+                        <Border Grid.Column="5" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocGrijsRandBrush}" Visibility="{x:Bind IsDraft}">
                             <TextBlock Text="Concept" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocDarkBrush}" />
                         </Border>
-                        <Border Grid.Column="4" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocYellowBrush}" Visibility="{x:Bind IsSent}">
+                        <Border Grid.Column="5" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocYellowBrush}" Visibility="{x:Bind IsSent}">
                             <TextBlock Text="Verstuurd" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocDarkBrush}" />
                         </Border>
-                        <Border Grid.Column="4" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocSuccesLichtBrush}" Visibility="{x:Bind IsAccepted}">
+                        <Border Grid.Column="5" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocSuccesLichtBrush}" Visibility="{x:Bind IsAccepted}">
                             <TextBlock Text="Geaccepteerd" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocSuccesTekstBrush}" />
                         </Border>
-                        <Border Grid.Column="4" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocFoutLichtBrush}" Visibility="{x:Bind IsRejected}">
+                        <Border Grid.Column="5" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocFoutLichtBrush}" Visibility="{x:Bind IsRejected}">
                             <TextBlock Text="Afgewezen" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocFoutTekstBrush}" />
                         </Border>
                     </Grid>
@@ -108,8 +207,8 @@
         </ListView>
 
         <TextBlock x:Name="noQuotesTextBlock"
-                   Grid.Row="2"
-                   Text="Deze klant heeft nog geen offertes."
+                   Grid.Row="3"
+                   Text="Geen offertes gevonden."
                    Style="{StaticResource CellStyle}"
                    Foreground="{StaticResource BarrocTekstGrijsBrush}"
                    VerticalAlignment="Top"

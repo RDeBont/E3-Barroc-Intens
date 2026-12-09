@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="E3_Barroc_Intens.Views.QuoteDetailPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:E3_Barroc_Intens.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!-- Offertescherm (07). Gemaakt voor een 8-inch tablet: alles is met een vinger te bedienen
+         (velden en knoppen minimaal 44 hoog) en het scherm scrolt als het niet past. -->
+
+    <Page.Resources>
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource LabelStyle}">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+
+        <Style TargetType="ComboBox" BasedOn="{StaticResource DefaultComboBoxStyle}">
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+
+        <Style TargetType="NumberBox">
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="CornerRadius" Value="4" />
+        </Style>
+
+        <!-- Grote knoppen voor de tablet -->
+        <Style x:Key="TabletKnopStyle" TargetType="Button" BasedOn="{StaticResource SecundaireKnopStyle}">
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="MinWidth" Value="44" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+
+        <Style x:Key="TabletHoofdknopStyle" TargetType="Button" BasedOn="{StaticResource HoofdknopStyle}">
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Padding" Value="24,8" />
+        </Style>
+
+        <Style x:Key="HeaderCellStyle" TargetType="TextBlock" BasedOn="{StaticResource TabelKopTekstStyle}">
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+
+        <Style x:Key="CellStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTekstStyle}">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+
+        <Style x:Key="LineRowStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="MinHeight" Value="56" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="BorderBrush" Value="{StaticResource BarrocGrijsRandBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+        </Style>
+
+        <Style x:Key="BlokStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BarrocWhiteBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BarrocGrijsRandBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="16,4,16,16" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="20,12,20,24" Spacing="12" MaxWidth="1100" HorizontalAlignment="Stretch">
+
+            <!-- Titel + terug -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="titleTextBlock" Text="Nieuwe offerte" Style="{StaticResource CompacteTitelStyle}" TextTrimming="CharacterEllipsis" />
+                <Button Grid.Column="1"
+                        Content="Terug"
+                        Style="{StaticResource TabletKnopStyle}"
+                        VerticalAlignment="Top"
+                        Click="backButton_Click" />
+            </Grid>
+
+            <!-- Gegevens: klant, datum en status -->
+            <Border Style="{StaticResource BlokStyle}">
+                <StackPanel>
+                    <TextBlock Text="GEGEVENS" Style="{StaticResource BlokKopStyle}" />
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Klant" Style="{StaticResource FieldLabelStyle}" />
+                            <ComboBox x:Name="customerComboBox" DisplayMemberPath="Name" PlaceholderText="Kies een klant" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Datum" Style="{StaticResource FieldLabelStyle}" />
+                            <CalendarDatePicker x:Name="quoteDatePicker"
+                                                HorizontalAlignment="Stretch"
+                                                MinHeight="44"
+                                                FontSize="15"
+                                                CornerRadius="4"
+                                                DateFormat="{}{day.integer(2)}-{month.integer(2)}-{year.full}"
+                                                FirstDayOfWeek="Monday" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Status" Style="{StaticResource FieldLabelStyle}" />
+                            <ComboBox x:Name="statusComboBox">
+                                <ComboBoxItem Content="Concept" Tag="Draft" />
+                                <ComboBoxItem Content="Verstuurd" Tag="Sent" />
+                                <ComboBoxItem Content="Geaccepteerd" Tag="Accepted" />
+                                <ComboBoxItem Content="Afgewezen" Tag="Rejected" />
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Productregels -->
+            <Border Style="{StaticResource BlokStyle}">
+                <StackPanel>
+                    <TextBlock Text="PRODUCTEN" Style="{StaticResource BlokKopStyle}" />
+
+                    <!-- Product toevoegen -->
+                    <Grid x:Name="addLinePanel" ColumnSpacing="12" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="140" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="productComboBox" Grid.Column="0" DisplayMemberPath="Name" PlaceholderText="Kies een product" />
+                        <NumberBox x:Name="addQuantityNumberBox"
+                                   Grid.Column="1"
+                                   Value="1"
+                                   Minimum="1"
+                                   SmallChange="1"
+                                   SpinButtonPlacementMode="Inline" />
+                        <Button Grid.Column="2"
+                                Content="Toevoegen"
+                                Style="{StaticResource TabletKnopStyle}"
+                                Click="addLineButton_Click" />
+                    </Grid>
+
+                    <!-- Tabelkop: dezelfde kolombreedtes als de regels hieronder -->
+                    <Border Background="{StaticResource BarrocGrijsLichtBrush}" BorderBrush="{StaticResource BarrocDarkBrush}" BorderThickness="0,0,0,2" Padding="8,8">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="44" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Product" Style="{StaticResource HeaderCellStyle}" />
+                            <TextBlock Grid.Column="1" Text="Aantal" Style="{StaticResource HeaderCellStyle}" />
+                            <TextBlock Grid.Column="2" Text="Eenheid" Style="{StaticResource HeaderCellStyle}" />
+                            <TextBlock Grid.Column="3" Text="Prijs excl." Style="{StaticResource HeaderCellStyle}" TextAlignment="Right" />
+                            <TextBlock Grid.Column="4" Text="Totaal excl." Style="{StaticResource HeaderCellStyle}" TextAlignment="Right" />
+                        </Grid>
+                    </Border>
+
+                    <ListView x:Name="linesListView"
+                              SelectionMode="None"
+                              ItemContainerStyle="{StaticResource LineRowStyle}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="local:QuoteLineRow">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="140" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition Width="44" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{x:Bind ProductName}" Style="{StaticResource CellStyle}" />
+                                    <NumberBox Grid.Column="1"
+                                               Value="{x:Bind Quantity, Mode=TwoWay}"
+                                               Minimum="1"
+                                               SmallChange="1"
+                                               SpinButtonPlacementMode="Inline"
+                                               IsEnabled="{x:Bind CanEdit}" />
+                                    <TextBlock Grid.Column="2" Text="{x:Bind UnitName}" Style="{StaticResource CellStyle}" />
+                                    <TextBlock Grid.Column="3" Text="{x:Bind PriceText}" Style="{StaticResource CellStyle}" TextAlignment="Right" />
+                                    <TextBlock Grid.Column="4" Text="{x:Bind LineTotalText, Mode=OneWay}" Style="{StaticResource CellStyle}" TextAlignment="Right" />
+                                    <Button Grid.Column="5"
+                                            Style="{StaticResource TabletKnopStyle}"
+                                            Padding="0"
+                                            ToolTipService.ToolTip="Regel verwijderen"
+                                            AutomationProperties.Name="Regel verwijderen"
+                                            Visibility="{x:Bind CanEdit}"
+                                            Click="removeLineButton_Click">
+                                        <FontIcon Glyph="&#xE74D;" FontSize="16" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <TextBlock x:Name="noLinesTextBlock"
+                               Text="Nog geen producten toegevoegd."
+                               Style="{StaticResource CellStyle}"
+                               Foreground="{StaticResource BarrocTekstGrijsBrush}"
+                               Margin="8,12" />
+
+                    <!-- Totalen -->
+                    <Grid HorizontalAlignment="Right" ColumnSpacing="24" RowSpacing="6" Margin="0,16,56,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="130" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Totaal per maand excl. btw" Style="{StaticResource CellStyle}" />
+                        <TextBlock x:Name="monthlyTotalTextBlock" Grid.Row="0" Grid.Column="1" Text="€ 0,00" Style="{StaticResource CellStyle}" FontFamily="{StaticResource BodyFontBold}" FontWeight="Bold" TextAlignment="Right" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Eenmalig (installatie) excl. btw" Style="{StaticResource CellStyle}" />
+                        <TextBlock x:Name="oneTimeTotalTextBlock" Grid.Row="1" Grid.Column="1" Text="€ 0,00" Style="{StaticResource CellStyle}" FontFamily="{StaticResource BodyFontBold}" FontWeight="Bold" TextAlignment="Right" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Melding (fout of opgeslagen) -->
+            <TextBlock x:Name="messageTextBlock"
+                       Style="{StaticResource BodyTekstStyle}"
+                       FontSize="15"
+                       Visibility="Collapsed" />
+
+            <!-- Opslaan -->
+            <StackPanel x:Name="actionsPanel" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+                <Button Content="Annuleren" Style="{StaticResource TabletKnopStyle}" Click="backButton_Click" />
+                <Button Content="Opslaan" Style="{StaticResource TabletHoofdknopStyle}" Click="saveButton_Click" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

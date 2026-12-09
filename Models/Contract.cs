@@ -28,6 +28,9 @@ namespace E3_Barroc_Intens.Models
         // SG - Offertenummer: Id 23 wordt "O-0023"
         [NotMapped] public string QuoteNumber => "O-" + Id.ToString("0000");
 
+        // Naam van de klant voor in het offerteoverzicht (Customer moet dan zijn meegeladen)
+        [NotMapped] public string CustomerName => Customer?.Name ?? string.Empty;
+
         // SG - Totaal per maand: van alle regels het aantal keer de afgesproken prijs, bij elkaar opgeteld
         [NotMapped] public decimal MonthlyTotal => Lines.Sum(l => l.Quantity * l.AgreedPrice);
 

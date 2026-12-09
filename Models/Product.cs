@@ -60,5 +60,14 @@ namespace E3_Barroc_Intens.Models
             ProductCategory.MaintenanceParts => "Onderdeel",
             _ => throw new ArgumentOutOfRangeException(nameof(Category), Category, "Onbekende productgroep")
         };
+
+        // Eenheid in het Nederlands voor op het scherm (in de database staat het in het Engels)
+        [NotMapped]
+        public string UnitName => Unit switch
+        {
+            "per month" => "per maand",
+            "per piece" => "per stuk",
+            _ => Unit
+        };
     }
 }

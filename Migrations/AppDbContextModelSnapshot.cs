@@ -51,6 +51,56 @@ namespace E3_Barroc_Intens.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Contracts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1001,
+                            CustomerId = 3,
+                            QuoteDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Draft",
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            CustomerId = 1,
+                            QuoteDate = new DateTime(2026, 12, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Draft",
+                            UserId = 6
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            CustomerId = 4,
+                            QuoteDate = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Sent",
+                            UserId = 6
+                        },
+                        new
+                        {
+                            Id = 1004,
+                            CustomerId = 2,
+                            QuoteDate = new DateTime(2026, 11, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Sent",
+                            UserId = 7
+                        },
+                        new
+                        {
+                            Id = 1005,
+                            CustomerId = 1,
+                            QuoteDate = new DateTime(2026, 11, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Accepted",
+                            UserId = 7
+                        },
+                        new
+                        {
+                            Id = 1006,
+                            CustomerId = 2,
+                            QuoteDate = new DateTime(2026, 10, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Status = "Rejected",
+                            UserId = 2
+                        });
                 });
 
             modelBuilder.Entity("E3_Barroc_Intens.Models.ContractLine", b =>
@@ -81,6 +131,120 @@ namespace E3_Barroc_Intens.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("ContractLines");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1001,
+                            AgreedPrice = 799m,
+                            ContractId = 1001,
+                            ProductId = 3,
+                            Quantity = 2
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            AgreedPrice = 20.80m,
+                            ContractId = 1001,
+                            ProductId = 7,
+                            Quantity = 10
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            AgreedPrice = 21.60m,
+                            ContractId = 1002,
+                            ProductId = 5,
+                            Quantity = 6
+                        },
+                        new
+                        {
+                            Id = 1004,
+                            AgreedPrice = 27.80m,
+                            ContractId = 1002,
+                            ProductId = 8,
+                            Quantity = 4
+                        },
+                        new
+                        {
+                            Id = 1005,
+                            AgreedPrice = 499m,
+                            ContractId = 1003,
+                            ProductId = 1,
+                            Quantity = 1
+                        },
+                        new
+                        {
+                            Id = 1006,
+                            AgreedPrice = 21.60m,
+                            ContractId = 1003,
+                            ProductId = 5,
+                            Quantity = 5
+                        },
+                        new
+                        {
+                            Id = 1007,
+                            AgreedPrice = 599m,
+                            ContractId = 1004,
+                            ProductId = 2,
+                            Quantity = 1
+                        },
+                        new
+                        {
+                            Id = 1008,
+                            AgreedPrice = 23.20m,
+                            ContractId = 1004,
+                            ProductId = 6,
+                            Quantity = 3
+                        },
+                        new
+                        {
+                            Id = 1009,
+                            AgreedPrice = 20.80m,
+                            ContractId = 1004,
+                            ProductId = 7,
+                            Quantity = 4
+                        },
+                        new
+                        {
+                            Id = 1010,
+                            AgreedPrice = 949m,
+                            ContractId = 1005,
+                            ProductId = 4,
+                            Quantity = 1
+                        },
+                        new
+                        {
+                            Id = 1011,
+                            AgreedPrice = 27.80m,
+                            ContractId = 1005,
+                            ProductId = 8,
+                            Quantity = 8
+                        },
+                        new
+                        {
+                            Id = 1012,
+                            AgreedPrice = 23.20m,
+                            ContractId = 1005,
+                            ProductId = 6,
+                            Quantity = 4
+                        },
+                        new
+                        {
+                            Id = 1013,
+                            AgreedPrice = 599m,
+                            ContractId = 1006,
+                            ProductId = 2,
+                            Quantity = 2
+                        },
+                        new
+                        {
+                            Id = 1014,
+                            AgreedPrice = 499m,
+                            ContractId = 1006,
+                            ProductId = 1,
+                            Quantity = 1
+                        });
                 });
 
             modelBuilder.Entity("E3_Barroc_Intens.Models.Customer", b =>

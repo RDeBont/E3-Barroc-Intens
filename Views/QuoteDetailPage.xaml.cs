@@ -155,7 +155,7 @@ namespace E3_Barroc_Intens.Views
                 return;
             }
 
-            titleTextBlock.Text = $"Offerte {quote.QuoteNumber}";
+            titleTextBlock.Text = $"Offerte #{quote.QuoteNumber}";
 
             // Een inactieve klant staat niet in de lijst; voeg hem toe zodat de offerte hem toch toont
             var customers = (System.Collections.Generic.List<Customer>)customerComboBox.ItemsSource;
@@ -196,14 +196,20 @@ namespace E3_Barroc_Intens.Views
             customerComboBox.IsEnabled = _canEdit;
             quoteDatePicker.IsEnabled = _canEdit;
             statusComboBox.IsEnabled = _canEdit;
-            addLinePanel.Visibility = _canEdit ? Visibility.Visible : Visibility.Collapsed;
-            actionsPanel.Visibility = _canEdit ? Visibility.Visible : Visibility.Collapsed;
+            newLineButton.Visibility = _canEdit ? Visibility.Visible : Visibility.Collapsed;
+            saveButton.Visibility = _canEdit ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void AddRow(QuoteLineRow row)
         {
             row.PropertyChanged += (s, e) => UpdateTotals();
             _lines.Add(row);
+        }
+
+        // Toevoegen kan pas als er een product gekozen is
+        private void productComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            addLineButton.IsEnabled = productComboBox.SelectedItem != null;
         }
 
         private void addLineButton_Click(object sender, RoutedEventArgs e)
@@ -233,6 +239,7 @@ namespace E3_Barroc_Intens.Views
 
             productComboBox.SelectedItem = null;
             addQuantityNumberBox.Value = 1;
+            newLineFlyout.Hide();
         }
 
         private void removeLineButton_Click(object sender, RoutedEventArgs e)
@@ -246,7 +253,7 @@ namespace E3_Barroc_Intens.Views
         private void UpdateTotals()
         {
             monthlyTotalTextBlock.Text = _lines.Sum(l => l.LineTotal).ToString("C", Dutch);
-            oneTimeTotalTextBlock.Text = _lines.Sum(l => l.OneTimeTotal).ToString("C", Dutch);
+            oneTimeTotalTextBlock.Text = $"Eenmalig: {_lines.Sum(l => l.OneTimeTotal).ToString("C", Dutch)} excl. btw";
             noLinesTextBlock.Visibility = _lines.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
@@ -326,7 +333,7 @@ namespace E3_Barroc_Intens.Views
             db.SaveChanges();
 
             _quoteId = quote.Id;
-            titleTextBlock.Text = $"Offerte {quote.QuoteNumber}";
+            titleTextBlock.Text = $"Offerte #{quote.QuoteNumber}";
             ShowSuccess("Offerte opgeslagen.");
         }
 

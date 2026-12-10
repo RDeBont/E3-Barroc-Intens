@@ -1,3 +1,9 @@
+using System.Linq;
+using E3_Barroc_Intens.Data;
+using E3_Barroc_Intens.Helpers;
+using E3_Barroc_Intens.Models;
+using E3_Barroc_Intens.Models.Enums;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
@@ -6,11 +12,13 @@ namespace E3_Barroc_Intens.Views
 {
     // Offerteoverzicht (scherm 08).
     // Vanuit het menu: alle offertes. Vanuit het klantscherm: alleen de offertes van die klant.
-    // De logica (laden, zoeken, filteren, rechten) volgt in het C#-ticket.
     public sealed partial class QuotesPage : Page
     {
-        // Id van de klant waarvan we de offertes tonen. null = alle offertes (vanuit het menu).
+        // !! Id van de klant waarvan we de offertes tonen. null = alle offertes (vanuit het menu).
         private int? _customerId;
+
+        // Gekozen statusfilter: "All" of de naam van een QuoteStatus (staat in de Tag van de knop)
+        private string _statusFilter = "All";
 
         public QuotesPage()
         {
@@ -21,35 +29,94 @@ namespace E3_Barroc_Intens.Views
         {
             base.OnNavigatedTo(e);
 
-            // Het klantscherm stuurt het klant-Id mee: Frame.Navigate(typeof(QuotesPage), customerId)
+            // !! Het klantscherm stuurt het klant-Id mee: Frame.Navigate(typeof(QuotesPage), _customerId)
             // Het menu stuurt de titel (een string) mee: dan tonen we alle offertes.
             _customerId = e.Parameter is int id ? id : null;
 
-            // TODO C#-ticket:
-            // - backButton alleen tonen als _customerId != null
-            // - newQuoteButton alleen tonen voor Sales en Admin (Permissions.HasRole)
-            // - titleTextBlock: "Offertes" of "Offertes van <klant>"
-            // - offertes laden in quotesListView, noQuotesTextBlock tonen als de lijst leeg is
+            backButton.Visibility = _customerId != null ? Visibility.Visible : Visibility.Collapsed;
+            newQuoteButton.Visibility = Permissions.HasRole(Role.Sales, Role.Admin) ? Visibility.Visible : Visibility.Collapsed;
+
+            ShowTitle();
+            LoadQuotes();
         }
 
-        // Zoeken op klantnaam
+        // !! "Offertes" of, vanuit een klant, "Offertes van Hotel Zuid"
+        private void ShowTitle()
+        {
+            if (_customerId == null)
+            {
+                titleTextBlock.Text = "Offertes";
+                return;
+            }
+
+            using var db = new AppDbContext();
+            var customer = db.Customers.FirstOrDefault(c => c.Id == _customerId);
+
+            if (customer != null)
+            {
+                titleTextBlock.Text = $"Offertes van {customer.Name}";
+            }
+        }
+
+        private void LoadQuotes()
+        {
+            using var db = new AppDbContext();
+
+            // !! Met de klant (voor de naam) en de regels + producten (nodig voor de bedragen)
+            var quotes = db.Contracts
+                .Include(c => c.Customer)
+                .Include(c => c.Lines).ThenInclude(l => l.Product)
+                .AsQueryable();
+
+            if (_customerId != null)
+            {
+                quotes = quotes.Where(c => c.CustomerId == _customerId);
+            }
+
+            // Zoeken op klantnaam
+            if (!string.IsNullOrWhiteSpace(searchTextBox.Text))
+            {
+                quotes = quotes.Where(c => c.Customer.Name.Contains(searchTextBox.Text));
+            }
+
+            // Filteren op status
+            if (_statusFilter != "All")
+            {
+                var status = System.Enum.Parse<QuoteStatus>(_statusFilter);
+                quotes = quotes.Where(c => c.Status == status);
+            }
+
+            var list = quotes.OrderByDescending(c => c.QuoteDate).ToList();
+            quotesListView.ItemsSource = list;
+
+            noQuotesTextBlock.Visibility = list.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         private void searchTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            // TODO C#-ticket: lijst opnieuw laden met de zoekterm uit searchTextBox
+            LoadQuotes();
         }
 
-        // Alle statusknoppen gebruiken deze methode. De Tag van de knop is "All" of de naam van een QuoteStatus.
+        // Alle statusknoppen gebruiken deze methode
         private void statusFilterButton_Click(object sender, RoutedEventArgs e)
         {
-            // TODO C#-ticket:
-            // - gekozen status onthouden uit ((Button)sender).Tag
-            // - alle knoppen in statusFilterPanel SegmentButtonStyle geven, de gekozen knop SegmentButtonActiveStyle
-            // - lijst opnieuw laden
+            var selectedButton = (Button)sender;
+            _statusFilter = (string)selectedButton.Tag;
+
+            // De gekozen knop wordt donker, de andere wit
+            foreach (Button button in statusFilterPanel.Children.OfType<Button>())
+            {
+                button.Style = (Style)Resources["SegmentButtonStyle"];
+            }
+            selectedButton.Style = (Style)Resources["SegmentButtonActiveStyle"];
+
+            LoadQuotes();
         }
 
         private void quotesListView_ItemClick(object sender, ItemClickEventArgs e)
         {
-            // TODO C#-ticket: Frame.Navigate(typeof(QuoteDetailPage), QuoteDetailRequest.Open(((Contract)e.ClickedItem).Id));
+            var quote = (Contract)e.ClickedItem;
+            Frame.Navigate(typeof(QuoteDetailPage), QuoteDetailRequest.Open(quote.Id));
         }
 
         // Nieuwe offerte; vanuit een klant staat die klant al ingevuld

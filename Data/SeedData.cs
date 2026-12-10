@@ -14,6 +14,8 @@ namespace E3_Barroc_Intens.Data
             SeedUsers(modelBuilder);
             SeedProducts(modelBuilder);
             SeedCustomers(modelBuilder);
+            SeedContracts(modelBuilder);
+            SeedContractLines(modelBuilder);
         }
 
         private static void SeedUsers(ModelBuilder modelBuilder)
@@ -153,6 +155,58 @@ namespace E3_Barroc_Intens.Data
                     InvoicePostalCode = "4703 GA",
                     InvoiceCity = "Roosendaal"
                 }
+            );
+        }
+
+        // Offertes. De Id's beginnen bij 1001, zodat ze niet botsen met offertes die je zelf al hebt gemaakt.
+        private static void SeedContracts(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Contract>().HasData(
+                // Concept
+                new Contract { Id = 1001, CustomerId = 3, UserId = 2, QuoteDate = new DateTime(2026, 12, 8), Status = QuoteStatus.Draft },
+                new Contract { Id = 1002, CustomerId = 1, UserId = 6, QuoteDate = new DateTime(2026, 12, 4), Status = QuoteStatus.Draft },
+
+                // Verstuurd
+                new Contract { Id = 1003, CustomerId = 4, UserId = 6, QuoteDate = new DateTime(2026, 12, 1), Status = QuoteStatus.Sent },
+                new Contract { Id = 1004, CustomerId = 2, UserId = 7, QuoteDate = new DateTime(2026, 11, 24), Status = QuoteStatus.Sent },
+
+                // Geaccepteerd
+                new Contract { Id = 1005, CustomerId = 1, UserId = 7, QuoteDate = new DateTime(2026, 11, 13), Status = QuoteStatus.Accepted },
+
+                // Afgewezen
+                new Contract { Id = 1006, CustomerId = 2, UserId = 2, QuoteDate = new DateTime(2026, 10, 29), Status = QuoteStatus.Rejected }
+            );
+        }
+
+        // Offerteregels. De machines hebben een prijs per maand én eenmalige installatiekosten, de koffiebonen alleen een prijs.
+        private static void SeedContractLines(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<ContractLine>().HasData(
+                // Offerte 1001: € 1.806,00 per maand, € 750,00 eenmalig
+                new ContractLine { Id = 1001, ContractId = 1001, ProductId = 3, Quantity = 2, AgreedPrice = 799m },
+                new ContractLine { Id = 1002, ContractId = 1001, ProductId = 7, Quantity = 10, AgreedPrice = 20.80m },
+
+                // Offerte 1002: alleen koffiebonen, dus geen eenmalige kosten
+                new ContractLine { Id = 1003, ContractId = 1002, ProductId = 5, Quantity = 6, AgreedPrice = 21.60m },
+                new ContractLine { Id = 1004, ContractId = 1002, ProductId = 8, Quantity = 4, AgreedPrice = 27.80m },
+
+                // Offerte 1003: € 607,00 per maand, € 289,00 eenmalig
+                new ContractLine { Id = 1005, ContractId = 1003, ProductId = 1, Quantity = 1, AgreedPrice = 499m },
+                new ContractLine { Id = 1006, ContractId = 1003, ProductId = 5, Quantity = 5, AgreedPrice = 21.60m },
+
+                // Offerte 1004: drie regels
+                new ContractLine { Id = 1007, ContractId = 1004, ProductId = 2, Quantity = 1, AgreedPrice = 599m },
+                new ContractLine { Id = 1008, ContractId = 1004, ProductId = 6, Quantity = 3, AgreedPrice = 23.20m },
+                new ContractLine { Id = 1009, ContractId = 1004, ProductId = 7, Quantity = 4, AgreedPrice = 20.80m },
+
+                // Offerte 1005: de machine heeft een lagere, afgesproken prijs (normaal € 999,00)
+                new ContractLine { Id = 1010, ContractId = 1005, ProductId = 4, Quantity = 1, AgreedPrice = 949m },
+                new ContractLine { Id = 1011, ContractId = 1005, ProductId = 8, Quantity = 8, AgreedPrice = 27.80m },
+                new ContractLine { Id = 1012, ContractId = 1005, ProductId = 6, Quantity = 4, AgreedPrice = 23.20m },
+
+                // Offerte 1006: twee machines
+                new ContractLine { Id = 1013, ContractId = 1006, ProductId = 2, Quantity = 2, AgreedPrice = 599m },
+                new ContractLine { Id = 1014, ContractId = 1006, ProductId = 1, Quantity = 1, AgreedPrice = 499m }
             );
         }
     }

@@ -194,6 +194,65 @@
         <Setter Property="BorderThickness" Value="0,0,0,1" />
     </Style>
 
+    <!-- Offerteschermen (Figma 07 en 08): offerteoverzicht en offertescherm -->
+    <SolidColorBrush x:Key="OfferteVeldRandBrush" Color="#BDBDBD" />
+    <SolidColorBrush x:Key="OfferteRijLijnBrush" Color="#EAEAEA" />
+    <SolidColorBrush x:Key="OfferteKnopBrush" Color="#FBFBFB" />
+    <SolidColorBrush x:Key="OfferteHoofdknopRandBrush" Color="#D9B800" />
+    <SolidColorBrush x:Key="OfferteKnoppenbalkLijnBrush" Color="#D6D6D6" />
+    <SolidColorBrush x:Key="OfferteGeaccepteerdBrush" Color="#DFF3E0" />
+    <SolidColorBrush x:Key="OfferteAfgewezenBrush" Color="#FBDCDC" />
+
+    <FontFamily x:Key="HeadingFontBlack">ms-appx:///Assets/Fonts/BigShouldersDisplay-Black.ttf#Big Shoulders Display</FontFamily>
+
+    <Style x:Key="OfferteTitelStyle" TargetType="TextBlock" BasedOn="{StaticResource CompacteTitelStyle}">
+        <Setter Property="FontFamily" Value="{StaticResource HeadingFontBlack}" />
+        <Setter Property="FontWeight" Value="Black" />
+        <Setter Property="LineHeight" Value="30" />
+        <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+    </Style>
+
+    <Style x:Key="OfferteKnopStyle" TargetType="Button" BasedOn="{StaticResource KleineKnopStyle}">
+        <Setter Property="Background" Value="{StaticResource OfferteKnopBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource OfferteVeldRandBrush}" />
+        <Setter Property="Padding" Value="13,5" />
+        <Setter Property="CornerRadius" Value="4" />
+    </Style>
+
+    <Style x:Key="OfferteHoofdknopStyle" TargetType="Button" BasedOn="{StaticResource KleineHoofdknopStyle}">
+        <Setter Property="BorderBrush" Value="{StaticResource OfferteHoofdknopRandBrush}" />
+        <Setter Property="Padding" Value="13,5" />
+        <Setter Property="CornerRadius" Value="4" />
+    </Style>
+
+    <Style x:Key="OfferteCelStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTekstStyle}">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!-- Tabelkop: grijs met een donkere lijn eronder, 30 hoog -->
+    <Style x:Key="OfferteTabelKopStyle" TargetType="Border" BasedOn="{StaticResource TabelKopStyle}">
+        <Setter Property="Padding" Value="8,6" />
+    </Style>
+
+    <Style x:Key="OfferteRijStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- Statuslabel met ronde hoeken (Concept, Verstuurd, Geaccepteerd, Afgewezen) -->
+    <Style x:Key="OfferteStatusStyle" TargetType="Border" BasedOn="{StaticResource BadgeStyle}">
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="7,1,7,2" />
+    </Style>
+
+    <Style x:Key="OfferteStatusTekstStyle" TargetType="TextBlock" BasedOn="{StaticResource BadgeTekstStyle}">
+        <Setter Property="Foreground" Value="{StaticResource BarrocDarkBrush}" />
+    </Style>
+
     <!-- Menubalk -->
     <SolidColorBrush x:Key="BarrocMenuActiefBrush" Color="#2E2E2E" />
     <SolidColorBrush x:Key="BarrocMenuLijnBrush" Color="#3A3A3A" />

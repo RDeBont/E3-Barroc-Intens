@@ -13,17 +13,19 @@
         <Style TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
             <Setter Property="MinHeight" Value="30" />
             <Setter Property="FontSize" Value="13" />
-            <Setter Property="Padding" Value="8,5,8,5" />
-            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="11,5,8,5" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="BorderBrush" Value="{StaticResource OfferteVeldRandBrush}" />
+            <Setter Property="Background" Value="{StaticResource BarrocWhiteBrush}" />
         </Style>
 
         <!-- Eén knop in de statusfilter (Alle / Concept / Verstuurd / Geaccepteerd / Afgewezen) -->
         <Style x:Key="SegmentButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="{StaticResource BarrocWhiteBrush}" />
             <Setter Property="Foreground" Value="{StaticResource BarrocDarkBrush}" />
-            <Setter Property="BorderBrush" Value="{StaticResource BarrocInvoerRandBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource OfferteVeldRandBrush}" />
             <Setter Property="BorderThickness" Value="1,0,0,0" />
-            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="Padding" Value="10,6" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -62,29 +64,9 @@
             <Setter Property="Background" Value="{StaticResource BarrocDarkBrush}" />
             <Setter Property="Foreground" Value="{StaticResource BarrocWhiteBrush}" />
         </Style>
-
-        <!-- SG - Compacte tabel -->
-        <Style x:Key="HeaderCellStyle" TargetType="TextBlock" BasedOn="{StaticResource TabelKopTekstStyle}">
-            <Setter Property="FontSize" Value="13" />
-        </Style>
-
-        <Style x:Key="CellStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTekstStyle}">
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="TextWrapping" Value="NoWrap" />
-            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-        </Style>
-
-        <Style x:Key="CompactRowStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
-            <Setter Property="Padding" Value="8,0" />
-            <Setter Property="MinHeight" Value="34" />
-            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            <Setter Property="BorderBrush" Value="{StaticResource BarrocGrijsRandBrush}" />
-            <Setter Property="BorderThickness" Value="0,0,0,1" />
-        </Style>
     </Page.Resources>
 
-    <Grid Padding="20,12,20,16">
+    <Grid Padding="22,18,22,18">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -98,18 +80,18 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock x:Name="titleTextBlock" Grid.Column="0" Text="Offertes" Style="{StaticResource CompacteTitelStyle}" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="titleTextBlock" Grid.Column="0" Text="Offertes" Style="{StaticResource OfferteTitelStyle}" TextTrimming="CharacterEllipsis" />
             <Button x:Name="backButton"
                     Grid.Column="1"
                     Content="Terug naar klant"
-                    Style="{StaticResource KleineKnopStyle}"
+                    Style="{StaticResource OfferteKnopStyle}"
                     VerticalAlignment="Top"
                     Visibility="Collapsed"
                     Click="backButton_Click" />
         </Grid>
 
         <!-- Zoeken op klant, filteren op status en een nieuwe offerte maken -->
-        <Grid Grid.Row="1" Margin="0,0,0,10">
+        <Grid Grid.Row="1" Margin="0,0,0,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
@@ -119,15 +101,15 @@
 
             <TextBox x:Name="searchTextBox"
                      Grid.Column="0"
-                     Width="185"
+                     Width="200"
                      PlaceholderText="Zoek op klant"
                      TextChanged="searchTextBox_TextChanged" />
 
             <Border Grid.Column="1"
                     Margin="8,0,0,0"
-                    BorderBrush="{StaticResource BarrocInvoerRandBrush}"
+                    BorderBrush="{StaticResource OfferteVeldRandBrush}"
                     BorderThickness="1"
-                    CornerRadius="3"
+                    CornerRadius="4"
                     VerticalAlignment="Center">
                 <StackPanel x:Name="statusFilterPanel" Orientation="Horizontal">
                     <Button Content="Alle" Tag="All" BorderThickness="0" Style="{StaticResource SegmentButtonActiveStyle}" Click="statusFilterButton_Click" />
@@ -141,27 +123,28 @@
             <Button x:Name="newQuoteButton"
                     Grid.Column="3"
                     Content="Nieuwe offerte"
-                    Style="{StaticResource KleineHoofdknopStyle}"
+                    Style="{StaticResource OfferteHoofdknopStyle}"
+                    Visibility="Collapsed"
                     Click="newQuoteButton_Click" />
         </Grid>
 
         <!-- SG - Tabelkop: dezelfde kolombreedtes als de regels hieronder -->
-        <Border Grid.Row="2" Background="{StaticResource BarrocGrijsLichtBrush}" BorderBrush="{StaticResource BarrocDarkBrush}" BorderThickness="0,0,0,2" Padding="8,6">
+        <Border Grid.Row="2" Style="{StaticResource OfferteTabelKopStyle}">
             <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="70" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="90" />
-                    <ColumnDefinition Width="130" />
-                    <ColumnDefinition Width="90" />
-                    <ColumnDefinition Width="110" />
+                    <ColumnDefinition Width="81*" />
+                    <ColumnDefinition Width="152*" />
+                    <ColumnDefinition Width="114*" />
+                    <ColumnDefinition Width="153*" />
+                    <ColumnDefinition Width="97*" />
+                    <ColumnDefinition Width="137*" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Text="Nr." Style="{StaticResource HeaderCellStyle}" />
-                <TextBlock Grid.Column="1" Text="Klant" Style="{StaticResource HeaderCellStyle}" />
-                <TextBlock Grid.Column="2" Text="Datum" Style="{StaticResource HeaderCellStyle}" />
-                <TextBlock Grid.Column="3" Text="Totaal p/m excl." Style="{StaticResource HeaderCellStyle}" TextAlignment="Right" />
-                <TextBlock Grid.Column="4" Text="Eenmalig" Style="{StaticResource HeaderCellStyle}" TextAlignment="Right" />
-                <TextBlock Grid.Column="5" Text="Status" Style="{StaticResource HeaderCellStyle}" />
+                <TextBlock Grid.Column="0" Text="Nr." Style="{StaticResource TabelKopTekstStyle}" />
+                <TextBlock Grid.Column="1" Text="Klant / prospect" Style="{StaticResource TabelKopTekstStyle}" />
+                <TextBlock Grid.Column="2" Text="Datum" Style="{StaticResource TabelKopTekstStyle}" />
+                <TextBlock Grid.Column="3" Text="Totaal p/m excl." Style="{StaticResource TabelKopTekstStyle}" />
+                <TextBlock Grid.Column="4" Text="Eenmalig" Style="{StaticResource TabelKopTekstStyle}" />
+                <TextBlock Grid.Column="5" Text="Status" Style="{StaticResource TabelKopTekstStyle}" />
             </Grid>
         </Border>
 
@@ -170,36 +153,36 @@
                   SelectionMode="None"
                   IsItemClickEnabled="True"
                   ItemClick="quotesListView_ItemClick"
-                  ItemContainerStyle="{StaticResource CompactRowStyle}">
+                  ItemContainerStyle="{StaticResource OfferteRijStyle}">
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="models:Contract">
-                    <Grid ColumnSpacing="16" MinHeight="34">
+                    <Grid ColumnSpacing="16" MinHeight="32" Padding="8,0" BorderBrush="{StaticResource OfferteRijLijnBrush}" BorderThickness="0,0,0,1">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="70" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="90" />
-                            <ColumnDefinition Width="130" />
-                            <ColumnDefinition Width="90" />
-                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="81*" />
+                            <ColumnDefinition Width="152*" />
+                            <ColumnDefinition Width="114*" />
+                            <ColumnDefinition Width="153*" />
+                            <ColumnDefinition Width="97*" />
+                            <ColumnDefinition Width="137*" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="{x:Bind QuoteNumber}" Style="{StaticResource CellStyle}" />
-                        <TextBlock Grid.Column="1" Text="{x:Bind CustomerName}" Style="{StaticResource CellStyle}" />
-                        <TextBlock Grid.Column="2" Text="{x:Bind QuoteDate.ToString('dd-MM-yyyy', x:Null)}" Style="{StaticResource CellStyle}" />
-                        <TextBlock Grid.Column="3" Text="{x:Bind MonthlyTotalText}" Style="{StaticResource CellStyle}" TextAlignment="Right" />
-                        <TextBlock Grid.Column="4" Text="{x:Bind OneTimeTotalText}" Style="{StaticResource CellStyle}" TextAlignment="Right" />
+                        <TextBlock Grid.Column="0" Text="{x:Bind QuoteNumber}" Style="{StaticResource OfferteCelStyle}" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind CustomerName}" Style="{StaticResource OfferteCelStyle}" />
+                        <TextBlock Grid.Column="2" Text="{x:Bind QuoteDate.ToString('dd-MM-yyyy', x:Null)}" Style="{StaticResource OfferteCelStyle}" />
+                        <TextBlock Grid.Column="3" Text="{x:Bind MonthlyTotalText}" Style="{StaticResource OfferteCelStyle}" TextAlignment="Right" />
+                        <TextBlock Grid.Column="4" Text="{x:Bind OneTimeTotalText}" Style="{StaticResource OfferteCelStyle}" TextAlignment="Right" />
 
                         <!-- !! Status: er is altijd precies één van deze vier labels zichtbaar -->
-                        <Border Grid.Column="5" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocGrijsRandBrush}" Visibility="{x:Bind IsDraft}">
-                            <TextBlock Text="Concept" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocDarkBrush}" />
+                        <Border Grid.Column="5" Style="{StaticResource OfferteStatusStyle}" Background="{StaticResource BarrocAlleenLezenBrush}" Visibility="{x:Bind IsDraft}">
+                            <TextBlock Text="Concept" Style="{StaticResource OfferteStatusTekstStyle}" />
                         </Border>
-                        <Border Grid.Column="5" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocYellowBrush}" Visibility="{x:Bind IsSent}">
-                            <TextBlock Text="Verstuurd" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocDarkBrush}" />
+                        <Border Grid.Column="5" Style="{StaticResource OfferteStatusStyle}" Background="{StaticResource BarrocYellowBrush}" Visibility="{x:Bind IsSent}">
+                            <TextBlock Text="Verstuurd" Style="{StaticResource OfferteStatusTekstStyle}" />
                         </Border>
-                        <Border Grid.Column="5" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocSuccesLichtBrush}" Visibility="{x:Bind IsAccepted}">
-                            <TextBlock Text="Geaccepteerd" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocSuccesTekstBrush}" />
+                        <Border Grid.Column="5" Style="{StaticResource OfferteStatusStyle}" Background="{StaticResource OfferteGeaccepteerdBrush}" Visibility="{x:Bind IsAccepted}">
+                            <TextBlock Text="Geaccepteerd" Style="{StaticResource OfferteStatusTekstStyle}" />
                         </Border>
-                        <Border Grid.Column="5" Style="{StaticResource BadgeStyle}" Background="{StaticResource BarrocFoutLichtBrush}" Visibility="{x:Bind IsRejected}">
-                            <TextBlock Text="Afgewezen" Style="{StaticResource BadgeTekstStyle}" Foreground="{StaticResource BarrocFoutTekstBrush}" />
+                        <Border Grid.Column="5" Style="{StaticResource OfferteStatusStyle}" Background="{StaticResource OfferteAfgewezenBrush}" Visibility="{x:Bind IsRejected}">
+                            <TextBlock Text="Afgewezen" Style="{StaticResource OfferteStatusTekstStyle}" />
                         </Border>
                     </Grid>
                 </DataTemplate>
@@ -209,7 +192,7 @@
         <TextBlock x:Name="noQuotesTextBlock"
                    Grid.Row="3"
                    Text="Geen offertes gevonden."
-                   Style="{StaticResource CellStyle}"
+                   Style="{StaticResource OfferteCelStyle}"
                    Foreground="{StaticResource BarrocTekstGrijsBrush}"
                    VerticalAlignment="Top"
                    Margin="8,12"
